@@ -36,15 +36,66 @@ label{display:block;font-weight:700;margin:14px 0 5px}input,textarea,select{widt
 <input class="search" id="q" placeholder="🔎 Search tools… try “mortgage”, “HST”, “password”">
 <div class="chips" id="chips"></div></section>
 <main class="wrap">
-<section id="canada"><h2>🍁 Canada dashboard</h2><p class="note" id="dashnote">Live Bank of Canada rates load automatically when available; snapshot below was checked Dec 16, 2026. Always confirm money decisions with the official source.</p>
+<section id="canada"><h2>🍁 Canada dashboard</h2><p class="note" id="dashnote">Live Bank of Canada rates load automatically when available; snapshot below was checked Dec 17, 2026. Always confirm money decisions with the official source.</p>
 <div class="dash">
-<div class="stat"><small>Bank of Canada policy rate</small><b id="bocrate">2.75%</b><small id="bocnote">Raised Dec 9, 2026 • Next decision Jan 27, 2027</small></div>
-<div class="stat"><small>USD / CAD</small><b id="fxrate">1.4412</b><small id="fxnote">Bank of Canada daily rate, Dec 15, 2026</small></div>
-<div class="stat"><small>2026 TFSA limit</small><b>$7,000</b><small>$109,000 total room if eligible since 2009</small></div>
-<div class="stat"><small>2026 RRSP dollar limit</small><b>$33,810</b><small>18% of 2025 earned income, whichever is less</small></div>
-<div class="stat"><small>FHSA</small><b>$8,000/yr</b><small>$40,000 lifetime</small></div>
-<div class="stat"><small>Prime rate</small><b id="primerate">4.70%</b><small id="primenote">Bank of Canada weekly series, Dec 9, 2026</small></div>
+<div class="stat"><small>Bank of Canada policy rate</small><b id="bocrate">2.75%</b><small id="bocnote">Raised from 2.50% on Dec 9, 2026 • Bank of Canada</small></div>
+<div class="stat"><small>USD / CAD</small><b id="fxrate">1.4449</b><small id="fxnote">Bank of Canada daily rate, Dec 17, 2026</small></div>
+<div class="stat"><small>2027 TFSA limit</small><b>$7,500</b><small>Was $7,000 in 2026 • $116,500 total room if eligible since 2009 • CRA, announced Dec 1, 2026</small></div>
+<div class="stat"><small>2027 RRSP dollar limit</small><b>$35,390</b><small>18% of 2026 earned income, whichever is less • Was $33,810 for 2026 • CRA</small></div>
+<div class="stat"><small>FHSA</small><b>$8,000/yr</b><small>$40,000 lifetime • Unchanged for 2027 • CRA</small></div>
+<div class="stat"><small>Prime rate</small><b id="primerate">4.95%</b><small id="primenote">Bank of Canada weekly series, Dec 16, 2026</small></div>
+<div class="stat"><small>Next rate decision</small><b>Jan 27, 2027</b><small id="boccount">Counting down…</small><small>9:45 a.m. ET, with a Monetary Policy Report • Bank of Canada</small></div>
+<div class="stat"><small>Inflation (CPI)</small><b>2.4%</b><small>Year over year, Nov 2026 • Core: trim 1.7%, median 2.0% • Statistics Canada, released Dec 14, 2026</small></div>
+<div class="stat"><small>Unemployment rate</small><b>6.4%</b><small>Nov 2026 • Employment +24,000 • Statistics Canada Labour Force Survey, released Dec 4, 2026</small></div>
+<div class="stat"><small>Canada population</small><b>41,859,936</b><small>Estimate for Oct 1, 2026 • Statistics Canada, released Dec 16, 2026</small></div>
+<div class="stat"><small>Federal minimum wage</small><b>$18.15/hr</b><small>Since Apr 1, 2026 • Next adjustment Apr 1, 2027 (amount not yet published) • Government of Canada</small></div>
+<div class="stat"><small>CPP &amp; EI in 2027</small><b>5.75% • 1.64%</b><small>From Jan 1, 2027: CPP on earnings up to $76,700 (CPP2 4% up to $87,400); EI on earnings up to $70,800 • CRA</small></div>
+<div class="stat"><small>Basic personal amount 2027</small><b>$16,879</b><small>Federal maximum for 2027 (indexed 2.6%) • CRA</small></div>
 </div></section>
+<section id="weather"><h2>🌦️ Weather across Canada</h2><p class="note">Live current conditions from Open-Meteo (free weather data, no account). Pick a city:</p>
+<select id="wxCity" style="width:100%;padding:14px;border-radius:12px;border:1px solid #d7e3ee;font-size:17px;margin:10px 0"></select>
+<div class="dash" id="wxOut"><div class="stat"><small>Weather</small><b>Loading…</b><small>Fetching the latest conditions.</small></div></div>
+<div class="grid" id="wxDays"></div>
+<p class="note">Source: Open-Meteo, fetched live in your browser. If it cannot load, check Environment and Climate Change Canada for official forecasts and warnings.</p></section>
+<section id="dates"><h2>📅 Benefit payment dates</h2><p class="note">The next payment dates for the main federal benefits, early 2027. Source: Government of Canada benefit payment dates (Canada.ca), checked Dec 17, 2026.</p>
+<div class="dash">
+<div class="stat"><small>Canada Pension Plan (CPP)</small><b style="font-size:19px;line-height:1.5">Dec 22, 2026<br>Jan 27, 2027<br>Feb 24, 2027<br>Mar 25, 2027</b><small>Paid by Service Canada</small></div>
+<div class="stat"><small>Old Age Security (OAS)</small><b style="font-size:19px;line-height:1.5">Dec 22, 2026<br>Jan 27, 2027<br>Feb 24, 2027<br>Mar 25, 2027</b><small>Same dates as CPP; GIS is paid with OAS</small></div>
+<div class="stat"><small>Canada Child Benefit (CCB)</small><b style="font-size:19px;line-height:1.5">Jan 20, 2027<br>Feb 19, 2027<br>Mar 19, 2027<br>Apr 20, 2027</b><small>Paid by the CRA</small></div>
+<div class="stat"><small>Groceries &amp; Essentials Benefit</small><b style="font-size:19px;line-height:1.5">Jan 5, 2027<br>Apr 5, 2027<br>Jul 5, 2027<br>Oct 5, 2027</b><small>Quarterly • This benefit replaced the GST/HST credit in July 2026 • CRA</small></div>
+</div>
+<h2>🗓️ Important Canada dates</h2><p class="note">Counted from today, so you can see at a glance what is coming up.</p>
+<div class="dash">
+<div class="stat"><small>Next CPP &amp; OAS payment</small><b>Dec 22, 2026</b><small class="daysaway" data-date="2026-12-22">…</small></div>
+<div class="stat"><small>Next Groceries &amp; Essentials payment</small><b>Jan 5, 2027</b><small class="daysaway" data-date="2027-01-05">…</small></div>
+<div class="stat"><small>Next Canada Child Benefit</small><b>Jan 20, 2027</b><small class="daysaway" data-date="2027-01-20">…</small></div>
+<div class="stat"><small>Next Bank of Canada decision</small><b>Jan 27, 2027</b><small class="daysaway" data-date="2027-01-27">…</small></div>
+<div class="stat"><small>RRSP contribution deadline</small><b>Mar 1, 2027</b><small class="daysaway" data-date="2027-03-01">…</small><small>Last day to contribute and deduct on your 2026 taxes</small></div>
+<div class="stat"><small>Tax filing deadline</small><b>Apr 30, 2027</b><small class="daysaway" data-date="2027-04-30">…</small><small>For most individuals; balances owing are also due this day</small></div>
+</div>
+<p class="note">Bank of Canada rate decisions in 2027 (all Wednesdays, 9:45 a.m. ET): Jan 27 • Mar 3 • Apr 28 • Jun 2 • Jul 21 • Sep 8 • Oct 27 • Dec 8. A Monetary Policy Report comes with the January, April, July and October decisions.</p>
+<h2>🎉 Federal holidays, 2027</h2><p class="note">Statutory holidays for federally regulated workplaces. When a holiday falls on a weekend, the observed day off may shift — and provinces add their own, such as Family Day.</p>
+<div class="dash">
+<div class="stat"><small>New Year’s Day</small><b style="font-size:20px">Fri, Jan 1</b></div>
+<div class="stat"><small>Good Friday</small><b style="font-size:20px">Fri, Apr 2</b></div>
+<div class="stat"><small>Victoria Day</small><b style="font-size:20px">Mon, May 24</b></div>
+<div class="stat"><small>Canada Day</small><b style="font-size:20px">Thu, Jul 1</b></div>
+<div class="stat"><small>Labour Day</small><b style="font-size:20px">Mon, Sep 6</b></div>
+<div class="stat"><small>National Day for Truth and Reconciliation</small><b style="font-size:20px">Thu, Sep 30</b></div>
+<div class="stat"><small>Thanksgiving</small><b style="font-size:20px">Mon, Oct 11</b></div>
+<div class="stat"><small>Remembrance Day</small><b style="font-size:20px">Thu, Nov 11</b></div>
+<div class="stat"><small>Christmas Day</small><b style="font-size:20px">Sat, Dec 25</b></div>
+<div class="stat"><small>Boxing Day</small><b style="font-size:20px">Sun, Dec 26</b></div>
+</div></section>
+<section id="updates"><h2>📰 Latest Canada updates</h2><p class="note">Recent official releases behind the numbers on this page.</p>
+<div class="grid">
+<div class="stat"><small>Dec 16, 2026 • Population</small><b style="font-size:18px;line-height:1.4">Canada’s population was estimated at 41,859,936 on Oct 1, 2026, up 0.1% in the quarter</b><small><a href="https://www150.statcan.gc.ca/n1/daily-quotidien/261216/dq261216a-eng.htm">Statistics Canada release →</a></small></div>
+<div class="stat"><small>Dec 14, 2026 • Prices</small><b style="font-size:18px;line-height:1.4">Inflation slowed to 2.4% in November, down from 3.1% in October, as gasoline price growth eased</b><small><a href="https://www150.statcan.gc.ca/n1/daily-quotidien/261214/dq261214a-eng.htm">Statistics Canada release →</a></small></div>
+<div class="stat"><small>Dec 9, 2026 • Interest rates</small><b style="font-size:18px;line-height:1.4">The Bank of Canada raised its policy rate to 2.75%; the next decision is Jan 27, 2027</b><small><a href="https://www.bankofcanada.ca">Bank of Canada →</a></small></div>
+<div class="stat"><small>Dec 4, 2026 • Jobs</small><b style="font-size:18px;line-height:1.4">Employment rose by 24,000 in November and the unemployment rate fell to 6.4%</b><small><a href="https://www150.statcan.gc.ca/n1/daily-quotidien/261204/dq261204a-eng.htm">Statistics Canada release →</a></small></div>
+<div class="stat"><small>Dec 1, 2026 • Savings</small><b style="font-size:18px;line-height:1.4">The CRA set the 2027 TFSA limit at $7,500 and the RRSP dollar limit at $35,390</b><small><a href="https://www.canada.ca">Canada.ca →</a></small></div>
+</div>
+<p class="note">Official sources: <a href="https://www.canada.ca">Canada.ca</a> • <a href="https://www.canada.ca/en/revenue-agency.html">Canada Revenue Agency</a> • <a href="https://www.canada.ca/en/employment-social-development.html">Service Canada</a> • <a href="https://www.bankofcanada.ca">Bank of Canada</a> • <a href="https://www.statcan.gc.ca">Statistics Canada</a></p></section>
 <section id="currency"><h2>💱 Currency rates</h2><p class="note">What 1 Canadian dollar buys today in the currencies Canadians ask about most. Rates load live when available; the date on each card is the rate date.</p>
 <div class="dash">
 <div class="stat"><small>1 CAD in US dollars (USD)</small><b id="fxrUSD">0.6926</b><small>ECB reference rate • <span class="fxdate">2026-12-17</span></small></div>
@@ -67,7 +118,7 @@ label{display:block;font-weight:700;margin:14px 0 5px}input,textarea,select{widt
 <section id="tools"><h2>🧰 Free tools</h2><p class="note" id="count"></p><div id="favRow" style="display:none;margin:10px 0"></div><div id="recentRow" style="display:none;margin:10px 0"></div><div class="grid" id="grid"></div></section>
 <section id="about"><h2>Why Maple Toolkit?</h2><p class="note">One clean place for the small jobs Canadians search for every day — in CAD, with Canadian tax and benefit rules, in plain language. Built to stay free and fast: static hosting, no accounts, no uploads.</p></section>
 </main>
-<footer>🍁 Maple Toolkit — free tools for Canadians.<br><small>Estimates only, not financial or tax advice. Confirm with CRA / Bank of Canada.</small></footer>
+<footer>🍁 Maple Toolkit — free tools for Canadians.<br><small>In crisis? Call or text 988 — Canada’s Suicide Crisis Helpline, free, 24/7.</small><br><small>Estimates only, not financial or tax advice. Confirm with CRA / Bank of Canada.</small></footer>
 <dialog id="dlg"><button class="btn btn2" onclick="dlg.close()" style="float:right;margin:0">✕ Close</button><div id="body"></div></dialog>
 <script>
 const $=id=>document.getElementById(id), money=n=>'$'+Number(n||0).toLocaleString('en-CA',{minimumFractionDigits:2,maximumFractionDigits:2}), num=(v,d=0)=>{const n=parseFloat(v);return isNaN(n)?d:n};
@@ -80,8 +131,8 @@ const T=[
 ['🏦','Money','Loan payment','Payment for a car or personal loan.',[['Loan $','p',30000],['Rate %','r',7],['Years','y',5]],v=>{let i=v.r/1200,n=v.y*12,m=i?v.p*i/(1-Math.pow(1+i,-n)):v.p/n;return `Monthly: ${money(m)}\nTotal interest: ${money(m*n-v.p)}`}],
 ['💱','Money','USD ⇄ CAD','Convert using the latest Bank of Canada daily rate loaded on this page.',[['Amount','a',100],['From','from',['USD','CAD']]],v=>v.from=='USD'?`${money(v.a)} USD = ${money(v.a*window.FX)} CAD (rate ${window.FX})`:`${money(v.a)} CAD = ${money(v.a/window.FX)} USD (rate ${window.FX})`],
 ['💱','Convert','Currency converter','Convert between 10 currencies at ECB daily reference rates (via Frankfurter), updated each business day.',[['Amount','a',100],['From','from',['CAD','USD','EUR','GBP','INR','AED','AUD','JPY','CHF','CNY']],['To','to',['USD','CAD','EUR','GBP','INR','AED','AUD','JPY','CHF','CNY']]],v=>{let R=window.FXRATES;if(!R||!R.rates)return 'Rates are not loaded yet — try again in a moment.';let amt=num(v.a,0);if(!(amt>0))return 'Enter an amount above 0.';let rf=R.rates[v.from],rt=R.rates[v.to];if(!rf||!rt)return 'Rate not available for that pair.';let rate=rt/rf,res=amt*rate;let fd=x=>x.toLocaleString('en-CA',{minimumFractionDigits:2,maximumFractionDigits:2});let out=`${fd(amt)} ${v.from} = ${fd(res)} ${v.to}\nRate used: 1 ${v.from} = ${parseFloat(rate.toPrecision(6))} ${v.to}\nRate date: ${R.date} • ECB daily reference rates via Frankfurter (mid-market — banks/cards charge more)`;if(v.from=='AED'||v.to=='AED')out+='\nNote: AED is pegged to the US dollar at 1 USD = 3.6725 AED, so its rate is worked out from the USD rate.';return out}],
-['🍁','Canada','TFSA room estimator','2026 limit is $7,000; total $109,000 if eligible since 2009.',[['Year you turned 18','y',2010],['Already contributed $','c',20000]],v=>{const lim={2009:5000,2010:5000,2011:5000,2012:5000,2013:5500,2014:5500,2015:10000,2016:5500,2017:5500,2018:5500,2019:6000,2020:6000,2021:6000,2022:6000,2023:6500,2024:7000,2025:7000,2026:7000};let s=0;for(let y=Math.max(2009,v.y);y<=2026;y++)s+=lim[y]||0;return `Total room earned: ${money(s)}\nEstimated room left: ${money(Math.max(0,s-v.c))}\n(Withdrawals add back next year — check CRA My Account.)`}],
-['🍁','Canada','RRSP new room','18% of last year’s earned income, max $33,810 for 2026.',[['2025 earned income $','i',90000]],v=>`New RRSP room for 2026: ${money(Math.min(33810,v.i*.18))}\nPlus any unused room carried forward.`],
+['🍁','Canada','TFSA room estimator','2027 limit is $7,500; total $116,500 if eligible since 2009.',[['Year you turned 18','y',2010],['Already contributed $','c',20000]],v=>{const lim={2009:5000,2010:5000,2011:5000,2012:5000,2013:5500,2014:5500,2015:10000,2016:5500,2017:5500,2018:5500,2019:6000,2020:6000,2021:6000,2022:6000,2023:6500,2024:7000,2025:7000,2026:7000,2027:7500};let s=0;for(let y=Math.max(2009,v.y);y<=2027;y++)s+=lim[y]||0;return `Total room earned: ${money(s)}\nEstimated room left: ${money(Math.max(0,s-v.c))}\n(Withdrawals add back next year — check CRA My Account.)`}],
+['🍁','Canada','RRSP new room','18% of last year’s earned income, max $35,390 for 2027.',[['2026 earned income $','i',90000]],v=>`New RRSP room for 2027: ${money(Math.min(35390,v.i*.18))}\nPlus any unused room carried forward.`],
 ['🏠','Canada','FHSA tracker','First-home savings: $8,000/yr, $40,000 lifetime.',[['Years since opening','y',2],['Contributed $','c',10000]],v=>`Room earned: ${money(Math.min(40000,v.y*8000))}\nRoom left: ${money(Math.max(0,Math.min(40000,v.y*8000)-v.c))}`],
 ['🧮','Money','Percentage calculator','Percent of, increase and decrease.',[['Number','a',200],['Percent %','p',15]],v=>`${v.p}% of ${v.a} = ${(v.a*v.p/100).toFixed(2)}\nIncrease: ${(v.a*(1+v.p/100)).toFixed(2)}\nDecrease: ${(v.a*(1-v.p/100)).toFixed(2)}`],
 ['✍️','Text','Word counter','Words, characters, sentences, reading time.',[['Your text','t','textarea']],v=>{let s=v.t||'',w=(s.trim().match(/\S+/g)||[]).length;return `Words: ${w}\nCharacters: ${s.length}\nSentences: ${(s.match(/[.!?]+/g)||[]).length}\nReading time: ${Math.max(1,Math.round(w/200))} min`}],
@@ -161,7 +212,7 @@ const PROV={
 "Nova Scotia":{cap:"Halifax",big:"Halifax",tax:"14% HST",tz:"Atlantic (AT)",note:"HST dropped from 15% to 14% on Apr 1, 2025.",spots:"Peggy's Cove • Cabot Trail, Cape Breton • Halifax waterfront • Lunenburg (UNESCO) • Bay of Fundy tides"},
 "New Brunswick":{cap:"Fredericton",big:"Moncton",tax:"15% HST",tz:"Atlantic (AT)",note:"Canada's only officially bilingual province.",spots:"Hopewell Rocks & Bay of Fundy • Fundy National Park • Saint John & Reversing Falls • Magnetic Hill, Moncton • Kouchibouguac National Park"},
 "Newfoundland and Labrador":{cap:"St. John's",big:"St. John's",tax:"15% HST",tz:"Newfoundland (NT, UTC-3:30)",note:"Half-hour time zone offset.",spots:"Gros Morne National Park (UNESCO) • Signal Hill, St. John's • L'Anse aux Meadows Viking site • Iceberg Alley • Cape Spear"},
-"Prince Edward Island":{cap:"Charlottetown",big:"Charlottetown",tax:"15% HST",tz:"Atlantic (AT)",note:"Smallest province; birthplace of Confederation.",spots:"Cavendish & Anne of Green Gables • PEI National Park beaches • Charlottetown waterfront • Confederation Bridge • North Cape"},
+"Prince Edward Island":{cap:"Charlottetown",big:"Charlottetown",tax:"15% HST",tz:"Atlantic (AT)",note:"Smallest province; birthplace of Confederation. Minimum wage is $17.30/hr, rising to a pre-set $17.60 on Apr 1, 2027.",spots:"Cavendish & Anne of Green Gables • PEI National Park beaches • Charlottetown waterfront • Confederation Bridge • North Cape"},
 "Yukon":{cap:"Whitehorse",big:"Whitehorse",tax:"5% GST only",tz:"Yukon (YT, no DST)",note:"Territory in Canada's northwest.",spots:"Kluane National Park • Dawson City (Klondike gold rush) • Northern lights, Whitehorse • Miles Canyon • Tombstone Territorial Park"},
 "Northwest Territories":{cap:"Yellowknife",big:"Yellowknife",tax:"5% GST only",tz:"Mountain (MT)",note:"Northern lights territory.",spots:"Northern lights, Yellowknife • Nahanni National Park • Great Slave Lake • Wood Buffalo National Park • Ingraham Trail"},
 "Nunavut":{cap:"Iqaluit",big:"Iqaluit",tax:"5% GST only",tz:"Eastern/Central/Mountain",note:"Canada's newest and largest territory, created in 1999.",spots:"Auyuittuq National Park • Sylvia Grinnell Territorial Park, Iqaluit • Inuit art & culture • Arctic wildlife viewing • Qaummaarviit Historic Park"}};
@@ -184,16 +235,51 @@ function renderFX(){let R=window.FXRATES;['USD','EUR','GBP','INR','AED','AUD','J
 renderFX();
 (async()=>{const urls=['https://api.frankfurter.app/latest?from=CAD&to=USD,EUR,GBP,INR,AUD,JPY,CHF,CNY','https://api.frankfurter.dev/v1/latest?from=CAD&to=USD,EUR,GBP,INR,AUD,JPY,CHF,CNY'];for(const u of urls){try{const r=await fetch(u);if(!r.ok)continue;const j=await r.json();if(j&&j.rates&&j.rates.USD){let rr={CAD:1};for(let k in j.rates)rr[k]=j.rates[k];window.FXRATES={date:j.date||FXFALL.date,rates:fxWithAED(rr)};renderFX();let st=document.getElementById('fxstatus');if(st)st.textContent='Live rates loaded • ECB reference rates for '+window.FXRATES.date+'.';break}}catch(e){}}})();
 
-window.FX=1.4412;
+window.FX=1.4449;
 (async()=>{try{
  const r=await fetch('https://www.bankofcanada.ca/valet/observations/V39079,FXUSDCAD,V80691311/json?recent=5');
  if(!r.ok)throw 0; const j=await r.json(),o=j.observations||[];
  const last=k=>{for(let i=o.length-1;i>=0;i--)if(o[i][k]&&o[i][k].v)return[o[i].d,parseFloat(o[i][k].v)];return null};
  let a=last('V39079'),f=last('FXUSDCAD'),pr=last('V80691311');
- if(a){$('bocrate').textContent=a[1].toFixed(2)+'%';$('bocnote').textContent='Bank of Canada \u2022 '+a[0]}
+ if(a){$('bocrate').textContent=a[1].toFixed(2)+'%';$('bocnote').textContent='Bank of Canada \u2022 '+a[0]+' • Next decision Jan 27, 2027'}
  if(f){window.FX=f[1];$('fxrate').textContent=f[1].toFixed(4);$('fxnote').textContent='Bank of Canada daily rate \u2022 '+f[0]}
  if(pr){$('primerate').textContent=pr[1].toFixed(2)+'%';$('primenote').textContent='Bank of Canada weekly series \u2022 '+pr[0]}
  if(a||f)$('dashnote').textContent='Live rates from the Bank of Canada (free Valet API). Always confirm money decisions with the official source.';
 }catch(e){}})();
 </script><script>document.getElementById("burger").onclick=function(){document.getElementById("mnav").classList.toggle("open")};document.querySelectorAll("#mnav a").forEach(a=>a.onclick=()=>document.getElementById("mnav").classList.remove("open"));</script>
+<script>
+// --- Weather (Open-Meteo, live, no key) ---
+const WXCITIES=[
+['Toronto, Ontario',43.65,-79.38,'America/Toronto'],
+['Cambridge, Ontario',43.36,-80.31,'America/Toronto'],
+['Kitchener, Ontario',43.45,-80.49,'America/Toronto'],
+['Ottawa, Ontario',45.42,-75.70,'America/Toronto'],
+['Montreal, Quebec',45.50,-73.57,'America/Toronto'],
+['Vancouver, British Columbia',49.28,-123.12,'America/Vancouver'],
+['Calgary, Alberta',51.05,-114.07,'America/Edmonton'],
+['Winnipeg, Manitoba',49.90,-97.14,'America/Winnipeg'],
+['Halifax, Nova Scotia',44.65,-63.57,'America/Halifax']];
+const WMO={0:['☀️','Clear sky'],1:['🌤️','Mainly clear'],2:['⛅','Partly cloudy'],3:['☁️','Overcast'],45:['🌫️','Fog'],48:['🌫️','Fog with frost'],51:['🌦️','Light drizzle'],53:['🌦️','Drizzle'],55:['🌦️','Heavy drizzle'],56:['🌧️','Freezing drizzle'],57:['🌧️','Freezing drizzle'],61:['🌧️','Light rain'],63:['🌧️','Rain'],65:['🌧️','Heavy rain'],66:['🌧️','Freezing rain'],67:['🌧️','Freezing rain'],71:['🌨️','Light snow'],73:['🌨️','Snow'],75:['🌨️','Heavy snow'],77:['🌨️','Snow grains'],80:['🌦️','Light rain showers'],81:['🌦️','Rain showers'],82:['🌦️','Heavy rain showers'],85:['🌨️','Snow showers'],86:['🌨️','Snow showers'],95:['⛈️','Thunderstorm'],96:['⛈️','Thunderstorm with hail'],99:['⛈️','Thunderstorm with hail']};
+const wxSel=document.getElementById('wxCity');
+if(wxSel){wxSel.innerHTML=WXCITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
+const wxLoad=async()=>{const c=WXCITIES[+wxSel.value||0],out=document.getElementById('wxOut'),days=document.getElementById('wxDays');
+out.innerHTML='<div class="stat"><small>Weather</small><b>Loading…</b><small>Fetching the latest conditions for '+c[0]+'.</small></div>';days.innerHTML='';
+try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c[1]}&longitude=${c[2]}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=5&timezone=${encodeURIComponent(c[3])}`);
+if(!r.ok)throw 0;const j=await r.json(),cu=j.current,w=WMO[cu.weather_code]||['🌡️','—'];
+out.innerHTML=`<div class="stat"><small>${c[0]} — now</small><b>${w[0]} ${Math.round(cu.temperature_2m)}°C</b><small>${w[1]} • Feels like ${Math.round(cu.apparent_temperature)}°C</small></div>`+
+`<div class="stat"><small>Wind</small><b>${Math.round(cu.wind_speed_10m)} km/h</b><small>Humidity ${cu.relative_humidity_2m}%</small></div>`+
+`<div class="stat"><small>Today</small><b>${Math.round(j.daily.temperature_2m_min[0])}° / ${Math.round(j.daily.temperature_2m_max[0])}°C</b><small>Low / high • Open-Meteo, live</small></div>`;
+days.innerHTML=j.daily.time.map((d,i)=>{const dw=WMO[j.daily.weather_code[i]]||['🌡️',''];const dn=new Date(d+'T12:00:00').toLocaleDateString('en-CA',{weekday:'short'});return `<div class="stat"><small>${i==0?'Today':dn}</small><b style="font-size:22px">${dw[0]} ${Math.round(j.daily.temperature_2m_min[i])}° / ${Math.round(j.daily.temperature_2m_max[i])}°</b><small>${dw[1]}</small></div>`}).join('');
+}catch(e){out.innerHTML='<div class="stat"><small>Weather</small><b>Unavailable</b><small>Live weather could not load — check Environment Canada for the forecast.</small></div>'}};
+wxSel.onchange=wxLoad;wxLoad();}
+// --- Countdown to the next Bank of Canada decision ---
+(function(){const el=document.getElementById('boccount');if(!el)return;const target=new Date('2027-01-27T09:45:00-05:00');
+const tick=()=>{let ms=target-new Date();if(ms<=0){el.textContent='Decision day — watch for the 9:45 a.m. ET announcement.';return}
+let d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),sec=Math.floor(ms%6e4/1e3);
+el.textContent='In '+d+' days, '+h+' hrs, '+m+' min, '+sec+' sec';};
+tick();setInterval(tick,1000);})();
+// --- "Days away" labels ---
+document.querySelectorAll('.daysaway').forEach(el=>{const p=el.dataset.date.split('-').map(Number),t=new Date(p[0],p[1]-1,p[2]),now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());const n=Math.round((t-today)/864e5);
+el.textContent=n<0?'Date has passed':n==0?'Today!':n==1?'Tomorrow — 1 day away':'In '+n+' days';});
+</script>
 </body></html>
