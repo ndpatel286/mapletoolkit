@@ -239,7 +239,7 @@ window.FX=1.4449;
 (async()=>{try{
  const r=await fetch('https://www.bankofcanada.ca/valet/observations/V39079,FXUSDCAD,V80691311/json?recent=5');
  if(!r.ok)throw 0; const j=await r.json(),o=j.observations||[];
- const last=k=>{for(let i=o.length-1;i>=0;i--)if(o[i][k]&&o[i][k].v)return[o[i].d,parseFloat(o[i][k].v)];return null};
+ const last=k=>{let best=null;for(let i=0;i<o.length;i++)if(o[i][k]&&o[i][k].v&&(!best||o[i].d>best[0]))best=[o[i].d,parseFloat(o[i][k].v)];return best};
  let a=last('V39079'),f=last('FXUSDCAD'),pr=last('V80691311');
  if(a){$('bocrate').textContent=a[1].toFixed(2)+'%';$('bocnote').textContent='Bank of Canada \u2022 '+a[0]+' • Next decision Jan 27, 2027'}
  if(f){window.FX=f[1];$('fxrate').textContent=f[1].toFixed(4);$('fxnote').textContent='Bank of Canada daily rate \u2022 '+f[0]}
