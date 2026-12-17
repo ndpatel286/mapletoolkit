@@ -106,7 +106,7 @@ const T=[
 ['🧾','Business','Invoice total','Subtotal + HST, ready to send.',[['Subtotal $','s',1000],['Province','prov',Object.keys(HST)]],v=>{let r=HST[v.prov];return `Subtotal: ${money(v.s)}\nTax (${r}%): ${money(v.s*r/100)}\nTotal due: ${money(v.s*(1+r/100))}`}],
 ];
 let cat='All';const cats=['All',...new Set(T.map(t=>t[1]))];
-$('chips').innerHTML=cats.map(c=>`<button class="chip${c=='All'?' on':''}" data-c="${c}">${c}</button>`).join('');
+$('chips').innerHTML=cats.map(c=>`<button class="chip${c=='All'?' on':''}" data-c="${c}">${c} (${c=='All'?T.length:T.filter(t=>t[1]==c).length})</button>`).join('');
 document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==b));render()});
 $('q').oninput=render;
 function render(){let q=$('q').value.toLowerCase(),list=T.filter(t=>(cat=='All'||t[1]==cat)&&(t[2]+t[3]+t[1]).toLowerCase().includes(q));
