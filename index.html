@@ -1,0 +1,157 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maple Toolkit — Free Canadian Tools & Canada Dashboard</title>
+<meta name="description" content="Free in-browser tools for Canadians: money, tax, text, developer, health and everyday calculators, plus a Canada dashboard. No sign-up, files stay on your device.">
+<style>
+:root{--red:#d80621;--ink:#14213d;--mut:#5b6b82;--bg:#fff8f5;--card:#fff;--line:#f0ddd6;--mint:#e8f7f1}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);font-size:18px;line-height:1.5}
+header{position:sticky;top:0;background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+.nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+.logo{font-weight:900;font-size:26px}.logo span{color:var(--red)}nav a{color:var(--ink);text-decoration:none;font-weight:650;margin-left:18px}
+.hero{max-width:1180px;margin:auto;padding:56px 20px 26px;text-align:center}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.05;margin:8px 0}h1 em{color:var(--red);font-style:normal}
+.sub{color:var(--mut);font-size:21px;max-width:760px;margin:14px auto}
+.search{width:min(680px,100%);padding:17px 20px;border:2px solid var(--line);border-radius:999px;font-size:19px;background:#fff}
+.chips{margin:18px 0}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;margin:4px;cursor:pointer;font-size:16px}.chip.on{background:var(--red);color:#fff;border-color:var(--red)}
+.wrap{max-width:1180px;margin:auto;padding:10px 20px 60px}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:22px 0 38px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}.stat b{font-size:32px;display:block}.stat small{color:var(--mut)}
+h2{font-size:34px;margin:34px 0 6px}.note{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;cursor:pointer;text-align:left;font:inherit;width:100%}
+.tool:hover{border-color:var(--red);transform:translateY(-2px)} .tool .ic{font-size:30px}.tool h3{margin:8px 0 4px;font-size:20px}.tool p{margin:0;color:var(--mut);font-size:16px}.tag{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+dialog{border:0;border-radius:24px;max-width:640px;width:calc(100% - 28px);padding:26px}dialog::backdrop{background:#14213d88}
+label{display:block;font-weight:700;margin:14px 0 5px}input,textarea,select{width:100%;padding:13px;border:1.5px solid #d9e1ec;border-radius:12px;font:inherit}
+.out{background:var(--mint);border-radius:14px;padding:16px;margin-top:16px;white-space:pre-wrap;word-break:break-word;min-height:56px}
+.btn{background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:800;cursor:pointer;margin-top:16px}
+.btn2{background:#eef2f7;color:var(--ink)}footer{background:#14213d;color:#dbe6f5;padding:36px 20px;text-align:center}
+@media(max-width:640px){nav{display:none}.hero{padding-top:34px}}
+</style></head><body>
+<header><div class="nav"><div class="logo">🍁 Maple<span>Toolkit</span></div><nav><a href="#canada">Canada</a><a href="#provinces">Provinces</a><a href="#tools">Tools</a><a href="#about">About</a></nav></div></header>
+<section class="hero"><div class="tag">Free • No sign-up • Private by design</div>
+<h1>Everyday tools,<br>made for <em>Canada</em> 🇨🇦</h1>
+<p class="sub">Money, tax, text, developer, health and home calculators that run right in your browser. Nothing you type is uploaded.</p>
+<input class="search" id="q" placeholder="🔎 Search tools… try “mortgage”, “HST”, “password”">
+<div class="chips" id="chips"></div></section>
+<main class="wrap">
+<section id="canada"><h2>🍁 Canada dashboard</h2><p class="note" id="dashnote">Live Bank of Canada rates load automatically when available; snapshot below was checked Dec 16, 2026. Always confirm money decisions with the official source.</p>
+<div class="dash">
+<div class="stat"><small>Bank of Canada policy rate</small><b id="bocrate">2.75%</b><small id="bocnote">Raised Dec 9, 2026 • Next decision Jan 27, 2027</small></div>
+<div class="stat"><small>USD / CAD</small><b id="fxrate">1.4412</b><small id="fxnote">Bank of Canada daily rate, Dec 15, 2026</small></div>
+<div class="stat"><small>2026 TFSA limit</small><b>$7,000</b><small>$109,000 total room if eligible since 2009</small></div>
+<div class="stat"><small>2026 RRSP dollar limit</small><b>$33,810</b><small>18% of 2025 earned income, whichever is less</small></div>
+<div class="stat"><small>FHSA</small><b>$8,000/yr</b><small>$40,000 lifetime</small></div>
+<div class="stat"><small>Prime rate</small><b id="primerate">4.70%</b><small id="primenote">Bank of Canada weekly series, Dec 9, 2026</small></div>
+</div></section>
+<section id="provinces"><h2>🗺️ Provinces & territories</h2><p class="note">Pick a province or territory for its capital, largest city, sales tax, time zone and top tourist destinations. Tax rates checked Dec 2026 — confirm with CRA / Revenu Québec before filing.</p>
+<select id="prov" style="width:100%;padding:14px;border-radius:12px;border:1px solid #d7e3ee;font-size:17px;margin:10px 0"></select>
+<div class="dash" id="provOut"></div>
+<div class="grid" id="provGrid" style="margin-top:14px"></div></section>
+<section id="tools"><h2>🧰 Free tools</h2><p class="note" id="count"></p><div class="grid" id="grid"></div></section>
+<section id="about"><h2>Why Maple Toolkit?</h2><p class="note">One clean place for the small jobs Canadians search for every day — in CAD, with Canadian tax and benefit rules, in plain language. Built to stay free and fast: static hosting, no accounts, no uploads.</p></section>
+</main>
+<footer>🍁 Maple Toolkit — free tools for Canadians.<br><small>Estimates only, not financial or tax advice. Confirm with CRA / Bank of Canada.</small></footer>
+<dialog id="dlg"><button class="btn btn2" onclick="dlg.close()" style="float:right;margin:0">✕ Close</button><div id="body"></div></dialog>
+<script>
+const $=id=>document.getElementById(id), money=n=>'$'+Number(n||0).toLocaleString('en-CA',{minimumFractionDigits:2,maximumFractionDigits:2}), num=(v,d=0)=>{const n=parseFloat(v);return isNaN(n)?d:n};
+const HST={Ontario:13,'British Columbia':12,Alberta:5,Saskatchewan:11,Manitoba:12,Quebec:14.975,'New Brunswick':15,'Nova Scotia':14,'Prince Edward Island':15,'Newfoundland and Labrador':15,'Yukon':5,'Northwest Territories':5,Nunavut:5};
+const T=[
+['💰','Money','Mortgage calculator','Monthly payment for a Canadian mortgage (semi-annual compounding).',[['Home price $','p',600000],['Down payment $','d',120000],['Rate %','r',4.5],['Years','y',25]],v=>{let L=v.p-v.d,i=Math.pow(1+v.r/200,1/6)-1,n=v.y*12,m=L*i/(1-Math.pow(1+i,-n));return `Loan: ${money(L)}\nMonthly payment: ${money(m)}\nTotal interest: ${money(m*n-L)}`}],
+['🧾','Money','HST / GST calculator','Add or remove sales tax by province.',[['Amount $','a',100],['Province','prov',Object.keys(HST)]],v=>{let r=HST[v.prov];return `${v.prov}: ${r}%\nTax: ${money(v.a*r/100)}\nTotal: ${money(v.a*(1+r/100))}\nIf ${money(v.a)} already includes tax, pre-tax is ${money(v.a/(1+r/100))}`}],
+['🍽️','Money','Tip calculator','Split a restaurant bill fairly.',[['Bill $','b',80],['Tip %','t',18],['People','n',2]],v=>`Tip: ${money(v.b*v.t/100)}\nTotal: ${money(v.b*(1+v.t/100))}\nEach person: ${money(v.b*(1+v.t/100)/Math.max(1,v.n))}`],
+['📈','Money','Compound interest','See savings grow over time.',[['Start $','p',10000],['Monthly $','m',300],['Return %/yr','r',6],['Years','y',20]],v=>{let b=v.p;for(let i=0;i<v.y*12;i++)b=b*(1+v.r/1200)+v.m;return `Future value: ${money(b)}\nYou put in: ${money(v.p+v.m*v.y*12)}`}],
+['🏦','Money','Loan payment','Payment for a car or personal loan.',[['Loan $','p',30000],['Rate %','r',7],['Years','y',5]],v=>{let i=v.r/1200,n=v.y*12,m=i?v.p*i/(1-Math.pow(1+i,-n)):v.p/n;return `Monthly: ${money(m)}\nTotal interest: ${money(m*n-v.p)}`}],
+['💱','Money','USD ⇄ CAD','Convert using the latest Bank of Canada daily rate loaded on this page.',[['Amount','a',100],['From','from',['USD','CAD']]],v=>v.from=='USD'?`${money(v.a)} USD = ${money(v.a*window.FX)} CAD (rate ${window.FX})`:`${money(v.a)} CAD = ${money(v.a/window.FX)} USD (rate ${window.FX})`],
+['🍁','Canada','TFSA room estimator','2026 limit is $7,000; total $109,000 if eligible since 2009.',[['Year you turned 18','y',2010],['Already contributed $','c',20000]],v=>{const lim={2009:5000,2010:5000,2011:5000,2012:5000,2013:5500,2014:5500,2015:10000,2016:5500,2017:5500,2018:5500,2019:6000,2020:6000,2021:6000,2022:6000,2023:6500,2024:7000,2025:7000,2026:7000};let s=0;for(let y=Math.max(2009,v.y);y<=2026;y++)s+=lim[y]||0;return `Total room earned: ${money(s)}\nEstimated room left: ${money(Math.max(0,s-v.c))}\n(Withdrawals add back next year — check CRA My Account.)`}],
+['🍁','Canada','RRSP new room','18% of last year’s earned income, max $33,810 for 2026.',[['2025 earned income $','i',90000]],v=>`New RRSP room for 2026: ${money(Math.min(33810,v.i*.18))}\nPlus any unused room carried forward.`],
+['🏠','Canada','FHSA tracker','First-home savings: $8,000/yr, $40,000 lifetime.',[['Years since opening','y',2],['Contributed $','c',10000]],v=>`Room earned: ${money(Math.min(40000,v.y*8000))}\nRoom left: ${money(Math.max(0,Math.min(40000,v.y*8000)-v.c))}`],
+['🧮','Money','Percentage calculator','Percent of, increase and decrease.',[['Number','a',200],['Percent %','p',15]],v=>`${v.p}% of ${v.a} = ${(v.a*v.p/100).toFixed(2)}\nIncrease: ${(v.a*(1+v.p/100)).toFixed(2)}\nDecrease: ${(v.a*(1-v.p/100)).toFixed(2)}`],
+['✍️','Text','Word counter','Words, characters, sentences, reading time.',[['Your text','t','textarea']],v=>{let s=v.t||'',w=(s.trim().match(/\S+/g)||[]).length;return `Words: ${w}\nCharacters: ${s.length}\nSentences: ${(s.match(/[.!?]+/g)||[]).length}\nReading time: ${Math.max(1,Math.round(w/200))} min`}],
+['🔠','Text','Case converter','UPPER, lower, Title and Sentence case.',[['Your text','t','textarea']],v=>{let s=v.t||'';return `UPPER: ${s.toUpperCase()}\nlower: ${s.toLowerCase()}\nTitle: ${s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}`}],
+['🔗','Text','Slug generator','Make a clean URL slug from a title.',[['Title','t','Best Tools in Canada!']],v=>(v.t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')],
+['🔐','Developer','Password generator','Strong random password, made on your device.',[['Length','n',20]],v=>{let c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%&*',a=new Uint32Array(Math.min(64,Math.max(8,v.n)));crypto.getRandomValues(a);return [...a].map(x=>c[x%c.length]).join('')}],
+['🆔','Developer','UUID generator','Random version-4 UUIDs.',[['How many','n',5]],v=>Array.from({length:Math.min(50,Math.max(1,v.n))},()=>crypto.randomUUID()).join('\n')],
+['🧑‍💻','Developer','JSON formatter','Pretty-print and validate JSON.',[['JSON','t','textarea']],v=>{try{return JSON.stringify(JSON.parse(v.t),null,2)}catch(e){return '⚠️ Invalid JSON: '+e.message}}],
+['🔡','Developer','Base64 encode / decode','Convert text to and from Base64.',[['Text','t','textarea'],['Mode','m',['Encode','Decode']]],v=>{try{return v.m=='Encode'?btoa(unescape(encodeURIComponent(v.t))):decodeURIComponent(escape(atob(v.t.trim())))}catch(e){return '⚠️ Could not convert that.'}}],
+['🌐','Developer','URL encode / decode','Make links safe, or read encoded links.',[['Text / URL','t','textarea'],['Mode','m',['Encode','Decode']]],v=>{try{return v.m=='Encode'?encodeURIComponent(v.t):decodeURIComponent(v.t)}catch(e){return '⚠️ Could not convert that.'}}],
+['🎨','Design','HEX ⇄ RGB','Convert colours for web design.',[['HEX colour','t','#d80621']],v=>{let h=(v.t||'').replace('#','');if(h.length!=6)return 'Enter a 6-digit HEX like #d80621';let n=parseInt(h,16);return `RGB: ${(n>>16)&255}, ${(n>>8)&255}, ${n&255}\nCSS: rgb(${(n>>16)&255} ${(n>>8)&255} ${n&255})`}],
+['⚖️','Health','BMI calculator','Body mass index from height and weight.',[['Height cm','h',175],['Weight kg','w',75]],v=>{let b=v.w/Math.pow(v.h/100,2);return `BMI: ${b.toFixed(1)}\n${b<18.5?'Underweight':b<25?'Healthy range':b<30?'Overweight':'Obese range'} (general guide only)`}],
+['🎂','Everyday','Age calculator','Exact age from a birth date.',[['Birth date','d','date']],v=>{let b=new Date(v.d),n=new Date();if(isNaN(b))return 'Pick a date.';let y=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))y--;return `Age: ${y} years\nDays lived: ${Math.floor((n-b)/864e5).toLocaleString()}`}],
+['📅','Everyday','Days between dates','Count days, weeks and months.',[['Start','a','date'],['End','b','date']],v=>{let d=Math.round((new Date(v.b)-new Date(v.a))/864e5);return isNaN(d)?'Pick both dates.':`${d} days\n${(d/7).toFixed(1)} weeks`}],
+['🌡️','Convert','Temperature','Celsius ⇄ Fahrenheit.',[['Degrees','a',20],['From','f',['Celsius','Fahrenheit']]],v=>v.f=='Celsius'?`${v.a}°C = ${(v.a*9/5+32).toFixed(1)}°F`:`${v.a}°F = ${((v.a-32)*5/9).toFixed(1)}°C`],
+['📏','Convert','Length','Metres, feet, km and miles.',[['Value','a',10],['From','f',['metres','feet','km','miles']]],v=>{let m={metres:v.a,feet:v.a*.3048,km:v.a*1000,miles:v.a*1609.34}[v.f];return `${(m).toFixed(2)} m • ${(m*3.28084).toFixed(2)} ft • ${(m/1000).toFixed(3)} km • ${(m/1609.34).toFixed(3)} miles`}],
+['⚖️','Convert','Weight','Kilograms ⇄ pounds.',[['Value','a',70],['From','f',['kg','lb']]],v=>v.f=='kg'?`${v.a} kg = ${(v.a*2.20462).toFixed(1)} lb`:`${v.a} lb = ${(v.a/2.20462).toFixed(1)} kg`],
+['⛽','Canada','Fuel cost','Trip fuel cost in litres and dollars.',[['Distance km','d',400],['Use L/100km','u',8],['Price $/L','p',1.55]],v=>`Fuel needed: ${(v.d*v.u/100).toFixed(1)} L\nCost: ${money(v.d*v.u/100*v.p)}`],
+['🏡','Canada','Rent vs buy check','Simple monthly cost comparison.',[['Rent $/mo','r',2200],['Mortgage $/mo','m',2800],['Tax+insurance+upkeep $/mo','o',650]],v=>`Renting: ${money(v.r)}/mo\nOwning: ${money(v.m+v.o)}/mo\nDifference: ${money(Math.abs(v.r-v.m-v.o))}/mo ${v.r<v.m+v.o?'cheaper to rent (before equity)':'cheaper to own'}`],
+['🎓','Canada','RESP grant check','CESG pays 20% on the first $2,500/yr.',[['Contributed this year $','c',2500]],v=>`Basic CESG grant: ${money(Math.min(2500,v.c)*.2)}\nLifetime grant max: $7,200 per child`],
+['👶','Canada','CCB reminder','Canada Child Benefit is tax-free and paid monthly.',[['Children under 6','a',1],['Children 6–17','b',0]],v=>`You have ${v.a+v.b} child(ren) in the CCB age ranges.\nExact amount depends on family net income — check CRA’s CCB calculator for your number.`],
+['🛒','Money','Discount calculator','Sale price and savings.',[['Price $','p',120],['Off %','d',30]],v=>`You save: ${money(v.p*v.d/100)}\nSale price: ${money(v.p*(1-v.d/100))}`],
+['💼','Money','Hourly ⇄ salary','Convert pay both ways (37.5h week default).',[['Hourly $','h',25],['Hours/week','w',37.5]],v=>`Weekly: ${money(v.h*v.w)}\nYearly (52 wks): ${money(v.h*v.w*52)}`],
+['🏖️','Everyday','Vacation days','Workdays between two dates.',[['Start','a','date'],['End','b','date']],v=>{let s=new Date(v.a),e=new Date(v.b),n=0;for(let d=new Date(s);d<=e;d.setDate(d.getDate()+1))if(d.getDay()%6)n++;return isNaN(n)?'Pick both dates.':`${n} weekdays (before holidays)`}],
+['🔢','Everyday','Random number','Pick a number in a range.',[['Min','a',1],['Max','b',100]],v=>String(Math.floor(Math.random()*(v.b-v.a+1))+v.a)],
+['🪙','Everyday','Coin flip & dice','Quick decisions, fairly random.',[['Roll','m',['Coin','Dice (d6)','Dice (d20)']]],v=>v.m=='Coin'?(Math.random()<.5?'🪙 Heads':'🪙 Tails'):'🎲 '+(1+Math.floor(Math.random()*(v.m.includes('20')?20:6)))],
+['📐','Convert','Area','Square metres ⇄ square feet.',[['Value','a',100],['From','f',['m²','ft²']]],v=>v.f=='m²'?`${v.a} m² = ${(v.a*10.7639).toFixed(1)} ft²`:`${v.a} ft² = ${(v.a/10.7639).toFixed(1)} m²`],
+['🧊','Convert','Volume','Litres, gallons and cups.',[['Litres','a',4]],v=>`${v.a} L = ${(v.a*.264172).toFixed(2)} US gal • ${(v.a*4.22675).toFixed(1)} cups`],
+['⏱️','Everyday','Time converter','Minutes, hours and days.',[['Minutes','a',150]],v=>`${v.a} min = ${(v.a/60).toFixed(2)} hours = ${(v.a/1440).toFixed(3)} days`],
+['🔤','Text','Remove duplicate lines','Clean up lists instantly.',[['Lines','t','textarea']],v=>[...new Set((v.t||'').split('\n'))].join('\n')],
+['↕️','Text','Sort lines A–Z','Alphabetize any list.',[['Lines','t','textarea']],v=>(v.t||'').split('\n').filter(Boolean).sort((a,b)=>a.localeCompare(b)).join('\n')],
+['🔍','Text','Find & replace','Swap words in text.',[['Text','t','textarea'],['Find','f',''],['Replace with','r','']],v=>v.f?(v.t||'').split(v.f).join(v.r):'Type what to find.'],
+['#️⃣','Developer','SHA-256 hash','Hash text securely in your browser.',[['Text','t','textarea']],async v=>{let h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v.t||''));return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}],
+['🕐','Developer','Unix timestamp','Convert seconds since epoch to a date.',[['Timestamp','a',Math.floor(Date.now()/1000)]],v=>new Date(v.a*1000).toLocaleString('en-CA',{timeZone:'America/Toronto'})+' (Toronto)'],
+['🌈','Design','Colour palette','Five harmonious colours from one base.',[['Base HEX','t','#d80621']],v=>{let h=(v.t||'#d80621').replace('#',''),n=parseInt(h,16),r=(n>>16)&255,g=(n>>8)&255,b=n&255,f=[1,.75,.5,.3,1.25];return f.map(k=>'#'+[r,g,b].map(x=>Math.min(255,Math.round(x*k)).toString(16).padStart(2,'0')).join('')).join('\n')}],
+['🏃','Health','Pace calculator','Running pace per kilometre.',[['Distance km','d',10],['Minutes','m',55]],v=>{let p=v.m/v.d;return `Pace: ${Math.floor(p)}:${String(Math.round(p%1*60)).padStart(2,'0')} /km\nSpeed: ${(v.d/(v.m/60)).toFixed(1)} km/h`}],
+['💧','Health','Water intake','Daily water guide by body weight.',[['Weight kg','w',75]],v=>`About ${((v.w*35)/1000).toFixed(1)} litres/day (35 ml per kg, general guide)`],
+['🧮','Money','Break-even','Units needed to cover fixed costs.',[['Fixed costs $','f',5000],['Price each $','p',40],['Cost each $','c',18]],v=>v.p>v.c?`Break-even: ${Math.ceil(v.f/(v.p-v.c))} units`:'Price must be above cost.' ],
+['📦','Business','Profit margin','Margin and markup from cost and price.',[['Cost $','c',18],['Price $','p',40]],v=>`Profit: ${money(v.p-v.c)}\nMargin: ${((v.p-v.c)/v.p*100).toFixed(1)}%\nMarkup: ${((v.p-v.c)/v.c*100).toFixed(1)}%`],
+['🧾','Business','Invoice total','Subtotal + HST, ready to send.',[['Subtotal $','s',1000],['Province','prov',Object.keys(HST)]],v=>{let r=HST[v.prov];return `Subtotal: ${money(v.s)}\nTax (${r}%): ${money(v.s*r/100)}\nTotal due: ${money(v.s*(1+r/100))}`}],
+];
+let cat='All';const cats=['All',...new Set(T.map(t=>t[1]))];
+$('chips').innerHTML=cats.map(c=>`<button class="chip${c=='All'?' on':''}" data-c="${c}">${c}</button>`).join('');
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==b));render()});
+$('q').oninput=render;
+function render(){let q=$('q').value.toLowerCase(),list=T.filter(t=>(cat=='All'||t[1]==cat)&&(t[2]+t[3]+t[1]).toLowerCase().includes(q));
+$('count').textContent=list.length+' tools — tap one to use it. Everything runs on your device.';
+$('grid').innerHTML=list.map(t=>`<button class="tool" onclick="openTool(${T.indexOf(t)})"><div class="ic">${t[0]}</div><div class="tag">${t[1]}</div><h3>${t[2]}</h3><p>${t[3]}</p></button>`).join('')||'<p>No tools match — try another word.</p>'}
+async function openTool(i){let t=T[i];$('body').innerHTML=`<div style="font-size:40px">${t[0]}</div><h2 style="margin:4px 0">${t[2]}</h2><p class="note">${t[3]}</p>`+
+t[4].map(f=>`<label>${f[0]}</label>`+(Array.isArray(f[2])?`<select id="f_${f[1]}">${f[2].map(o=>`<option>${o}</option>`).join('')}</select>`:f[2]=='textarea'?`<textarea id="f_${f[1]}" rows="5"></textarea>`:f[2]=='date'?`<input type="date" id="f_${f[1]}">`:`<input id="f_${f[1]}" value="${f[2]}">`)).join('')+
+`<button class="btn" id="run">Calculate</button> <button class="btn btn2" id="copy">Copy result</button><div class="out" id="out">Your result will appear here.</div>`;
+$('dlg').showModal();
+const run=async()=>{let v={};t[4].forEach(f=>{let e=$('f_'+f[1]);v[f[1]]=e.type=='number'||(!isNaN(parseFloat(e.value))&&e.tagName=='INPUT'&&e.type!='date')?num(e.value):e.value});$('out').textContent=await t[5](v)};
+$('run').onclick=run;$('copy').onclick=()=>navigator.clipboard.writeText($('out').textContent);run()}
+render();
+
+const PROV={
+"Ontario":{cap:"Toronto",big:"Toronto",tax:"13% HST",tz:"Eastern (ET)",note:"Canada's most populous province; Ottawa, the national capital, is here.",spots:"Niagara Falls • CN Tower, Toronto • Algonquin Provincial Park • Parliament Hill, Ottawa • Blue Mountain / Collingwood • Thousand Islands"},
+"Quebec":{cap:"Quebec City",big:"Montreal",tax:"5% GST + 9.975% QST",tz:"Eastern (ET)",note:"French is the official language; QST is collected by Revenu Québec.",spots:"Old Quebec City • Mont-Tremblant • Old Montreal • Château Frontenac • Gaspé Peninsula & Percé Rock • Montmorency Falls"},
+"British Columbia":{cap:"Victoria",big:"Vancouver",tax:"5% GST + 7% PST",tz:"Pacific (PT)",note:"West coast province; most of BC does not observe daylight time changes the same way — check local time.",spots:"Vancouver & Stanley Park • Whistler • Victoria & Butchart Gardens • Pacific Rim / Tofino • Yoho & Glacier National Parks • Okanagan wine country"},
+"Alberta":{cap:"Edmonton",big:"Calgary",tax:"5% GST only",tz:"Mountain (MT)",note:"No provincial sales tax.",spots:"Banff National Park & Lake Louise • Jasper National Park • Calgary Stampede • Drumheller & Royal Tyrrell Museum • Canmore • Icefields Parkway"},
+"Manitoba":{cap:"Winnipeg",big:"Winnipeg",tax:"5% GST + 7% RST",tz:"Central (CT)",note:"Geographic centre of Canada.",spots:"Churchill (polar bears & northern lights) • The Forks, Winnipeg • Riding Mountain National Park • Whiteshell Provincial Park • Assiniboine Park Zoo"},
+"Saskatchewan":{cap:"Regina",big:"Saskatoon",tax:"5% GST + 6% PST",tz:"Central (CST, no DST)",note:"Most of Saskatchewan stays on standard time year-round.",spots:"Grasslands National Park • Prince Albert National Park • Wanuskewin Heritage Park • Moose Jaw tunnels • Cypress Hills"},
+"Nova Scotia":{cap:"Halifax",big:"Halifax",tax:"14% HST",tz:"Atlantic (AT)",note:"HST dropped from 15% to 14% on Apr 1, 2025.",spots:"Peggy's Cove • Cabot Trail, Cape Breton • Halifax waterfront • Lunenburg (UNESCO) • Bay of Fundy tides"},
+"New Brunswick":{cap:"Fredericton",big:"Moncton",tax:"15% HST",tz:"Atlantic (AT)",note:"Canada's only officially bilingual province.",spots:"Hopewell Rocks & Bay of Fundy • Fundy National Park • Saint John & Reversing Falls • Magnetic Hill, Moncton • Kouchibouguac National Park"},
+"Newfoundland and Labrador":{cap:"St. John's",big:"St. John's",tax:"15% HST",tz:"Newfoundland (NT, UTC-3:30)",note:"Half-hour time zone offset.",spots:"Gros Morne National Park (UNESCO) • Signal Hill, St. John's • L'Anse aux Meadows Viking site • Iceberg Alley • Cape Spear"},
+"Prince Edward Island":{cap:"Charlottetown",big:"Charlottetown",tax:"15% HST",tz:"Atlantic (AT)",note:"Smallest province; birthplace of Confederation.",spots:"Cavendish & Anne of Green Gables • PEI National Park beaches • Charlottetown waterfront • Confederation Bridge • North Cape"},
+"Yukon":{cap:"Whitehorse",big:"Whitehorse",tax:"5% GST only",tz:"Yukon (YT, no DST)",note:"Territory in Canada's northwest.",spots:"Kluane National Park • Dawson City (Klondike gold rush) • Northern lights, Whitehorse • Miles Canyon • Tombstone Territorial Park"},
+"Northwest Territories":{cap:"Yellowknife",big:"Yellowknife",tax:"5% GST only",tz:"Mountain (MT)",note:"Northern lights territory.",spots:"Northern lights, Yellowknife • Nahanni National Park • Great Slave Lake • Wood Buffalo National Park • Ingraham Trail"},
+"Nunavut":{cap:"Iqaluit",big:"Iqaluit",tax:"5% GST only",tz:"Eastern/Central/Mountain",note:"Canada's newest and largest territory, created in 1999.",spots:"Auyuittuq National Park • Sylvia Grinnell Territorial Park, Iqaluit • Inuit art & culture • Arctic wildlife viewing • Qaummaarviit Historic Park"}};
+const provSel=document.getElementById('prov');
+if(provSel){provSel.innerHTML=Object.keys(PROV).map(k=>`<option>${k}</option>`).join('');
+const showProv=()=>{const k=provSel.value,d=PROV[k];document.getElementById('provOut').innerHTML=
+`<div class="stat"><small>${k} — capital</small><b>${d.cap}</b><small>Largest city: ${d.big}</small></div>`+
+`<div class="stat"><small>Sales tax</small><b>${d.tax}</b><small>Time zone: ${d.tz}</small></div>`+
+`<div class="stat"><small>Top tourist destinations</small><b style="font-size:16px;line-height:1.45">${d.spots}</b></div>`+
+`<div class="stat"><small>Good to know</small><b style="font-size:17px;line-height:1.35">${d.note}</b></div>`;};
+provSel.onchange=showProv;showProv();
+document.getElementById('provGrid').innerHTML=Object.entries(PROV).map(([k,d])=>`<button class="card" style="text-align:left;cursor:pointer" onclick="document.getElementById('prov').value='${k}';document.getElementById('prov').dispatchEvent(new Event('change'));document.getElementById('provinces').scrollIntoView({behavior:'smooth'})"><b>${k}</b><small>Capital: ${d.cap}<br>Tax: ${d.tax}</small></button>`).join('');}
+
+window.FX=1.4412;
+(async()=>{try{
+ const r=await fetch('https://www.bankofcanada.ca/valet/observations/V39079,FXUSDCAD,V80691311/json?recent=5');
+ if(!r.ok)throw 0; const j=await r.json(),o=j.observations||[];
+ const last=k=>{for(let i=o.length-1;i>=0;i--)if(o[i][k]&&o[i][k].v)return[o[i].d,parseFloat(o[i][k].v)];return null};
+ let a=last('V39079'),f=last('FXUSDCAD'),pr=last('V80691311');
+ if(a){$('bocrate').textContent=a[1].toFixed(2)+'%';$('bocnote').textContent='Bank of Canada \u2022 '+a[0]}
+ if(f){window.FX=f[1];$('fxrate').textContent=f[1].toFixed(4);$('fxnote').textContent='Bank of Canada daily rate \u2022 '+f[0]}
+ if(pr){$('primerate').textContent=pr[1].toFixed(2)+'%';$('primenote').textContent='Bank of Canada weekly series \u2022 '+pr[0]}
+ if(a||f)$('dashnote').textContent='Live rates from the Bank of Canada (free Valet API). Always confirm money decisions with the official source.';
+}catch(e){}})();
+</script></body></html>
