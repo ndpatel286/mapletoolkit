@@ -7,6 +7,7 @@
 header{position:sticky;top:0;background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
 .nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;gap:18px;align-items:center;justify-content:space-between}
 .logo{font-weight:900;font-size:26px}.logo span{color:var(--red)}nav a{color:var(--ink);text-decoration:none;font-weight:650;margin-left:18px}
+.cswitch{display:inline-flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;margin:0 auto 16px}.cswitch a{padding:9px 20px;border-radius:999px;text-decoration:none;font-weight:750;color:var(--ink);font-size:18px}.cswitch a.on{background:var(--red);color:#fff}
 .hero{max-width:1180px;margin:auto;padding:56px 20px 26px;text-align:center}
 h1{font-size:clamp(38px,6vw,68px);line-height:1.05;margin:8px 0}h1 em{color:var(--red);font-style:normal}
 .sub{color:var(--mut);font-size:21px;max-width:760px;margin:14px auto}
@@ -24,10 +25,12 @@ label{display:block;font-weight:700;margin:14px 0 5px}input,textarea,select{widt
 .out{background:var(--mint);border-radius:14px;padding:16px;margin-top:16px;white-space:pre-wrap;word-break:break-word;min-height:56px}
 .btn{background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:800;cursor:pointer;margin-top:16px}
 .btn2{background:#eef2f7;color:var(--ink)}footer{background:#14213d;color:#dbe6f5;padding:36px 20px;text-align:center}
-@media(max-width:640px){nav{display:none}.hero{padding-top:34px}}
+.burger{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:24px;line-height:1;padding:7px 13px;cursor:pointer;color:var(--ink)}
+@media(max-width:640px){.burger{display:block}nav{display:none}nav.open{display:flex;flex-direction:column;gap:4px;position:absolute;top:62px;right:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;box-shadow:0 12px 32px rgba(20,33,61,.16);z-index:20}nav.open a{margin:6px 2px;font-size:19px}.hero{padding-top:34px}}
 </style></head><body>
-<header><div class="nav"><div class="logo">🍁 Maple<span>Toolkit</span></div><nav><a href="#canada">Canada</a><a href="#provinces">Provinces</a><a href="#tools">Tools</a><a href="destinations.html">Destinations</a><a href="usa.html">USA</a><a href="#about">About</a></nav></div></header>
-<section class="hero"><div class="tag">Free • No sign-up • Private by design</div>
+<header><div class="nav"><div class="logo">🍁 Maple<span>Toolkit</span></div><button class="burger" id="burger" aria-label="Open menu">☰</button><nav id="mnav"><a href="#canada">Canada</a><a href="#provinces">Provinces</a><a href="#tools">Tools</a><a href="destinations.html">Destinations</a><a href="usa.html">USA</a><a href="#about">About</a></nav></div></header>
+<section class="hero"><div class="cswitch"><a href="index.html" class="on">🇨🇦 Canada</a><a href="usa.html">🇺🇸 USA</a></div><br>
+<div class="tag">Free • No sign-up • Private by design</div>
 <h1>Everyday tools,<br>made for <em>Canada</em> 🇨🇦</h1>
 <p class="sub">Money, tax, text, developer, health and home calculators that run right in your browser. Nothing you type is uploaded.</p>
 <input class="search" id="q" placeholder="🔎 Search tools… try “mortgage”, “HST”, “password”">
@@ -156,4 +159,5 @@ window.FX=1.4412;
  if(pr){$('primerate').textContent=pr[1].toFixed(2)+'%';$('primenote').textContent='Bank of Canada weekly series \u2022 '+pr[0]}
  if(a||f)$('dashnote').textContent='Live rates from the Bank of Canada (free Valet API). Always confirm money decisions with the official source.';
 }catch(e){}})();
-</script></body></html>
+</script><script>document.getElementById("burger").onclick=function(){document.getElementById("mnav").classList.toggle("open")};document.querySelectorAll("#mnav a").forEach(a=>a.onclick=()=>document.getElementById("mnav").classList.remove("open"));</script>
+</body></html>

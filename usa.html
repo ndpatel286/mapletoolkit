@@ -7,6 +7,7 @@
 header{position:sticky;top:0;background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
 .nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;gap:18px;align-items:center;justify-content:space-between}
 .logo{font-weight:900;font-size:26px}.logo span{color:var(--red)}.logo a{color:inherit;text-decoration:none}nav a{color:var(--ink);text-decoration:none;font-weight:650;margin-left:18px}nav a.on{color:var(--red)}
+.cswitch{display:inline-flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;margin:0 auto 16px}.cswitch a{padding:9px 20px;border-radius:999px;text-decoration:none;font-weight:750;color:var(--ink);font-size:18px}.cswitch a.on{background:var(--red);color:#fff}
 .hero{max-width:1180px;margin:auto;padding:56px 20px 26px;text-align:center}
 h1{font-size:clamp(38px,6vw,68px);line-height:1.05;margin:8px 0}h1 em{color:var(--red);font-style:normal}
 .sub{color:var(--mut);font-size:21px;max-width:760px;margin:14px auto}
@@ -28,10 +29,12 @@ td,th{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;font
 .links a{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--ink);text-decoration:none;font-weight:700}
 .links a:hover{border-color:var(--red)}.links a small{display:block;color:var(--mut);font-weight:400}
 footer{background:#14213d;color:#dbe6f5;padding:36px 20px;text-align:center}
-@media(max-width:640px){nav{display:none}.hero{padding-top:34px}}
+.burger{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:24px;line-height:1;padding:7px 13px;cursor:pointer;color:var(--ink)}
+@media(max-width:640px){.burger{display:block}nav{display:none}nav.open{display:flex;flex-direction:column;gap:4px;position:absolute;top:62px;right:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;box-shadow:0 12px 32px rgba(20,33,61,.16);z-index:20}nav.open a{margin:6px 2px;font-size:19px}.hero{padding-top:34px}}
 </style></head><body>
-<header><div class="nav"><div class="logo"><a href="index.html">🍁 Maple<span>Toolkit</span></a></div><nav><a href="index.html">Home</a><a href="index.html#canada">Canada</a><a href="destinations.html">Destinations</a><a href="usa.html" class="on">USA</a></nav></div></header>
-<section class="hero"><div class="tag">Free • No sign-up • Snapshot checked Dec 2026</div>
+<header><div class="nav"><div class="logo"><a href="index.html">🍁 Maple<span>Toolkit</span></a></div><button class="burger" id="burger" aria-label="Open menu">☰</button><nav id="mnav"><a href="index.html">Home</a><a href="index.html#canada">Canada</a><a href="destinations.html">Destinations</a><a href="usa.html" class="on">USA</a></nav></div></header>
+<section class="hero"><div class="cswitch"><a href="index.html">🇨🇦 Canada</a><a href="usa.html" class="on">🇺🇸 USA</a></div><br>
+<div class="tag">Free • No sign-up • Snapshot checked Dec 2026</div>
 <h1>The USA, in <em>one page</em> 🇺🇸</h1>
 <p class="sub">Key US numbers, all 50 states, tax estimators and official links — handy if you shop, travel, work or are thinking of moving south of the border. Figures are a dated snapshot, not a live feed; each one names its official source.</p></section>
 <main class="wrap">
@@ -111,4 +114,5 @@ $('ft_out').textContent=`Income: ${money(inc)}\nStandard deduction (single, 2026
 $('ft_run').onclick=runFedTax; runFedTax();
 (async()=>{try{const r=await fetch('https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?recent=5'); if(!r.ok)throw 0; const j=await r.json(),o=j.observations||[];
 for(let i=o.length-1;i>=0;i--){if(o[i].FXUSDCAD&&o[i].FXUSDCAD.v){$('usfx').textContent=parseFloat(o[i].FXUSDCAD.v).toFixed(4);$('usfxnote').textContent='Live Bank of Canada daily rate • '+o[i].d;break;}}}catch(e){}})();
-</script></body></html>
+</script><script>document.getElementById("burger").onclick=function(){document.getElementById("mnav").classList.toggle("open")};document.querySelectorAll("#mnav a").forEach(a=>a.onclick=()=>document.getElementById("mnav").classList.remove("open"));</script>
+</body></html>
