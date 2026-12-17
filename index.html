@@ -45,6 +45,19 @@ label{display:block;font-weight:700;margin:14px 0 5px}input,textarea,select{widt
 <div class="stat"><small>FHSA</small><b>$8,000/yr</b><small>$40,000 lifetime</small></div>
 <div class="stat"><small>Prime rate</small><b id="primerate">4.70%</b><small id="primenote">Bank of Canada weekly series, Dec 9, 2026</small></div>
 </div></section>
+<section id="currency"><h2>💱 Currency rates</h2><p class="note">What 1 Canadian dollar buys today in the currencies Canadians ask about most. Rates load live when available; the date on each card is the rate date.</p>
+<div class="dash">
+<div class="stat"><small>1 CAD in US dollars (USD)</small><b id="fxrUSD">0.6926</b><small>ECB reference rate • <span class="fxdate">2026-12-17</span></small></div>
+<div class="stat"><small>1 CAD in euros (EUR)</small><b id="fxrEUR">0.6466</b><small>ECB reference rate • <span class="fxdate">2026-12-17</span></small></div>
+<div class="stat"><small>1 CAD in British pounds (GBP)</small><b id="fxrGBP">0.5422</b><small>ECB reference rate • <span class="fxdate">2026-12-17</span></small></div>
+<div class="stat"><small>1 CAD in Indian rupees (INR)</small><b id="fxrINR">63.93</b><small>ECB reference rate • <span class="fxdate">2026-12-17</span></small></div>
+<div class="stat"><small>1 CAD in UAE dirhams (AED)</small><b id="fxrAED">2.5436</b><small>Via the official USD peg (1 USD = 3.6725 AED) • <span class="fxdate">2026-12-17</span></small></div>
+<div class="stat"><small>1 CAD in Australian dollars (AUD)</small><b id="fxrAUD">1.0754</b><small>ECB reference rate • <span class="fxdate">2026-12-17</span></small></div>
+<div class="stat"><small>1 CAD in Japanese yen (JPY)</small><b id="fxrJPY">111.64</b><small>ECB reference rate • <span class="fxdate">2026-12-17</span></small></div>
+<div class="stat"><small>1 USD in Canadian dollars (CAD)</small><b id="fxrUSDCAD">1.4438</b><small>ECB reference rate • <span class="fxdate">2026-12-17</span></small></div>
+</div>
+<p class="note">Rates: European Central Bank daily reference rates via Frankfurter, updated each business day. Mid-market rates — banks/cards charge more.</p>
+<p class="note" id="fxstatus">Showing the 2026-12-17 snapshot — live rates load automatically when available.</p></section>
 <section id="usa"><h2>🇺🇸 Visiting or moving to the USA?</h2><p class="note">Open the USA dashboard → US rates, all 50 states with sales tax and minimum wage, federal holidays, tax estimators and official US government links.</p><p><a class="btn" href="usa.html" style="text-decoration:none;display:inline-block">🇺🇸 Open the USA dashboard →</a></p></section>
 <section id="provinces"><h2>🗺️ Provinces & territories</h2><p class="note">Pick a province or territory for its capital, largest city, sales tax, time zone and top tourist destinations. Tax rates checked Dec 2026 — confirm with CRA / Revenu Québec before filing.</p>
 <select id="prov" style="width:100%;padding:14px;border-radius:12px;border:1px solid #d7e3ee;font-size:17px;margin:10px 0"></select>
@@ -66,6 +79,7 @@ const T=[
 ['📈','Money','Compound interest','See savings grow over time.',[['Start $','p',10000],['Monthly $','m',300],['Return %/yr','r',6],['Years','y',20]],v=>{let b=v.p;for(let i=0;i<v.y*12;i++)b=b*(1+v.r/1200)+v.m;return `Future value: ${money(b)}\nYou put in: ${money(v.p+v.m*v.y*12)}`}],
 ['🏦','Money','Loan payment','Payment for a car or personal loan.',[['Loan $','p',30000],['Rate %','r',7],['Years','y',5]],v=>{let i=v.r/1200,n=v.y*12,m=i?v.p*i/(1-Math.pow(1+i,-n)):v.p/n;return `Monthly: ${money(m)}\nTotal interest: ${money(m*n-v.p)}`}],
 ['💱','Money','USD ⇄ CAD','Convert using the latest Bank of Canada daily rate loaded on this page.',[['Amount','a',100],['From','from',['USD','CAD']]],v=>v.from=='USD'?`${money(v.a)} USD = ${money(v.a*window.FX)} CAD (rate ${window.FX})`:`${money(v.a)} CAD = ${money(v.a/window.FX)} USD (rate ${window.FX})`],
+['💱','Convert','Currency converter','Convert between 10 currencies at ECB daily reference rates (via Frankfurter), updated each business day.',[['Amount','a',100],['From','from',['CAD','USD','EUR','GBP','INR','AED','AUD','JPY','CHF','CNY']],['To','to',['USD','CAD','EUR','GBP','INR','AED','AUD','JPY','CHF','CNY']]],v=>{let R=window.FXRATES;if(!R||!R.rates)return 'Rates are not loaded yet — try again in a moment.';let amt=num(v.a,0);if(!(amt>0))return 'Enter an amount above 0.';let rf=R.rates[v.from],rt=R.rates[v.to];if(!rf||!rt)return 'Rate not available for that pair.';let rate=rt/rf,res=amt*rate;let fd=x=>x.toLocaleString('en-CA',{minimumFractionDigits:2,maximumFractionDigits:2});let out=`${fd(amt)} ${v.from} = ${fd(res)} ${v.to}\nRate used: 1 ${v.from} = ${parseFloat(rate.toPrecision(6))} ${v.to}\nRate date: ${R.date} • ECB daily reference rates via Frankfurter (mid-market — banks/cards charge more)`;if(v.from=='AED'||v.to=='AED')out+='\nNote: AED is pegged to the US dollar at 1 USD = 3.6725 AED, so its rate is worked out from the USD rate.';return out}],
 ['🍁','Canada','TFSA room estimator','2026 limit is $7,000; total $109,000 if eligible since 2009.',[['Year you turned 18','y',2010],['Already contributed $','c',20000]],v=>{const lim={2009:5000,2010:5000,2011:5000,2012:5000,2013:5500,2014:5500,2015:10000,2016:5500,2017:5500,2018:5500,2019:6000,2020:6000,2021:6000,2022:6000,2023:6500,2024:7000,2025:7000,2026:7000};let s=0;for(let y=Math.max(2009,v.y);y<=2026;y++)s+=lim[y]||0;return `Total room earned: ${money(s)}\nEstimated room left: ${money(Math.max(0,s-v.c))}\n(Withdrawals add back next year — check CRA My Account.)`}],
 ['🍁','Canada','RRSP new room','18% of last year’s earned income, max $33,810 for 2026.',[['2025 earned income $','i',90000]],v=>`New RRSP room for 2026: ${money(Math.min(33810,v.i*.18))}\nPlus any unused room carried forward.`],
 ['🏠','Canada','FHSA tracker','First-home savings: $8,000/yr, $40,000 lifetime.',[['Years since opening','y',2],['Contributed $','c',10000]],v=>`Room earned: ${money(Math.min(40000,v.y*8000))}\nRoom left: ${money(Math.max(0,Math.min(40000,v.y*8000)-v.c))}`],
@@ -160,6 +174,15 @@ const showProv=()=>{const k=provSel.value,d=PROV[k];document.getElementById('pro
 `<div class="stat"><small>Good to know</small><b style="font-size:17px;line-height:1.35">${d.note}</b></div>`;};
 provSel.onchange=showProv;showProv();
 document.getElementById('provGrid').innerHTML=Object.entries(PROV).map(([k,d])=>`<button class="card" style="text-align:left;cursor:pointer" onclick="document.getElementById('prov').value='${k}';document.getElementById('prov').dispatchEvent(new Event('change'));document.getElementById('provinces').scrollIntoView({behavior:'smooth'})"><b>${k}</b><small>Capital: ${d.cap}<br>Tax: ${d.tax}</small></button>`).join('');}
+
+const FXPEG=3.6725;
+const FXFALL={date:'2026-12-17',rates:{CAD:1,USD:0.6926,EUR:0.64662,GBP:0.54218,INR:63.925,AUD:1.0754,JPY:111.64,CHF:0.60149,CNY:4.6439}};
+function fxWithAED(r){let o={};for(let k in r)o[k]=r[k];o.AED=o.USD*FXPEG;return o}
+window.FXRATES={date:FXFALL.date,rates:fxWithAED(FXFALL.rates)};
+function fxFmt(c,val){return (c=='JPY'||c=='INR')?val.toFixed(2):val.toFixed(4)}
+function renderFX(){let R=window.FXRATES;['USD','EUR','GBP','INR','AED','AUD','JPY'].forEach(c=>{let e=document.getElementById('fxr'+c);if(e)e.textContent=fxFmt(c,R.rates[c])});let inv=document.getElementById('fxrUSDCAD');if(inv)inv.textContent=(1/R.rates.USD).toFixed(4);document.querySelectorAll('.fxdate').forEach(e=>e.textContent=R.date)}
+renderFX();
+(async()=>{const urls=['https://api.frankfurter.app/latest?from=CAD&to=USD,EUR,GBP,INR,AUD,JPY,CHF,CNY','https://api.frankfurter.dev/v1/latest?from=CAD&to=USD,EUR,GBP,INR,AUD,JPY,CHF,CNY'];for(const u of urls){try{const r=await fetch(u);if(!r.ok)continue;const j=await r.json();if(j&&j.rates&&j.rates.USD){let rr={CAD:1};for(let k in j.rates)rr[k]=j.rates[k];window.FXRATES={date:j.date||FXFALL.date,rates:fxWithAED(rr)};renderFX();let st=document.getElementById('fxstatus');if(st)st.textContent='Live rates loaded • ECB reference rates for '+window.FXRATES.date+'.';break}}catch(e){}}})();
 
 window.FX=1.4412;
 (async()=>{try{
