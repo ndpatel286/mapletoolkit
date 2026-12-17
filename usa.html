@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USA Dashboard — US Rates, States, Taxes & Tools | Maple Toolkit</title>
+<meta name="description" content="A plain-language USA dashboard from Maple Toolkit: federal funds rate, inflation, unemployment, all 50 states with capitals, sales tax and minimum wage, 2027 federal holidays, official US government links, a US sales tax estimator and a federal income tax estimator.">
+<style>
+:root{--red:#d80621;--ink:#14213d;--mut:#5b6b82;--bg:#fff8f5;--card:#fff;--line:#f0ddd6;--mint:#e8f7f1}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);font-size:18px;line-height:1.5}
+header{position:sticky;top:0;background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+.nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+.logo{font-weight:900;font-size:26px}.logo span{color:var(--red)}.logo a{color:inherit;text-decoration:none}nav a{color:var(--ink);text-decoration:none;font-weight:650;margin-left:18px}nav a.on{color:var(--red)}
+.hero{max-width:1180px;margin:auto;padding:56px 20px 26px;text-align:center}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.05;margin:8px 0}h1 em{color:var(--red);font-style:normal}
+.sub{color:var(--mut);font-size:21px;max-width:760px;margin:14px auto}
+.wrap{max-width:1180px;margin:auto;padding:10px 20px 60px}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:22px 0 38px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}.stat b{font-size:32px;display:block}.stat small{color:var(--mut)}
+h2{font-size:34px;margin:34px 0 6px}.note{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.card h3{margin:4px 0;font-size:21px}.card p{margin:0;color:var(--mut);font-size:16px}
+.tag{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+label{display:block;font-weight:700;margin:14px 0 5px}input,select{width:100%;padding:13px;border:1.5px solid #d9e1ec;border-radius:12px;font:inherit;background:#fff}
+.out{background:var(--mint);border-radius:14px;padding:16px;margin-top:16px;white-space:pre-wrap;word-break:break-word;min-height:56px}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;margin-top:16px}
+.btn2{background:#eef2f7;color:var(--ink)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+td,th{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;font-size:17px}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:16px}
+.links a{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--ink);text-decoration:none;font-weight:700}
+.links a:hover{border-color:var(--red)}.links a small{display:block;color:var(--mut);font-weight:400}
+footer{background:#14213d;color:#dbe6f5;padding:36px 20px;text-align:center}
+@media(max-width:640px){nav{display:none}.hero{padding-top:34px}}
+</style></head><body>
+<header><div class="nav"><div class="logo"><a href="index.html">🍁 Maple<span>Toolkit</span></a></div><nav><a href="index.html">Home</a><a href="index.html#canada">Canada</a><a href="destinations.html">Destinations</a><a href="usa.html" class="on">USA</a></nav></div></header>
+<section class="hero"><div class="tag">Free • No sign-up • Snapshot checked Dec 2026</div>
+<h1>The USA, in <em>one page</em> 🇺🇸</h1>
+<p class="sub">Key US numbers, all 50 states, tax estimators and official links — handy if you shop, travel, work or are thinking of moving south of the border. Figures are a dated snapshot, not a live feed; each one names its official source.</p></section>
+<main class="wrap">
+<section id="usdash"><h2>🇺🇸 USA dashboard</h2><p class="note">Snapshot checked Dec 17, 2026. Sources: Federal Reserve, U.S. Bureau of Labor Statistics (BLS), U.S. Census Bureau, U.S. Energy Information Administration (EIA), Internal Revenue Service (IRS), U.S. Department of Labor (DOL), Social Security Administration (SSA).</p>
+<div class="dash">
+<div class="stat"><small>Federal funds rate (target)</small><b>4.00–4.25%</b><small>Set Dec 9, 2026 • Next decision Jan 27, 2027 • Federal Reserve</small></div>
+<div class="stat"><small>Inflation (CPI, year over year)</small><b>3.7%</b><small>November 2026 • Core CPI 2.9% • BLS</small></div>
+<div class="stat"><small>Unemployment rate</small><b>4.0%</b><small>November 2026, down from 4.1% in October • BLS</small></div>
+<div class="stat"><small>US population</small><b>≈343.1 million</b><small>Census Bureau population clock estimate, Dec 2026 • Census Bureau</small></div>
+<div class="stat"><small>Federal minimum wage</small><b>$7.25/hr</b><small>Unchanged since 2009 • Many states set more — see States below • DOL</small></div>
+<div class="stat"><small>USD / CAD</small><b id="usfx">1.4412</b><small id="usfxnote">Bank of Canada daily rate, Dec 15, 2026</small></div>
+<div class="stat"><small>Average gas price (regular)</small><b>$3.39/gal</b><small>Week of Dec 14, 2026 • EIA</small></div>
+<div class="stat"><small>401(k) limit, 2026</small><b>$24,500</b><small>IRA limit $7,500 for 2026 • IRS</small></div>
+</div>
+<p class="note"><b>Social Security &amp; Medicare basics:</b> payroll tax is 6.2% for Social Security on wages up to $184,500 (2026 wage base) plus 1.45% for Medicare, matched by your employer. Benefits rise 3.6% in 2027 (cost-of-living adjustment). Full retirement age is 67 for people born in 1960 or later. Confirm your own numbers at ssa.gov — sources: SSA, IRS.</p>
+</section>
+<section id="uslinks"><h2>🏛️ Official US links</h2><p class="note">Go straight to the source — real US government sites end in .gov.</p>
+<div class="links">
+<a href="https://www.usa.gov" target="_blank" rel="noopener">USA.gov<small>The official guide to US government services</small></a>
+<a href="https://www.irs.gov" target="_blank" rel="noopener">IRS<small>Taxes, refunds, forms and filing</small></a>
+<a href="https://www.ssa.gov" target="_blank" rel="noopener">Social Security<small>Benefits, statements and retirement</small></a>
+<a href="https://www.medicare.gov" target="_blank" rel="noopener">Medicare.gov<small>Health coverage for 65+</small></a>
+<a href="https://www.dol.gov" target="_blank" rel="noopener">Department of Labor<small>Wages, jobs and worker rights</small></a>
+<a href="https://www.bls.gov" target="_blank" rel="noopener">Bureau of Labor Statistics<small>Jobs, inflation and pay data</small></a>
+</div></section>
+<section id="usstates"><h2>🗺️ US states</h2><p class="note">Pick a state for its capital, largest city, base state sales tax, state minimum wage and time zone(s). Sales tax shown is the <b>base state rate only — local taxes add more</b> in most states (average combined rate nationwide is about 7.53%). Minimum wages are the rates in effect in late 2026; some states and many cities set higher or regional rates. Checked Dec 2026 — sources: Tax Foundation 2026 state sales tax table; U.S. Department of Labor state minimum wage table, 2026.</p>
+<select id="st" style="width:100%;padding:14px;border-radius:12px;border:1px solid #d7e3ee;font-size:17px;margin:10px 0"></select>
+<div class="dash" id="stOut"></div>
+<div class="grid" id="stGrid" style="margin-top:14px"></div>
+</section>
+<section id="ustools"><h2>🧮 USA tax estimators</h2><p class="note">Quick estimates that run in your browser. Estimates only — not tax advice.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))">
+<div class="card"><div class="tag">Estimator</div><h3>US sales tax estimator</h3><p>Uses the base state rate for the state you pick, plus an optional local add-on.</p>
+<label>Amount $</label><input id="st_amt" type="number" value="100" min="0" step="any">
+<label>State</label><select id="st_state"></select>
+<label>Local add-on % (optional)</label><input id="st_local" type="number" value="0" min="0" step="any">
+<button class="btn" id="st_run">Calculate</button>
+<div class="out" id="st_out">Your result will appear here.</div></div>
+<div class="card"><div class="tag">Estimator</div><h3>Federal income tax estimator (2026)</h3><p>Single filer, standard deduction of $16,100, 2026 federal brackets only — no state tax, credits or other deductions. <b>Estimate only.</b></p>
+<label>Yearly income $</label><input id="ft_inc" type="number" value="75000" min="0" step="any">
+<button class="btn" id="ft_run">Calculate</button>
+<div class="out" id="ft_out">Your result will appear here.</div></div>
+<div class="card"><div class="tag">From the toolbox</div><h3>More tools that work for the US</h3><p>Our tip calculator, currency converter, mortgage and loan calculators live on the homepage and work in US dollars too.</p>
+<a class="btn" href="index.html#tools">🧰 Open the free tools</a> <a class="btn btn2" href="index.html#tools">🍽️ Tip calculator is in the Money tools</a></div>
+</div></section>
+<section id="usholidays"><h2>📅 US federal holidays, 2027</h2><p class="note">The 11 federal holidays. When a holiday falls on a weekend, federal offices observe it on the nearest weekday — those observed dates are shown. Source: U.S. Office of Personnel Management (OPM) holiday schedule.</p>
+<table><tr><th>Holiday</th><th>Date</th></tr><tr><td>New Year's Day</td><td>Fri, Jan 1, 2027</td></tr><tr><td>Martin Luther King Jr. Day</td><td>Mon, Jan 18, 2027</td></tr><tr><td>Presidents Day (Washington's Birthday)</td><td>Mon, Feb 15, 2027</td></tr><tr><td>Memorial Day</td><td>Mon, May 31, 2027</td></tr><tr><td>Juneteenth (observed — actual date Sat, Jun 19)</td><td>Fri, Jun 18, 2027</td></tr><tr><td>Independence Day (observed — actual date Sun, Jul 4)</td><td>Fri, Jul 2, 2027</td></tr><tr><td>Labor Day</td><td>Mon, Sep 6, 2027</td></tr><tr><td>Columbus Day</td><td>Mon, Oct 11, 2027</td></tr><tr><td>Veterans Day</td><td>Thu, Nov 11, 2027</td></tr><tr><td>Thanksgiving Day</td><td>Thu, Nov 25, 2027</td></tr><tr><td>Christmas Day (observed — actual date Sat, Dec 25)</td><td>Fri, Dec 24, 2027</td></tr></table>
+<p class="note" style="margin-top:14px">Key tax date: <b>Tax Day — Thu, Apr 15, 2027</b>, when 2026 federal returns and payments are due (IRS). Social Security payments land on Wednesdays, grouped by birth date; check your exact dates at ssa.gov.</p>
+</section>
+<section id="usplaces"><h2>📸 Top USA places to visit</h2><p class="note">A starter list — a full USA destinations page with photos is on our roadmap.</p>
+<div class="grid"><div class="card"><div class="tag">Top place</div><h3>Grand Canyon, Arizona</h3><p>A mile-deep canyon carved by the Colorado River — go at sunrise or sunset for the best colours.</p></div><div class="card"><div class="tag">Top place</div><h3>Yellowstone, Wyoming</h3><p>Geysers, hot springs and bison in the world's first national park.</p></div><div class="card"><div class="tag">Top place</div><h3>New York City, New York</h3><p>Times Square, Central Park, world-class museums and the Statue of Liberty ferry.</p></div><div class="card"><div class="tag">Top place</div><h3>Great Smoky Mountains, Tennessee / North Carolina</h3><p>America's most-visited national park, free to enter, famous for misty blue ridges.</p></div><div class="card"><div class="tag">Top place</div><h3>Las Vegas & the Strip, Nevada</h3><p>Casinos, shows and neon — plus Red Rock Canyon and the Hoover Dam nearby.</p></div><div class="card"><div class="tag">Top place</div><h3>Walt Disney World, Florida</h3><p>Four theme parks near Orlando; the most-visited vacation resort on Earth.</p></div><div class="card"><div class="tag">Top place</div><h3>Niagara Falls (US side), New York</h3><p>Stand above the Horseshoe Falls from the American side, then ride the Maid of the Mist.</p></div><div class="card"><div class="tag">Top place</div><h3>San Francisco, California</h3><p>Golden Gate Bridge, cable cars and Alcatraz, all in one compact, hilly city.</p></div></div>
+</section>
+</main>
+<footer>🍁 Maple Toolkit — free tools for Canadians, plus a USA page for cross-border life.<br><small>Estimates only, not financial or tax advice. US figures are a Dec 2026 snapshot — confirm with the IRS, SSA, Federal Reserve or your state.</small></footer>
+<script>
+const $=id=>document.getElementById(id), money=n=>'$'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const STATES={"Alabama": {"cap": "Montgomery", "big": "Huntsville", "tax": 4.0, "wage": 7.25, "tz": "Central (CT)"}, "Alaska": {"cap": "Juneau", "big": "Anchorage", "tax": 0.0, "wage": 14.0, "tz": "Alaska (AKT) / Hawaii-Aleutian"}, "Arizona": {"cap": "Phoenix", "big": "Phoenix", "tax": 5.6, "wage": 15.15, "tz": "Mountain (MT, no DST)"}, "Arkansas": {"cap": "Little Rock", "big": "Little Rock", "tax": 6.5, "wage": 11.0, "tz": "Central (CT)"}, "California": {"cap": "Sacramento", "big": "Los Angeles", "tax": 7.25, "wage": 16.9, "tz": "Pacific (PT)"}, "Colorado": {"cap": "Denver", "big": "Denver", "tax": 2.9, "wage": 15.16, "tz": "Mountain (MT)"}, "Connecticut": {"cap": "Hartford", "big": "Bridgeport", "tax": 6.35, "wage": 16.94, "tz": "Eastern (ET)"}, "Delaware": {"cap": "Dover", "big": "Wilmington", "tax": 0.0, "wage": 15.0, "tz": "Eastern (ET)"}, "Florida": {"cap": "Tallahassee", "big": "Jacksonville", "tax": 6.0, "wage": 15.0, "tz": "Eastern (ET) / Central (CT)"}, "Georgia": {"cap": "Atlanta", "big": "Atlanta", "tax": 4.0, "wage": 7.25, "tz": "Eastern (ET)"}, "Hawaii": {"cap": "Honolulu", "big": "Honolulu", "tax": 4.0, "wage": 16.0, "tz": "Hawaii (HT, no DST)"}, "Idaho": {"cap": "Boise", "big": "Boise", "tax": 6.0, "wage": 7.25, "tz": "Mountain (MT) / Pacific (PT)"}, "Illinois": {"cap": "Springfield", "big": "Chicago", "tax": 6.25, "wage": 15.0, "tz": "Central (CT)"}, "Indiana": {"cap": "Indianapolis", "big": "Indianapolis", "tax": 7.0, "wage": 7.25, "tz": "Eastern (ET) / Central (CT)"}, "Iowa": {"cap": "Des Moines", "big": "Des Moines", "tax": 6.0, "wage": 7.25, "tz": "Central (CT)"}, "Kansas": {"cap": "Topeka", "big": "Wichita", "tax": 6.5, "wage": 7.25, "tz": "Central (CT) / Mountain (MT)"}, "Kentucky": {"cap": "Frankfort", "big": "Louisville", "tax": 6.0, "wage": 7.25, "tz": "Eastern (ET) / Central (CT)"}, "Louisiana": {"cap": "Baton Rouge", "big": "New Orleans", "tax": 5.0, "wage": 7.25, "tz": "Central (CT)"}, "Maine": {"cap": "Augusta", "big": "Portland", "tax": 5.5, "wage": 15.1, "tz": "Eastern (ET)"}, "Maryland": {"cap": "Annapolis", "big": "Baltimore", "tax": 6.0, "wage": 15.0, "tz": "Eastern (ET)"}, "Massachusetts": {"cap": "Boston", "big": "Boston", "tax": 6.25, "wage": 15.0, "tz": "Eastern (ET)"}, "Michigan": {"cap": "Lansing", "big": "Detroit", "tax": 6.0, "wage": 13.73, "tz": "Eastern (ET) / Central (CT)"}, "Minnesota": {"cap": "Saint Paul", "big": "Minneapolis", "tax": 6.875, "wage": 11.41, "tz": "Central (CT)"}, "Mississippi": {"cap": "Jackson", "big": "Jackson", "tax": 7.0, "wage": 7.25, "tz": "Central (CT)"}, "Missouri": {"cap": "Jefferson City", "big": "Kansas City", "tax": 4.225, "wage": 15.0, "tz": "Central (CT)"}, "Montana": {"cap": "Helena", "big": "Billings", "tax": 0.0, "wage": 10.85, "tz": "Mountain (MT)"}, "Nebraska": {"cap": "Lincoln", "big": "Omaha", "tax": 5.5, "wage": 15.0, "tz": "Central (CT) / Mountain (MT)"}, "Nevada": {"cap": "Carson City", "big": "Las Vegas", "tax": 6.85, "wage": 12.0, "tz": "Pacific (PT) / Mountain (MT)"}, "New Hampshire": {"cap": "Concord", "big": "Manchester", "tax": 0.0, "wage": 7.25, "tz": "Eastern (ET)"}, "New Jersey": {"cap": "Trenton", "big": "Newark", "tax": 6.625, "wage": 15.92, "tz": "Eastern (ET)"}, "New Mexico": {"cap": "Santa Fe", "big": "Albuquerque", "tax": 4.875, "wage": 12.0, "tz": "Mountain (MT)"}, "New York": {"cap": "Albany", "big": "New York City", "tax": 4.0, "wage": 16.0, "tz": "Eastern (ET)"}, "North Carolina": {"cap": "Raleigh", "big": "Charlotte", "tax": 4.75, "wage": 7.25, "tz": "Eastern (ET)"}, "North Dakota": {"cap": "Bismarck", "big": "Fargo", "tax": 5.0, "wage": 7.25, "tz": "Central (CT) / Mountain (MT)"}, "Ohio": {"cap": "Columbus", "big": "Columbus", "tax": 5.75, "wage": 11.0, "tz": "Eastern (ET)"}, "Oklahoma": {"cap": "Oklahoma City", "big": "Oklahoma City", "tax": 4.5, "wage": 7.25, "tz": "Central (CT)"}, "Oregon": {"cap": "Salem", "big": "Portland", "tax": 0.0, "wage": 15.55, "tz": "Pacific (PT) / Mountain (MT)"}, "Pennsylvania": {"cap": "Harrisburg", "big": "Philadelphia", "tax": 6.0, "wage": 7.25, "tz": "Eastern (ET)"}, "Rhode Island": {"cap": "Providence", "big": "Providence", "tax": 7.0, "wage": 16.0, "tz": "Eastern (ET)"}, "South Carolina": {"cap": "Columbia", "big": "Charleston", "tax": 6.0, "wage": 7.25, "tz": "Eastern (ET)"}, "South Dakota": {"cap": "Pierre", "big": "Sioux Falls", "tax": 4.2, "wage": 11.85, "tz": "Central (CT) / Mountain (MT)"}, "Tennessee": {"cap": "Nashville", "big": "Nashville", "tax": 7.0, "wage": 7.25, "tz": "Central (CT) / Eastern (ET)"}, "Texas": {"cap": "Austin", "big": "Houston", "tax": 6.25, "wage": 7.25, "tz": "Central (CT) / Mountain (MT)"}, "Utah": {"cap": "Salt Lake City", "big": "Salt Lake City", "tax": 6.1, "wage": 7.25, "tz": "Mountain (MT)"}, "Vermont": {"cap": "Montpelier", "big": "Burlington", "tax": 6.0, "wage": 14.42, "tz": "Eastern (ET)"}, "Virginia": {"cap": "Richmond", "big": "Virginia Beach", "tax": 5.3, "wage": 12.77, "tz": "Eastern (ET)"}, "Washington": {"cap": "Olympia", "big": "Seattle", "tax": 6.5, "wage": 17.13, "tz": "Pacific (PT)"}, "West Virginia": {"cap": "Charleston", "big": "Charleston", "tax": 6.0, "wage": 8.75, "tz": "Eastern (ET)"}, "Wisconsin": {"cap": "Madison", "big": "Milwaukee", "tax": 5.0, "wage": 7.25, "tz": "Central (CT)"}, "Wyoming": {"cap": "Cheyenne", "big": "Cheyenne", "tax": 4.0, "wage": 7.25, "tz": "Mountain (MT)"}};
+const stSel=$('st'), taxSel=$('st_state');
+const names=Object.keys(STATES);
+stSel.innerHTML=names.map(k=>`<option>${k}</option>`).join('');
+taxSel.innerHTML=names.map(k=>`<option>${k}</option>`).join('');
+function showState(){const k=stSel.value,d=STATES[k];
+$('stOut').innerHTML=
+`<div class="stat"><small>${k} — capital</small><b>${d.cap}</b><small>Largest city: ${d.big}</small></div>`+
+`<div class="stat"><small>Base state sales tax</small><b>${d.tax.toFixed(3).replace(/0+$/,'').replace(/\.$/,'.0')}%</b><small>Base rate only — local taxes add more</small></div>`+
+`<div class="stat"><small>State minimum wage</small><b>$${d.wage.toFixed(2)}/hr</b><small>Rate in effect in late 2026</small></div>`+
+`<div class="stat"><small>Time zone(s)</small><b style="font-size:20px;line-height:1.35">${d.tz}</b><small>Local rules vary at state borders</small></div>`;}
+stSel.onchange=showState; showState();
+$('stGrid').innerHTML=names.map(k=>`<button class="card" style="text-align:left;cursor:pointer" onclick="document.getElementById('st').value='${k}';document.getElementById('st').dispatchEvent(new Event('change'));document.getElementById('usstates').scrollIntoView({behavior:'smooth'})"><b>${k}</b><br><small>Capital: ${STATES[k].cap}<br>Sales tax (base): ${STATES[k].tax}% • Min wage: $${STATES[k].wage.toFixed(2)}</small></button>`).join('');
+function runSalesTax(){const amt=parseFloat($('st_amt').value)||0, loc=parseFloat($('st_local').value)||0, d=STATES[taxSel.value], rate=d.tax+loc;
+$('st_out').textContent=`${taxSel.value} base state rate: ${d.tax}%\nLocal add-on: ${loc}%\nCombined rate used: ${rate.toFixed(3)}%\nTax: ${money(amt*rate/100)}\nTotal: ${money(amt*(1+rate/100))}`;}
+$('st_run').onclick=runSalesTax; runSalesTax();
+function runFedTax(){const inc=parseFloat($('ft_inc').value)||0, ded=16100; let tx=Math.max(0,inc-ded), tax=0, prev=0, marg=0;
+const bands=[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[Infinity,.37]];
+for(const [cap,r] of bands){if(tx>prev){tax+= (Math.min(tx,cap)-prev)*r; marg=r; prev=cap;} else break;}
+$('ft_out').textContent=`Income: ${money(inc)}\nStandard deduction (single, 2026): ${money(ded)}\nTaxable income: ${money(tx)}\nEstimated federal tax: ${money(tax)}\nEffective rate: ${inc? (tax/inc*100).toFixed(1):'0.0'}% • Top (marginal) bracket: ${(marg*100).toFixed(0)}%\nTake-home before state tax & credits: ${money(inc-tax)}\nEstimate only — IRS Rev. Proc. 2025-32 brackets.`;}
+$('ft_run').onclick=runFedTax; runFedTax();
+(async()=>{try{const r=await fetch('https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?recent=5'); if(!r.ok)throw 0; const j=await r.json(),o=j.observations||[];
+for(let i=o.length-1;i>=0;i--){if(o[i].FXUSDCAD&&o[i].FXUSDCAD.v){$('usfx').textContent=parseFloat(o[i].FXUSDCAD.v).toFixed(4);$('usfxnote').textContent='Live Bank of Canada daily rate • '+o[i].d;break;}}}catch(e){}})();
+</script></body></html>
