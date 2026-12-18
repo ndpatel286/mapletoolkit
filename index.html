@@ -57,6 +57,16 @@ label{display:block;font-weight:700;margin:14px 0 5px}input,textarea,select{widt
 <div class="dash" id="wxOut"><div class="stat"><small>Weather</small><b>Loading…</b><small>Fetching the latest conditions.</small></div></div>
 <div class="grid" id="wxDays"></div>
 <p class="note">Source: Open-Meteo, fetched live in your browser. If it cannot load, check Environment and Climate Change Canada for official forecasts and warnings.</p></section>
+<section id="worldtime"><h2>🕐 World time meeting planner</h2><p class="note">Planning a call across time zones? Pick a starting city, a date and an hour, then see what that moment looks like in cities across Canada and around the world. Everything is worked out in your browser — nothing is uploaded.</p>
+<label for="wtBase">Starting city</label>
+<select id="wtBase" style="width:100%;padding:14px;border-radius:12px;border:1px solid #d7e3ee;font-size:17px;margin:10px 0"></select>
+<label for="wtDate">Date (in the starting city)</label>
+<input type="date" id="wtDate" style="width:100%;padding:14px;border-radius:12px;border:1px solid #d7e3ee;font-size:17px;margin:10px 0">
+<label for="wtHour">Hour (in the starting city): <span id="wtTimeLabel">—</span></label>
+<input type="range" id="wtHour" min="0" max="23" step="1" value="14" style="width:100%;margin:10px 0">
+<p><button class="btn btn2" id="wtNow" type="button" style="margin-top:4px">↺ Now</button></p>
+<div class="dash" id="wtOut"></div>
+<p class="note">Times use each city&rsquo;s own clock rules, including daylight saving, so summer and winter can differ by an hour. &ldquo;Work hours&rdquo; is a rough guide only — always confirm a meeting time with the other person.</p></section>
 <section id="dates"><h2>📅 Benefit payment dates</h2><p class="note">The next payment dates for the main federal benefits, early 2027. Source: Government of Canada benefit payment dates (Canada.ca), checked Dec 17, 2026.</p>
 <div class="dash">
 <div class="stat"><small>Canada Pension Plan (CPP)</small><b style="font-size:19px;line-height:1.5">Dec 22, 2026<br>Jan 27, 2027<br>Feb 24, 2027<br>Mar 25, 2027</b><small>Paid by Service Canada</small></div>
@@ -281,5 +291,41 @@ tick();setInterval(tick,1000);})();
 // --- "Days away" labels ---
 document.querySelectorAll('.daysaway').forEach(el=>{const p=el.dataset.date.split('-').map(Number),t=new Date(p[0],p[1]-1,p[2]),now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());const n=Math.round((t-today)/864e5);
 el.textContent=n<0?'Date has passed':n==0?'Today!':n==1?'Tomorrow — 1 day away':'In '+n+' days';});
+</script>
+<script>
+// --- World Time Meeting Planner (pure Intl.DateTimeFormat, no API calls) ---
+const WTCITIES=[
+['Toronto, Canada','America/Toronto'],
+['Ottawa, Canada','America/Toronto'],
+['Montreal, Canada','America/Toronto'],
+['Vancouver, Canada','America/Vancouver'],
+['Calgary, Canada','America/Edmonton'],
+['Winnipeg, Canada','America/Winnipeg'],
+['Halifax, Canada','America/Halifax'],
+["St. John's, Canada",'America/St_Johns'],
+['New York, USA','America/New_York'],
+['Los Angeles, USA','America/Los_Angeles'],
+['London, UK','Europe/London'],
+['Paris / Berlin, Europe','Europe/Paris'],
+['Dubai, UAE','Asia/Dubai'],
+['Mumbai / Delhi, India','Asia/Kolkata'],
+['Singapore','Asia/Singapore'],
+['Sydney, Australia','Australia/Sydney'],
+['Tokyo, Japan','Asia/Tokyo']];
+function wtParts(tz,date){const p=new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(date);const o={};p.forEach(x=>{if(x.type!='literal')o[x.type]=Number(x.value)});if(o.hour==24)o.hour=0;return o}
+function wtOffsetMs(tz,date){const o=wtParts(tz,date);const asUTC=Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute,o.second);return asUTC-Math.floor(date.getTime()/1000)*1000}
+function wtWallToUTC(tz,year,month,day,hour){const target=Date.UTC(year,month-1,day,hour,0,0);let utc=target;for(let i=0;i<4;i++){utc=target-wtOffsetMs(tz,new Date(utc))}return new Date(utc)}
+function wtDaypart(hour){if(hour>=9&&hour<17)return 'Work hours';if(hour>=17&&hour<22)return 'Evening';if(hour>=7&&hour<9)return 'Morning';return 'Night'}
+const wtBaseSel=document.getElementById('wtBase');
+if(wtBaseSel){wtBaseSel.innerHTML=WTCITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
+const wtDate=document.getElementById('wtDate'),wtHour=document.getElementById('wtHour'),wtOut=document.getElementById('wtOut'),wtLabel=document.getElementById('wtTimeLabel');
+const wtPad=n=>String(n).padStart(2,'0');
+const wtRender=()=>{const base=WTCITIES[+wtBaseSel.value||0];const dp=(wtDate.value||'').split('-').map(Number);if(dp.length!=3||dp.some(isNaN))return;const hour=Math.min(23,Math.max(0,Number(wtHour.value)||0));
+wtLabel.textContent=wtPad(hour)+':00 in '+base[0];
+const instant=wtWallToUTC(base[1],dp[0],dp[1],dp[2],hour);
+const baseParts=wtParts(base[1],instant);const baseDayUTC=Date.UTC(baseParts.year,baseParts.month-1,baseParts.day);
+wtOut.innerHTML=WTCITIES.map(c=>{const o=wtParts(c[1],instant);const timeStr=new Intl.DateTimeFormat('en-CA',{timeZone:c[1],hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(instant);const dateStr=new Intl.DateTimeFormat('en-CA',{timeZone:c[1],weekday:'short',month:'short',day:'numeric',year:'numeric'}).format(instant);const diff=Math.round((Date.UTC(o.year,o.month-1,o.day)-baseDayUTC)/864e5);const shift=diff==0?'same day':diff==1?'next day':diff==-1?'previous day':(diff>0?diff+' days later':Math.abs(diff)+' days earlier');const part=wtDaypart(o.hour);const pill=part=='Work hours'?'background:#e8f7f1;color:#0b6b4a;border:1px solid #9fd8c3':'background:#eef2f7;color:#5b6b82;border:1px solid #d7e3ee';return `<div class="stat"><small>${c[0]}${c[0]==base[0]?' • starting city':''}</small><b>${timeStr}</b><small>${dateStr} • ${shift}</small><br><span style="display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;font-size:14px;font-weight:750;${pill}">${part}</span></div>`}).join('')};
+const wtSetNow=()=>{const base=WTCITIES[+wtBaseSel.value||0];const o=wtParts(base[1],new Date());wtDate.value=o.year+'-'+wtPad(o.month)+'-'+wtPad(o.day);wtHour.value=o.hour;wtRender()};
+wtBaseSel.onchange=wtRender;wtDate.onchange=wtRender;wtHour.oninput=wtRender;document.getElementById('wtNow').onclick=wtSetNow;wtSetNow();}
 </script>
 </body></html>
