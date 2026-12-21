@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-CA">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Maple Planner — Calendar, Tasks & Notes in One Day View | Maple Toolkit</title>
-<meta name="description" content="Maple Planner brings your calendar, tasks and notes together in one simple day view. Free to start, works on any device, your data stays in your browser. One-time Pro upgrade, no subscription.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maple Planner — Calendar, Tasks, Habits & Notes | Maple Toolkit</title>
+<meta name="description" content="Maple Planner: your whole day in one place — calendar, a visual day timeline, tasks with carry-over, habits with streaks, a focus timer and notes. Free to start; Pro is a one-time upgrade, no subscription.">
 <link rel="canonical" href="https://mapletoolkit.ca/planner.html">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#d80621">
@@ -14,422 +14,618 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Planner">
 <style>
-:root{--red:#d80621;--ink:#1c2430;--muted:#5b6a7a;--line:#e3e8ee;--bg:#f7f9fb;--card:#fff;--soft:#fdf0f2;--ok:#0e7a3d}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5}
+:root{--red:#d80621;--ink:#14202e;--mut:#5b6b7a;--line:#e3e9ee;--bg:#f7f9fb;--card:#fff;--ok:#0a7d3b;--soft:#fdf0f2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
 a{color:var(--red)}
-header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.top-in{max-width:1080px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
-.logo span{color:var(--red)}
-.top nav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap}
-.top nav a{color:var(--muted);text-decoration:none;font-size:15px}
-.top nav a:hover{color:var(--red)}
-.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
-.hero{text-align:center;padding:26px 10px 8px}
-.hero h1{font-size:34px;line-height:1.15}
-.hero h1 em{color:var(--red);font-style:normal}
-.hero p{color:var(--muted);max-width:640px;margin:10px auto 0}
-.probar{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:18px 0 4px}
-.badge{display:inline-block;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;background:#e8f6ee;color:var(--ok)}
-.badge.free{background:#eef2f6;color:var(--muted)}
-.btn{display:inline-block;border:0;cursor:pointer;background:var(--red);color:#fff;font-weight:700;font-size:16px;padding:12px 22px;border-radius:12px;text-decoration:none}
-.btn:hover{filter:brightness(1.07)}
+header.top{background:#fff;border-bottom:1px solid var(--line)}
+header.top .in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;color:var(--ink);text-decoration:none}.logo span{color:var(--red)}
+nav.main{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;font-size:14.5px}
+nav.main a{color:var(--ink);text-decoration:none;font-weight:600}nav.main a:hover{color:var(--red)}
+main{max-width:1080px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:30px;margin:8px 0 4px}.sub{color:var(--mut);margin:0 0 14px;font-size:16px}
+.probar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 16px}
+.badge{font-weight:800;font-size:12.5px;padding:4px 10px;border-radius:999px;background:#eef3f6;color:var(--mut)}
+.badge.pro{background:var(--red);color:#fff}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none}
 .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.btn.small{padding:8px 14px;font-size:14px;border-radius:9px}
-.layout{display:grid;grid-template-columns:320px 1fr;gap:18px;margin-top:18px}
-@media(max-width:820px){.layout{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.card h2{font-size:18px;margin-bottom:10px}
-.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.cal-head b{font-size:16px}
-.cal-head button{border:1px solid var(--line);background:#fff;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:16px}
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
-.cal-grid .dow{font-size:11px;color:var(--muted);font-weight:700;padding:4px 0}
-.cal-grid .day{padding:8px 0;border-radius:9px;cursor:pointer;font-size:14px;position:relative;border:1px solid transparent}
-.cal-grid .day:hover{border-color:var(--line)}
-.cal-grid .day.dim{color:#b7c1cc;cursor:default}
-.cal-grid .day.today{font-weight:800;color:var(--red)}
-.cal-grid .day.sel{background:var(--red);color:#fff;font-weight:700}
-.cal-grid .day .dot{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--red)}
-.cal-grid .day.sel .dot{background:#fff}
-.daynav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.daynav h2{font-size:22px;margin:0}
-.daynav .sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.sec{margin-top:18px}
-.sec h3{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}
-.row{display:flex;gap:8px}
-input[type=text],input[type=time],input[type=email],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
-textarea{resize:vertical;min-height:90px}
-.item{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff}
-.item .grow{flex:1}
-.item .t{font-weight:600}
-.item .m{font-size:13px;color:var(--muted)}
-.item button.del{border:0;background:none;color:#b0bcc9;cursor:pointer;font-size:17px;line-height:1}
-.item button.del:hover{color:var(--red)}
-.task.done .t{text-decoration:line-through;color:var(--muted)}
-.prio{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#eef2f6;color:var(--muted)}
-.prio.high{background:var(--soft);color:var(--red)}
-.prio.med{background:#fff6e0;color:#8a6d00}
-.empty{color:var(--muted);font-size:15px;padding:8px 2px}
-.locked{background:var(--soft);border:1px dashed #f0b7c0;border-radius:12px;padding:14px;text-align:center}
-.locked p{margin-bottom:10px}
-.price{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
-@media(max-width:700px){.price{grid-template-columns:1fr}}
-.price ul{list-style:none;margin:10px 0 16px}
-.price li{padding:5px 0 5px 26px;position:relative}
-.price li::before{content:"✓";position:absolute;left:2px;color:var(--ok);font-weight:800}
-.price li.no::before{content:"—";color:#b7c1cc}
-.price .amt{font-size:32px;font-weight:800}
-.price .per{color:var(--muted);font-size:14px}
-.pro-card{border:2px solid var(--red)}
+.btn.small{padding:7px 12px;font-size:13.5px;border-radius:8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.layout{display:grid;grid-template-columns:380px 1fr;gap:16px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 16px}
+.card h2{margin:0 0 10px;font-size:18px}
+.card h3{margin:14px 0 8px;font-size:15.5px}
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.calhead b{font-size:16.5px}
+.calnav{display:flex;gap:6px}
+table.cal{width:100%;border-collapse:collapse;table-layout:fixed}
+table.cal th{font-size:12px;color:var(--mut);padding:4px 0}
+table.cal td{border:1px solid var(--line);height:52px;vertical-align:top;padding:4px;font-size:13px;cursor:pointer;background:#fff}
+table.cal td:hover{background:var(--soft)}
+table.cal td.dim{background:#fafcfd;color:#b6c2cc;cursor:default}
+table.cal td.today{outline:2px solid var(--red);outline-offset:-2px}
+table.cal td.sel{background:var(--soft)}
+.dots{display:flex;gap:3px;margin-top:3px;flex-wrap:wrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--red)}
+.dot.task{background:#2f7fd0}.dot.note{background:#e9a13b}.dot.done{background:#b6c2cc}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text],input[type=time],input[type=email],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+textarea{resize:vertical}
+.f{flex:1;min-width:120px}.f2{flex:2;min-width:160px}
+.item{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);border-radius:10px;margin:0 0 8px;background:#fff}
+.item .grow{flex:1;min-width:0}
+.item .t{font-weight:600;overflow-wrap:anywhere}
+.item.done .t{text-decoration:line-through;color:var(--mut)}
+.meta{font-size:12.5px;color:var(--mut)}
+.prio{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:#eef3f6;color:var(--mut)}
+.prio.high{background:#fde3e7;color:#a30d20}.prio.med{background:#fdf3d7;color:#7a5b00}
+.x{border:0;background:none;color:#b03;font-size:16px;cursor:pointer;padding:2px 6px}
+.msg{font-size:13.5px;margin-top:8px;min-height:18px}
+.err{color:#a30d20}.ok{color:var(--ok)}
+.notebox{width:100%;min-height:110px}
+dialog{border:1px solid var(--line);border-radius:16px;padding:22px;max-width:440px;width:92vw}
+dialog::backdrop{background:rgba(20,32,46,.45)}
+.price{display:flex;gap:16px;flex-wrap:wrap}
+.plan{flex:1;min-width:230px;border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}
+.plan.pro{border-color:var(--red);background:var(--soft)}
+.plan h3{margin:0 0 6px;font-size:17px}.amt{font-size:26px;font-weight:800}
+.plan ul{margin:10px 0;padding-left:18px;color:var(--mut);font-size:14.5px}
+.small{font-size:13px;color:var(--mut)}
+.kv{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f2f5f7;border:1px solid var(--line);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere}
+.tl{position:relative;margin:6px 0 0;padding-left:18px;border-left:2px solid var(--line)}
+.tl .ev{position:relative;padding:7px 10px;border:1px solid var(--line);border-radius:10px;margin:0 0 8px;background:#fff}
+.tl .ev::before{content:"";position:absolute;left:-25px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+.tl .ev.task::before{background:#2f7fd0}
+.tl .tm{font-weight:800;font-size:13px;color:var(--red);min-width:74px;display:inline-block}
+.tl .ev.task .tm{color:#2f7fd0}
+.habit{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;margin:0 0 8px;background:#fff}
+.habit .grow{flex:1}.streak{font-weight:800;color:#e07b00;font-size:13.5px}
+.bigcheck{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);background:#fff;cursor:pointer;font-size:15px;line-height:1}
+.bigcheck.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.timer{font-size:44px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:6px 0}
+.seg{display:flex;gap:6px;justify-content:center;margin-bottom:8px}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:13.5px}
+.seg button.on{background:var(--ink);color:#fff}
+.agenda-day{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;background:#fff}
+.agenda-day b{font-size:14.5px}
 footer{border-top:1px solid var(--line);background:#fff}
-.foot-in{max-width:1080px;margin:0 auto;padding:18px 16px;color:var(--muted);font-size:14px;display:flex;gap:14px;flex-wrap:wrap}
-dialog{border:1px solid var(--line);border-radius:16px;padding:20px;max-width:420px;width:92vw}
-dialog::backdrop{background:rgba(20,30,45,.45)}
-dialog h3{margin-bottom:8px}
-dialog .row{margin-top:12px;justify-content:flex-end}
-.note-item{white-space:pre-wrap}
-.msg{font-size:14px;margin-top:8px}
-.msg.ok{color:var(--ok)} .msg.err{color:var(--red)}
+footer .in{max-width:1080px;margin:0 auto;padding:18px 16px;color:var(--mut);font-size:13.5px}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="top-in">
-    <a class="logo" href="index.html">🍁 Maple <span>Toolkit</span></a>
-    <nav>
-      <a href="index.html">Tools</a>
-      <a href="destinations.html">Destinations</a>
-      <a href="usa.html">USA</a>
-      <a href="planner.html"><b style="color:var(--red)">Planner</b></a>
-    </nav>
-  </div>
-</header>
+<header class="top"><div class="in">
+  <a class="logo" href="index.html">🍁 Maple<span>Toolkit</span></a>
+  <nav class="main">
+    <a href="index.html">Home</a><a href="index.html#tools">Tools</a><a href="destinations.html">Destinations</a><a href="usa.html">USA</a><a href="planner.html">Planner</a>
+  </nav>
+</div></header>
 
-<div class="wrap">
-  <div class="hero">
-    <h1>Your whole day in one place — <em>calendar, tasks &amp; notes</em></h1>
-    <p>Maple Planner brings your schedule, to-dos and notes together in one simple day view. It works on any phone, tablet or computer, and your data stays private in your own browser.</p>
-    <div class="probar">
-      <span class="badge free" id="planBadge">Free plan</span>
-      <button class="btn small" id="buyBtnTop" type="button">Get Pro — one-time $29 CAD</button>
-      <button class="btn ghost small" id="unlockBtnTop" type="button">I have a license key</button>
-      <button class="btn ghost small" id="installBtn" type="button" style="display:none">📲 Install the app</button>
+<main>
+  <h1>🗓️ Maple Planner</h1>
+  <p class="sub">Your whole day in one place — calendar, a visual timeline, tasks that carry over, habits with streaks, a focus timer and notes. Everything is saved privately in your own browser.</p>
+
+  <div class="probar">
+    <span class="badge" id="planBadge">FREE PLAN</span>
+    <span class="small" id="planText">Free: 25 tasks · 30 events · 5 notes · 3 habits</span>
+    <span style="flex:1"></span>
+    <span id="buyWrap"><a class="btn small" id="buyBtn" href="#" target="_blank" rel="noopener">Buy Pro — $29 CAD one-time</a></span>
+    <button class="btn ghost small" id="unlockBtnTop" type="button">I have a license key</button>
+    <button class="btn ghost small" id="installBtn" type="button" style="display:none">📲 Install the app</button>
+  </div>
+  <div class="msg" id="installMsg" style="text-align:center"></div>
+
+  <div class="card">
+    <h2>⚡ Quick add</h2>
+    <div class="row">
+      <input type="text" id="qaText" class="f2" placeholder="Try: Dentist tomorrow 3pm · Buy milk today · Gym friday 7am">
+      <button class="btn" id="qaBtn" type="button">Add</button>
     </div>
-    <div class="msg" id="installMsg" style="text-align:center"></div>
+    <div class="msg" id="qaMsg"></div>
+    <div class="row" style="margin-top:6px">
+      <input type="text" id="searchText" class="f2" placeholder="🔎 Search your events, tasks, notes and habits…">
+    </div>
+    <div id="searchResults"></div>
   </div>
 
   <div class="layout">
     <div>
       <div class="card">
-        <div class="cal-head">
-          <button type="button" id="prevMonth" aria-label="Previous month">‹</button>
+        <div class="calhead">
+          <div class="calnav"><button class="btn ghost small" id="prevM" type="button">‹</button></div>
           <b id="calTitle"></b>
-          <button type="button" id="nextMonth" aria-label="Next month">›</button>
+          <div class="calnav"><button class="btn ghost small" id="todayBtn" type="button">Today</button><button class="btn ghost small" id="nextM" type="button">›</button></div>
         </div>
-        <div class="cal-grid" id="calGrid"></div>
-        <div class="row" style="margin-top:12px">
-          <button class="btn ghost small" type="button" id="todayBtn" style="flex:1">Jump to today</button>
-        </div>
+        <table class="cal"><thead><tr><th>Su</th><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th></tr></thead><tbody id="calBody"></tbody></table>
+        <p class="small" style="margin:8px 0 0"><span style="color:var(--red)">●</span> event &nbsp;<span style="color:#2f7fd0">●</span> task &nbsp;<span style="color:#e9a13b">●</span> note</p>
       </div>
-      <div class="card" style="margin-top:18px">
-        <h2>📌 Notes</h2>
-        <div id="notesList"></div>
-        <div class="row" style="margin-top:8px">
-          <input type="text" id="noteTitle" placeholder="New note title…">
+
+      <div class="card">
+        <h2>🔜 Upcoming</h2>
+        <div id="upcomingList"><p class="small">Nothing coming up.</p></div>
+      </div>
+
+      <div class="card">
+        <h2>📅 Week agenda <span class="badge" id="weekLock">PRO</span></h2>
+        <div id="weekAgenda"><p class="small">See your whole week at a glance — every event and task for the 7 days starting from the selected day.</p></div>
+        <button class="btn ghost small" id="weekBtn" type="button">Show my week</button>
+      </div>
+
+      <div class="card">
+        <h2>🍅 Focus timer</h2>
+        <div class="seg"><button type="button" id="segFocus" class="on">Focus 25</button><button type="button" id="segBreak">Break 5</button></div>
+        <div class="timer" id="timerText">25:00</div>
+        <div class="row" style="justify-content:center">
+          <button class="btn" id="timerStart" type="button">Start</button>
+          <button class="btn ghost" id="timerReset" type="button">Reset</button>
         </div>
-        <textarea id="noteBody" placeholder="Write your note…" style="margin-top:8px"></textarea>
-        <div class="row" style="margin-top:8px">
-          <button class="btn small" type="button" id="addNote" style="flex:1">Save note</button>
-        </div>
+        <p class="small" style="text-align:center;margin:8px 0 0">Work on one task at a time. Sessions today: <b id="pomoCount">0</b></p>
+      </div>
+
+      <div class="card">
+        <h2>🔥 Habits</h2>
+        <div id="habitList"></div>
+        <div class="row"><input type="text" id="habitName" class="f" placeholder="New habit — e.g. Walk 30 minutes"><button class="btn" id="habitAdd" type="button">Add habit</button></div>
+        <div class="msg" id="habitMsg"></div>
+      </div>
+
+      <div class="card">
+        <h2>📝 Notes</h2>
+        <div id="noteList"></div>
+        <input type="text" id="noteTitle" placeholder="Note title">
+        <div style="height:8px"></div>
+        <textarea id="noteBody" rows="3" placeholder="Write your note…"></textarea>
+        <div style="height:8px"></div>
+        <button class="btn" id="noteAdd" type="button">Add note</button>
         <div class="msg" id="noteMsg"></div>
       </div>
     </div>
 
     <div>
       <div class="card">
-        <div class="daynav">
-          <button class="btn ghost small" type="button" id="prevDay">‹ Prev</button>
-          <h2 id="dayTitle"></h2>
-          <button class="btn ghost small" type="button" id="nextDay">Next ›</button>
-          <div class="sp">
-            <button class="btn ghost small" type="button" id="exportBtn">Export backup</button>
-            <button class="btn ghost small" type="button" id="printBtn">Print day</button>
-          </div>
+        <h2 id="dayTitle"></h2>
+        <div class="msg" id="carryMsg"></div>
+
+        <h3>🕒 Day timeline</h3>
+        <div id="timeline"><p class="small">Nothing timed yet today.</p></div>
+
+        <h3>Events</h3>
+        <div id="eventList"></div>
+        <div class="row">
+          <input type="time" id="evTime" style="max-width:130px">
+          <input type="text" id="evTitle" class="f" placeholder="Event title — e.g. Dentist appointment">
+          <button class="btn" id="evAdd" type="button">Add event</button>
+        </div>
+        <div class="msg" id="evMsg"></div>
+
+        <h3>Tasks</h3>
+        <div id="taskList"></div>
+        <div class="row">
+          <input type="text" id="taskTitle" class="f" placeholder="Task — e.g. Buy groceries">
+          <input type="time" id="taskTime" style="max-width:120px" title="Optional time">
+          <select id="taskPrio" style="max-width:120px"><option value="normal">Normal</option><option value="high">High</option><option value="med">Medium</option><option value="low">Low</option></select>
+          <label class="small" id="repeatWrap" style="display:none;align-items:center;gap:5px"><input type="checkbox" id="taskRepeat"> Repeat weekly (Pro)</label>
+          <button class="btn" id="taskAdd" type="button">Add task</button>
+        </div>
+        <div class="msg" id="taskMsg"></div>
+
+        <h3>Day note</h3>
+        <textarea class="notebox" id="dayNote" placeholder="Anything about this day — plans, reminders, how it went…"></textarea>
+        <div class="row" style="margin-top:8px">
+          <button class="btn ghost small" id="dayNoteSave" type="button">Save day note</button>
+          <span class="small" id="dayNoteMsg"></span>
         </div>
 
-        <div class="sec">
-          <h3>🗓 Events</h3>
-          <div id="eventsList"></div>
-          <div class="row">
-            <input type="time" id="evTime" style="max-width:130px">
-            <input type="text" id="evTitle" placeholder="Add an event — e.g. Dentist appointment">
-            <button class="btn small" type="button" id="addEvent">Add</button>
-          </div>
-          <div class="msg" id="evMsg"></div>
+        <div class="row" style="margin-top:14px">
+          <button class="btn ghost small" id="exportBtn" type="button">⬇ Backup / export (Pro)</button>
+          <button class="btn ghost small" id="printBtn" type="button">🖨 Print day (Pro)</button>
+          <button class="btn ghost small" id="clearBtn" type="button">Erase all my data</button>
         </div>
+      </div>
 
-        <div class="sec">
-          <h3>✅ Tasks</h3>
-          <div id="tasksList"></div>
-          <div class="row">
-            <input type="text" id="taskTitle" placeholder="Add a task for this day…">
-            <select id="taskPrio" style="max-width:120px">
-              <option value="normal">Normal</option>
-              <option value="high">High</option>
-              <option value="med">Medium</option>
-              <option value="low">Low</option>
-            </select>
-            <button class="btn small" type="button" id="addTask">Add</button>
+      <div class="card">
+        <div class="price">
+          <div class="plan">
+            <h3>Free</h3><div class="amt">$0</div>
+            <ul><li>Calendar + day timeline</li><li>25 tasks · 30 events · 5 notes · 3 habits</li><li>Quick add, search &amp; carry-over</li><li>Focus timer</li><li>Saved privately in your browser</li></ul>
           </div>
-          <div class="row" style="margin-top:8px">
-            <label style="font-size:14px;color:var(--muted)"><input type="checkbox" id="taskRepeat"> Repeat weekly <span id="repeatLock"></span></label>
+          <div class="plan pro">
+            <h3>Pro — lifetime</h3><div class="amt">$29 <span style="font-size:14px;color:var(--mut)">CAD, one-time</span></div>
+            <ul><li><b>Unlimited</b> tasks, events, notes &amp; habits</li><li>Week agenda view</li><li>Weekly repeating tasks</li><li>Backup / export &amp; print</li><li>Pay once — no subscription, ever</li></ul>
+            <a class="btn" id="buyBtn2" href="#" target="_blank" rel="noopener">Buy Pro — $29 CAD</a>
+            <p class="small">After paying, Stripe sends you to your license-key page. Enter your purchase email there, then unlock below.</p>
+            <button class="btn ghost small" id="unlockBtn2" type="button">I have a license key</button>
           </div>
-          <div class="msg" id="taskMsg"></div>
-        </div>
-
-        <div class="sec">
-          <h3>📝 Note for this day</h3>
-          <textarea id="dayNote" placeholder="Anything to remember about this day…"></textarea>
-          <div class="msg ok" id="dayNoteMsg"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="price" id="pricing">
-    <div class="card">
-      <h2>Free</h2>
-      <div class="amt">$0</div>
-      <div class="per">forever, no sign-up</div>
-      <ul>
-        <li>Day view: calendar + tasks + notes</li>
-        <li>Up to 25 tasks and 30 events</li>
-        <li>Up to 5 saved notes</li>
-        <li>Works on any device, data stays in your browser</li>
-        <li class="no">Weekly repeating tasks</li>
-        <li class="no">Backup export &amp; restore</li>
-      </ul>
-      <button class="btn ghost" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Start free above</button>
-    </div>
-    <div class="card pro-card">
-      <h2>Pro 🍁</h2>
-      <div class="amt">$29 <span class="per">CAD, one-time</span></div>
-      <div class="per">lifetime access — no subscription, ever</div>
-      <ul>
-        <li>Everything in Free</li>
-        <li>Unlimited tasks, events and notes</li>
-        <li>Weekly repeating tasks</li>
-        <li>Backup export &amp; restore (move devices easily)</li>
-        <li>Print your day</li>
-        <li>All future Planner updates included</li>
-      </ul>
-      <button class="btn" type="button" id="buyBtn">Buy Pro — $29 CAD one-time</button>
-      <div class="msg" id="buyMsg"></div>
-      <p style="font-size:13px;color:var(--muted);margin-top:10px">Secure checkout by Stripe. After paying, you’ll get a license key on the confirmation page — enter it here with the “I have a license key” button. 14-day money-back guarantee: email us and we’ll refund you.</p>
-    </div>
-  </div>
+  <p class="small">🔒 Privacy: your planner data never leaves your device — there is no account and no server copy. Clearing your browser data erases it, so Pro users: export a backup now and then.</p>
+</main>
 
-  <p style="text-align:center;color:var(--muted);font-size:14px;margin-top:26px">Your planner data is stored only in this browser on this device — we never see it. Export a backup (Pro) before clearing browser data or switching devices.</p>
-</div>
-
-<footer>
-  <div class="foot-in">
-    <span>🍁 Maple Toolkit — free Canadian tools &amp; planners</span>
-    <a href="index.html">All tools</a>
-    <a href="planner.html">Planner</a>
-    <span style="margin-left:auto">Made in Canada 🇨🇦</span>
-  </div>
-</footer>
+<footer><div class="in">🍁 Maple Toolkit — free Canadian tools &amp; planners. Data on this page is stored only in your browser.</div></footer>
 
 <dialog id="unlockDlg">
-  <h3>Unlock Maple Planner Pro</h3>
-  <p style="color:var(--muted);font-size:15px">Enter the email you used at checkout and your license key.</p>
-  <div style="margin-top:10px"><input type="email" id="licEmail" placeholder="Purchase email"></div>
-  <div style="margin-top:8px"><input type="text" id="licKey" placeholder="MPLK-XXXX-XXXX-XXXX-XXXX" style="text-transform:uppercase"></div>
-  <div class="msg" id="licMsg"></div>
-  <div class="row">
-    <button class="btn ghost small" type="button" id="licCancel">Cancel</button>
-    <button class="btn small" type="button" id="licGo">Unlock Pro</button>
+  <h3 style="margin-top:0">Unlock Maple Planner Pro</h3>
+  <p class="small">Enter the email you used at checkout and the license key from your key page.</p>
+  <label class="small">Purchase email</label>
+  <input type="email" id="uEmail" placeholder="you@example.com">
+  <div style="height:8px"></div>
+  <label class="small">License key</label>
+  <input type="text" id="uKey" placeholder="MPLK-XXXX-XXXX-XXXX-XXXX" style="text-transform:uppercase">
+  <div class="msg" id="uMsg"></div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn" id="uGo" type="button">Unlock Pro</button>
+    <button class="btn ghost" id="uCancel" type="button">Cancel</button>
   </div>
 </dialog>
 
-<input type="file" id="importFile" accept="application/json" style="display:none">
-
 <script>
 "use strict";
-/* ---------- storage ---------- */
-var LS_KEY="maplePlannerV1";
-function load(){ try{ var d=JSON.parse(localStorage.getItem(LS_KEY)); if(d&&typeof d==="object") return d; }catch(e){} return {events:{},tasks:{},notes:[],dayNotes:{},pro:null}; }
-function save(){ localStorage.setItem(LS_KEY, JSON.stringify(DB)); }
-var DB=load();
-var FREE={tasks:25,events:30,notes:5};
-/* ---------- license ---------- */
-var ALPH="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-function hashStr(s){ var h1=5381,h2=52711,i,c; for(i=0;i<s.length;i++){ c=s.charCodeAt(i); h1=((h1*33)^c)>>>0; h2=((h2*31)+c)>>>0; } return (h1*4096+h2)>>>0; }
+/* ================= CONFIG ================= */
+var BUY_URL = "https://buy.stripe.com/fZu5kF80q7qC5yHgJP97G00"; // LIVE Stripe payment link
+var FREE = { tasks: 25, events: 30, notes: 5, habits: 3 };
+var LS = "maplePlannerV1", LSLIC = "maplePlannerLicense";
+
+/* ================= LICENSE ================= */
 function keyFor(email){
-  var h=hashStr("mplk::"+String(email||"").trim().toLowerCase());
-  var out="",x=h;
-  for(var i=0;i<16;i++){ x=(x*1103515245+12345)>>>0; out+=ALPH[(x>>>8)%31]; if(i%4===3&&i<15) out+="-"; }
-  return "MPLK-"+out;
+  var s = "maple-planner::" + String(email||"").trim().toLowerCase(), h1 = 0x811c9dc5, h2 = 0x01000193, out = "", chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  for (var i = 0; i < s.length; i++){ h1 = Math.imul(h1 ^ s.charCodeAt(i), 0x01000193) >>> 0; h2 = (Math.imul(h2, 31) + s.charCodeAt(i) * (i + 7)) >>> 0; }
+  var seed = (h1 ^ Math.imul(h2, 2654435761)) >>> 0;
+  function rnd(){ seed = (Math.imul(seed, 1103515245) + 12345) >>> 0; return seed; }
+  for (var g = 0; g < 4; g++){ if (g) out += "-"; for (var j = 0; j < 4; j++) out += chars[rnd() % chars.length]; }
+  return "MPLK-" + out;
 }
-function isPro(){ return !!(DB.pro && DB.pro.email && DB.pro.key===keyFor(DB.pro.email)); }
-/* ---------- dates ---------- */
-function dkey(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
-function parseKey(k){ var p=k.split("-"); return new Date(+p[0],+p[1]-1,+p[2]); }
-var today=new Date(); today.setHours(0,0,0,0);
-var sel=new Date(today); var calCursor=new Date(today.getFullYear(),today.getMonth(),1);
-var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
-var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-function esc(s){ return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
-/* ---------- counts ---------- */
-function countAll(obj){ var n=0; for(var k in obj){ if(Array.isArray(obj[k])) n+=obj[k].length; } return n; }
-/* ---------- render ---------- */
+function isPro(){
+  try { var lic = JSON.parse(localStorage.getItem(LSLIC) || "null"); return !!(lic && lic.email && lic.key && keyFor(lic.email) === String(lic.key).trim().toUpperCase()); }
+  catch(e){ return false; }
+}
+
+/* ================= DATA ================= */
+function load(){
+  try { var d = JSON.parse(localStorage.getItem(LS) || "null"); if (d && d.events && d.tasks && d.notes && d.dayNotes) { if(!d.habits) d.habits=[]; if(!d.pomo) d.pomo={}; return d; } } catch(e){}
+  return { events: {}, tasks: {}, notes: [], dayNotes: {}, habits: [], pomo: {} };
+}
+var DB = load();
+function save(){ localStorage.setItem(LS, JSON.stringify(DB)); }
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function pad(n){ return (n < 10 ? "0" : "") + n; }
+function dstr(d){ return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+function todayStr(){ return dstr(new Date()); }
+function parseD(s){ var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function fmtDay(s){ return parseD(s).toLocaleDateString("en-CA", { weekday: "long", year: "numeric", month: "long", day: "numeric" }); }
+function fmtShort(s){ return parseD(s).toLocaleDateString("en-CA", { weekday: "short", month: "short", day: "numeric" }); }
+function addDays(s, n){ var d = parseD(s); d.setDate(d.getDate() + n); return dstr(d); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function countTasks(){ var n = 0; for (var k in DB.tasks) n += DB.tasks[k].length; return n; }
+function countEvents(){ var n = 0; for (var k in DB.events) n += DB.events[k].length; return n; }
+
+var view = new Date(); view.setDate(1);
+var sel = todayStr();
+
+/* ================= CALENDAR ================= */
 function renderCal(){
-  document.getElementById("calTitle").textContent=MONTHS[calCursor.getMonth()]+" "+calCursor.getFullYear();
-  var g=document.getElementById("calGrid"); var html="";
-  ["Su","Mo","Tu","We","Th","Fr","Sa"].forEach(function(d){ html+='<div class="dow">'+d+"</div>"; });
-  var first=new Date(calCursor.getFullYear(),calCursor.getMonth(),1);
-  var startDow=first.getDay(); var dim=new Date(first); dim.setDate(1-startDow);
-  for(var i=0;i<42;i++){
-    var d=new Date(dim); d.setDate(dim.getDate()+i);
-    var inMonth=d.getMonth()===calCursor.getMonth(); var k=dkey(d);
-    var cls="day"+(inMonth?"":" dim")+(d.getTime()===today.getTime()?" today":"")+(d.getTime()===sel.getTime()?" sel":"");
-    var has=(DB.events[k]&&DB.events[k].length)||(DB.tasks[k]&&DB.tasks[k].length)||DB.dayNotes[k];
-    html+='<div class="'+cls+'" data-k="'+k+'">'+d.getDate()+(has?'<span class="dot"></span>':"")+"</div>";
-    if(i>=35 && d.getMonth()!==calCursor.getMonth() && d.getDay()===6) break;
+  var y = view.getFullYear(), m = view.getMonth();
+  $("calTitle").textContent = view.toLocaleDateString("en-CA", { month: "long", year: "numeric" });
+  var first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate(), prevDays = new Date(y, m, 0).getDate();
+  var html = "", cell = 0;
+  function cellHtml(dayNum, dateS, dim){
+    var dots = "";
+    if (dateS){
+      if ((DB.events[dateS] || []).length) dots += '<span class="dot"></span>';
+      var ts = DB.tasks[dateS] || [];
+      if (ts.length) dots += '<span class="dot ' + (ts.every(function(t){ return t.done; }) ? "done" : "task") + '"></span>';
+      if (DB.dayNotes[dateS]) dots += '<span class="dot note"></span>';
+    }
+    return '<td class="' + (dim ? "dim" : "") + (dateS === todayStr() ? " today" : "") + (dateS === sel ? " sel" : "") + '" data-d="' + (dateS || "") + '">' + dayNum + '<div class="dots">' + dots + "</div></td>";
   }
-  g.innerHTML=html;
-  Array.prototype.forEach.call(g.querySelectorAll(".day:not(.dim)"),function(el){
-    el.addEventListener("click",function(){ sel=parseKey(el.getAttribute("data-k")); renderAll(); });
-  });
+  html += "<tr>";
+  for (var i = 0; i < first; i++){ html += cellHtml(prevDays - first + 1 + i, null, true); cell++; }
+  for (var d = 1; d <= days; d++){ var ds = y + "-" + pad(m + 1) + "-" + pad(d); html += cellHtml(d, ds, false); cell++; if (cell % 7 === 0 && d < days) html += "</tr><tr>"; }
+  var tail = (7 - (cell % 7)) % 7;
+  for (var j = 1; j <= tail; j++) html += cellHtml(j, null, true);
+  html += "</tr>";
+  $("calBody").innerHTML = html;
+  var tds = $("calBody").querySelectorAll("td[data-d]");
+  for (var k = 0; k < tds.length; k++) (function(td){ td.addEventListener("click", function(){ if (td.dataset.d){ sel = td.dataset.d; renderAll(); } }); })(tds[k]);
+}
+
+/* ================= DAY PANEL ================= */
+function evItem(e){
+  return '<div class="item"><div class="grow"><span class="t">' + esc(e.title) + '</span><div class="meta">🕒 ' + esc(e.time || "All day") + "</div></div>" +
+    '<button class="x" data-del-ev="' + e.id + '" title="Delete">✕</button></div>';
+}
+function taskItem(t){
+  return '<div class="item' + (t.done ? " done" : "") + '"><input type="checkbox" data-tog="' + t.id + '"' + (t.done ? " checked" : "") + ' style="width:20px;height:20px;margin-top:2px">' +
+    '<div class="grow"><span class="t">' + esc(t.title) + '</span><div class="meta">' + (t.time ? "🕒 " + esc(t.time) + " · " : "") + '<span class="prio ' + esc(t.prio) + '">' + esc(t.prio.toUpperCase()) + "</span>" + (t.repeat ? ' · <span class="meta">🔁 weekly</span>' : "") + "</div></div>" +
+    '<button class="x" data-del-task="' + t.id + '" title="Delete">✕</button></div>';
 }
 function renderDay(){
-  var k=dkey(sel);
-  document.getElementById("dayTitle").textContent=DAYS[sel.getDay()]+", "+MONTHS[sel.getMonth()]+" "+sel.getDate();
-  /* events */
-  var evs=(DB.events[k]||[]).slice().sort(function(a,b){return (a.time||"")<(b.time||"")?-1:1;});
-  document.getElementById("eventsList").innerHTML= evs.length? "" : '<div class="empty">No events for this day yet.</div>';
-  evs.forEach(function(ev){
-    var div=document.createElement("div"); div.className="item";
-    div.innerHTML='<div class="grow"><div class="t">'+esc(ev.title)+'</div><div class="m">'+esc(ev.time||"All day")+"</div></div>";
-    var del=document.createElement("button"); del.className="del"; del.textContent="✕"; del.title="Delete event";
-    del.onclick=function(){ DB.events[k]=DB.events[k].filter(function(x){return x.id!==ev.id;}); save(); renderAll(); };
-    div.appendChild(del); document.getElementById("eventsList").appendChild(div);
-  });
-  /* tasks */
-  var tks=DB.tasks[k]||[];
-  document.getElementById("tasksList").innerHTML= tks.length? "" : '<div class="empty">No tasks for this day yet.</div>';
-  tks.forEach(function(t){
-    var div=document.createElement("div"); div.className="item task"+(t.done?" done":"");
-    var cb=document.createElement("input"); cb.type="checkbox"; cb.checked=!!t.done; cb.style.marginTop="4px";
-    cb.onchange=function(){ t.done=cb.checked; save(); renderAll(); };
-    var grow=document.createElement("div"); grow.className="grow";
-    grow.innerHTML='<div class="t">'+esc(t.title)+'</div><div class="m">'+(t.repeat?'<span class="prio">↻ weekly</span> ':"")+'<span class="prio '+(t.prio==="high"?"high":t.prio==="med"?"med":"")+'">'+esc(t.prio||"normal")+"</span></div>";
-    var del=document.createElement("button"); del.className="del"; del.textContent="✕"; del.title="Delete task";
-    del.onclick=function(){ DB.tasks[k]=DB.tasks[k].filter(function(x){return x.id!==t.id;}); save(); renderAll(); };
-    div.appendChild(cb); div.appendChild(grow); div.appendChild(del);
-    document.getElementById("tasksList").appendChild(div);
-  });
-  /* day note */
-  var dn=document.getElementById("dayNote");
-  if(document.activeElement!==dn) dn.value=DB.dayNotes[k]||"";
-  /* notes list */
-  var nl=document.getElementById("notesList");
-  nl.innerHTML= DB.notes.length? "" : '<div class="empty">No saved notes yet.</div>';
-  DB.notes.forEach(function(n){
-    var div=document.createElement("div"); div.className="item";
-    div.innerHTML='<div class="grow"><div class="t">'+esc(n.title)+'</div><div class="m note-item">'+esc(n.body)+"</div></div>";
-    var del=document.createElement("button"); del.className="del"; del.textContent="✕"; del.title="Delete note";
-    del.onclick=function(){ DB.notes=DB.notes.filter(function(x){return x.id!==n.id;}); save(); renderAll(); };
-    div.appendChild(del); nl.appendChild(div);
-  });
-  /* plan badge */
-  var b=document.getElementById("planBadge");
-  if(isPro()){ b.textContent="Pro — lifetime ✓"; b.className="badge"; }
-  else{ b.textContent="Free plan"; b.className="badge free"; }
-  document.getElementById("repeatLock").textContent= isPro()? "" : "(Pro)";
+  $("dayTitle").textContent = fmtDay(sel);
+  var evs = (DB.events[sel] || []).slice().sort(function(a, b){ return (a.time || "99") < (b.time || "99") ? -1 : 1; });
+  $("eventList").innerHTML = evs.length ? evs.map(evItem).join("") : '<p class="small">No events this day.</p>';
+  var ts = DB.tasks[sel] || [];
+  $("taskList").innerHTML = ts.length ? ts.map(taskItem).join("") : '<p class="small">No tasks this day. 🎉</p>';
+  $("dayNote").value = DB.dayNotes[sel] || "";
+  $("dayNoteMsg").textContent = "";
+  $("repeatWrap").style.display = isPro() ? "inline-flex" : "none";
+  renderTimeline(evs, ts);
+  renderCarry();
 }
-function renderAll(){ renderCal(); renderDay(); }
-/* ---------- actions ---------- */
-function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
-document.getElementById("addEvent").onclick=function(){
-  var t=document.getElementById("evTitle").value.trim(); if(!t) return;
-  if(!isPro() && countAll(DB.events)>=FREE.events){ document.getElementById("evMsg").innerHTML='<span class="err">Free plan limit reached (30 events). Pro is unlimited.</span>'; return; }
-  var k=dkey(sel); (DB.events[k]=DB.events[k]||[]).push({id:uid(),title:t,time:document.getElementById("evTime").value});
-  document.getElementById("evTitle").value=""; document.getElementById("evMsg").textContent=""; save(); renderAll();
-};
-document.getElementById("addTask").onclick=function(){
-  var t=document.getElementById("taskTitle").value.trim(); if(!t) return;
-  var rep=document.getElementById("taskRepeat").checked;
-  if(rep && !isPro()){ document.getElementById("taskMsg").innerHTML='<span class="err">Repeating tasks are a Pro feature.</span>'; return; }
-  if(!isPro() && countAll(DB.tasks)>=FREE.tasks){ document.getElementById("taskMsg").innerHTML='<span class="err">Free plan limit reached (25 tasks). Pro is unlimited.</span>'; return; }
-  var task={id:uid(),title:t,prio:document.getElementById("taskPrio").value,done:false,repeat:rep};
-  var start=new Date(sel);
-  var weeks= rep? 12:1;
-  for(var w=0;w<weeks;w++){ var d=new Date(start); d.setDate(start.getDate()+w*7); var k=dkey(d); (DB.tasks[k]=DB.tasks[k]||[]).push(w===0?task:Object.assign({},task,{id:uid()})); }
-  document.getElementById("taskTitle").value=""; document.getElementById("taskMsg").textContent=""; save(); renderAll();
-};
-document.getElementById("addNote").onclick=function(){
-  var t=document.getElementById("noteTitle").value.trim()||"Untitled note";
-  var b=document.getElementById("noteBody").value;
-  if(!b.trim()){ document.getElementById("noteMsg").innerHTML='<span class="err">Write something in the note first.</span>'; return; }
-  if(!isPro() && DB.notes.length>=FREE.notes){ document.getElementById("noteMsg").innerHTML='<span class="err">Free plan limit reached (5 notes). Pro is unlimited.</span>'; return; }
-  DB.notes.unshift({id:uid(),title:t,body:b});
-  document.getElementById("noteTitle").value=""; document.getElementById("noteBody").value=""; document.getElementById("noteMsg").textContent=""; save(); renderAll();
-};
-var dnT;
-document.getElementById("dayNote").addEventListener("input",function(){
-  clearTimeout(dnT); var v=this.value;
-  dnT=setTimeout(function(){ DB.dayNotes[dkey(sel)]=v; save(); document.getElementById("dayNoteMsg").textContent="Saved ✓"; renderCal(); },400);
+function renderTimeline(evs, ts){
+  var items = [];
+  evs.forEach(function(e){ if (e.time) items.push({ time: e.time, title: e.title, kind: "event" }); });
+  ts.forEach(function(t){ if (t.time) items.push({ time: t.time, title: t.title + (t.done ? " ✓" : ""), kind: "task" }); });
+  items.sort(function(a, b){ return a.time < b.time ? -1 : 1; });
+  $("timeline").innerHTML = items.length ? '<div class="tl">' + items.map(function(i){
+    return '<div class="ev ' + i.kind + '"><span class="tm">' + esc(i.time) + '</span>' + esc(i.title) + "</div>";
+  }).join("") + "</div>" : '<p class="small">Nothing timed yet today — add a time to an event or task and it appears here.</p>';
+}
+function renderCarry(){
+  var t = todayStr(), n = 0;
+  for (var k in DB.tasks){ if (k < t) DB.tasks[k].forEach(function(x){ if (!x.done) n++; }); }
+  if (sel === t && n > 0){
+    $("carryMsg").innerHTML = "↪ You have <b>" + n + "</b> unfinished task" + (n > 1 ? "s" : "") + ' from earlier days. <button class="btn ghost small" id="carryBtn" type="button">Move to today</button>';
+    $("carryBtn").addEventListener("click", function(){
+      var moved = 0;
+      for (var k in DB.tasks){ if (k < t){ var keep = []; DB.tasks[k].forEach(function(x){ if (!x.done){ (DB.tasks[t] = DB.tasks[t] || []).push(x); moved++; } else keep.push(x); }); DB.tasks[k] = keep; } }
+      save(); renderAll();
+      $("carryMsg").innerHTML = '<span class="ok">Moved ' + moved + " task" + (moved > 1 ? "s" : "") + " to today ✓</span>";
+    });
+  } else $("carryMsg").innerHTML = "";
+}
+
+/* ================= UPCOMING + WEEK ================= */
+function renderUpcoming(){
+  var t = todayStr(), all = [];
+  for (var k in DB.events){ if (k >= t) DB.events[k].forEach(function(e){ all.push({ d: k, time: e.time, title: e.title }); }); }
+  all.sort(function(a, b){ return (a.d + (a.time || "")) < (b.d + (b.time || "")) ? -1 : 1; });
+  var next = all.slice(0, 5);
+  $("upcomingList").innerHTML = next.length ? next.map(function(e){
+    var days = Math.round((parseD(e.d) - parseD(t)) / 86400000);
+    var when = days === 0 ? "Today" : days === 1 ? "Tomorrow" : "in " + days + " days";
+    return '<div class="item"><div class="grow"><span class="t">' + esc(e.title) + '</span><div class="meta">' + fmtShort(e.d) + (e.time ? " · " + esc(e.time) : "") + ' · <b>' + when + "</b></div></div></div>";
+  }).join("") : '<p class="small">Nothing coming up.</p>';
+}
+function renderWeek(){
+  if (!isPro()){ $("weekAgenda").innerHTML = '<p class="small">🔒 The week agenda is a Pro feature.</p>'; return; }
+  var html = "";
+  for (var i = 0; i < 7; i++){
+    var ds = addDays(sel, i), evs = DB.events[ds] || [], ts = DB.tasks[ds] || [];
+    html += '<div class="agenda-day"><b>' + fmtShort(ds) + (ds === todayStr() ? " · Today" : "") + "</b>";
+    if (!evs.length && !ts.length) html += '<div class="small">— free —</div>';
+    evs.slice().sort(function(a, b){ return (a.time || "99") < (b.time || "99") ? -1 : 1; }).forEach(function(e){ html += '<div class="small">🕒 ' + esc(e.time || "All day") + " · " + esc(e.title) + "</div>"; });
+    ts.forEach(function(x){ html += '<div class="small">' + (x.done ? "☑" : "☐") + " " + esc(x.title) + "</div>"; });
+    html += "</div>";
+  }
+  $("weekAgenda").innerHTML = html;
+}
+
+/* ================= HABITS ================= */
+function streak(h){
+  var n = 0, d = todayStr();
+  if (!h.days[d]) d = addDays(d, -1);
+  while (h.days[d]){ n++; d = addDays(d, -1); }
+  return n;
+}
+function renderHabits(){
+  var t = todayStr();
+  $("habitList").innerHTML = DB.habits.length ? DB.habits.map(function(h){
+    var on = !!h.days[t], s = streak(h);
+    return '<div class="habit"><button class="bigcheck' + (on ? " on" : "") + '" data-habit="' + h.id + '">' + (on ? "✓" : "") + '</button><div class="grow"><b>' + esc(h.name) + '</b><div class="meta">' + (on ? "Done today" : "Not yet today") + '</div></div>' + (s > 0 ? '<span class="streak">🔥 ' + s + " day" + (s > 1 ? "s" : "") + "</span>" : "") + '<button class="x" data-del-habit="' + h.id + '">✕</button></div>';
+  }).join("") : '<p class="small">No habits yet — add one above and tap the box each day you do it.</p>';
+}
+
+/* ================= NOTES ================= */
+function renderNotes(){
+  $("noteList").innerHTML = DB.notes.length ? DB.notes.map(function(n){
+    return '<div class="item"><div class="grow"><span class="t">' + esc(n.title) + '</span><div class="meta">' + esc(n.body.slice(0, 140)) + (n.body.length > 140 ? "…" : "") + '</div></div><button class="x" data-del-note="' + n.id + '">✕</button></div>';
+  }).join("") : '<p class="small">No notes yet.</p>';
+}
+
+/* ================= SEARCH ================= */
+function renderSearch(q){
+  var box = $("searchResults");
+  if (!q || q.length < 2){ box.innerHTML = ""; return; }
+  q = q.toLowerCase(); var hits = [];
+  for (var k in DB.events) DB.events[k].forEach(function(e){ if (e.title.toLowerCase().indexOf(q) >= 0) hits.push({ d: k, label: "📅 " + e.title }); });
+  for (var k2 in DB.tasks) DB.tasks[k2].forEach(function(t){ if (t.title.toLowerCase().indexOf(q) >= 0) hits.push({ d: k2, label: "☑ " + t.title }); });
+  for (var k3 in DB.dayNotes) if (DB.dayNotes[k3].toLowerCase().indexOf(q) >= 0) hits.push({ d: k3, label: "🗒 Day note" });
+  DB.notes.forEach(function(n){ if ((n.title + " " + n.body).toLowerCase().indexOf(q) >= 0) hits.push({ d: null, label: "📝 " + n.title }); });
+  hits = hits.slice(0, 10);
+  box.innerHTML = hits.length ? hits.map(function(h){
+    return '<div class="item"><div class="grow"><span class="t">' + esc(h.label) + '</span>' + (h.d ? '<div class="meta">' + fmtShort(h.d) + "</div>" : "") + "</div>" + (h.d ? '<button class="btn ghost small" data-goto="' + h.d + '">Open day</button>' : "") + "</div>";
+  }).join("") : '<p class="small">No matches.</p>';
+  var gs = box.querySelectorAll("[data-goto]");
+  for (var i = 0; i < gs.length; i++) (function(b){ b.addEventListener("click", function(){ sel = b.dataset.goto; view = parseD(sel); view.setDate(1); renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); }); })(gs[i]);
+}
+
+/* ================= POMODORO ================= */
+var pomo = { mode: 25 * 60, left: 25 * 60, timer: null, running: false };
+function pomoDraw(){
+  $("timerText").textContent = pad(Math.floor(pomo.left / 60)) + ":" + pad(pomo.left % 60);
+  var t = todayStr(); $("pomoCount").textContent = DB.pomo[t] || 0;
+  $("segFocus").className = pomo.mode === 25 * 60 ? "on" : ""; $("segBreak").className = pomo.mode === 5 * 60 ? "on" : "";
+  $("timerStart").textContent = pomo.running ? "Pause" : "Start";
+}
+function beep(){
+  try { var ctx = new (window.AudioContext || window.webkitAudioContext)(), o = ctx.createOscillator(), g = ctx.createGain(); o.connect(g); g.connect(ctx.destination); o.frequency.value = 880; g.gain.setValueAtTime(0.15, ctx.currentTime); o.start(); o.stop(ctx.currentTime + 0.5); } catch(e){}
+}
+function pomoSet(sec){ pomo.mode = sec; pomo.left = sec; if (pomo.timer){ clearInterval(pomo.timer); pomo.timer = null; pomo.running = false; } pomoDraw(); }
+$("segFocus").addEventListener("click", function(){ pomoSet(25 * 60); });
+$("segBreak").addEventListener("click", function(){ pomoSet(5 * 60); });
+$("timerReset").addEventListener("click", function(){ pomoSet(pomo.mode); });
+$("timerStart").addEventListener("click", function(){
+  if (pomo.running){ clearInterval(pomo.timer); pomo.timer = null; pomo.running = false; pomoDraw(); return; }
+  pomo.running = true; pomoDraw();
+  pomo.timer = setInterval(function(){
+    pomo.left--;
+    if (pomo.left <= 0){
+      clearInterval(pomo.timer); pomo.timer = null; pomo.running = false; beep();
+      if (pomo.mode === 25 * 60){ var t = todayStr(); DB.pomo[t] = (DB.pomo[t] || 0) + 1; save(); }
+      pomo.left = pomo.mode;
+    }
+    pomoDraw();
+  }, 1000);
 });
-document.getElementById("prevMonth").onclick=function(){ calCursor.setMonth(calCursor.getMonth()-1); renderCal(); };
-document.getElementById("nextMonth").onclick=function(){ calCursor.setMonth(calCursor.getMonth()+1); renderCal(); };
-document.getElementById("prevDay").onclick=function(){ sel.setDate(sel.getDate()-1); calCursor=new Date(sel.getFullYear(),sel.getMonth(),1); renderAll(); };
-document.getElementById("nextDay").onclick=function(){ sel.setDate(sel.getDate()+1); calCursor=new Date(sel.getFullYear(),sel.getMonth(),1); renderAll(); };
-document.getElementById("todayBtn").onclick=function(){ sel=new Date(today); calCursor=new Date(today.getFullYear(),today.getMonth(),1); renderAll(); };
-document.getElementById("printBtn").onclick=function(){
-  if(!isPro()){ alert("Printing your day is a Pro feature."); return; }
+
+/* ================= ADD / DELETE ================= */
+function limitMsg(kind){
+  return "Free plan limit reached (" + FREE[kind] + " " + kind + "). Pro is unlimited — $29 one-time.";
+}
+$("evAdd").addEventListener("click", function(){
+  var title = $("evTitle").value.trim(); if (!title){ $("evMsg").innerHTML = '<span class="err">Type an event title first.</span>'; return; }
+  if (!isPro() && countEvents() >= FREE.events){ $("evMsg").innerHTML = '<span class="err">' + limitMsg("events") + "</span>"; return; }
+  (DB.events[sel] = DB.events[sel] || []).push({ id: uid(), time: $("evTime").value || "", title: title });
+  $("evTitle").value = ""; $("evMsg").innerHTML = '<span class="ok">Event added ✓</span>'; save(); renderAll();
+});
+$("taskAdd").addEventListener("click", function(){
+  var title = $("taskTitle").value.trim(); if (!title){ $("taskMsg").innerHTML = '<span class="err">Type a task first.</span>'; return; }
+  if (!isPro() && countTasks() >= FREE.tasks){ $("taskMsg").innerHTML = '<span class="err">' + limitMsg("tasks") + "</span>"; return; }
+  var rep = isPro() && $("taskRepeat").checked;
+  var base = { id: uid(), title: title, prio: $("taskPrio").value, time: $("taskTime").value || "", done: false, repeat: rep };
+  (DB.tasks[sel] = DB.tasks[sel] || []).push(base);
+  if (rep){ for (var i = 1; i <= 12; i++){ var ds = addDays(sel, i * 7); (DB.tasks[ds] = DB.tasks[ds] || []).push({ id: uid(), title: title, prio: base.prio, time: base.time, done: false, repeat: true }); } }
+  $("taskTitle").value = ""; $("taskRepeat").checked = false;
+  $("taskMsg").innerHTML = '<span class="ok">Task added ✓' + (rep ? " (repeats weekly for 12 weeks)" : "") + "</span>"; save(); renderAll();
+});
+$("noteAdd").addEventListener("click", function(){
+  var title = $("noteTitle").value.trim(), body = $("noteBody").value.trim();
+  if (!title && !body){ $("noteMsg").innerHTML = '<span class="err">Write something first.</span>'; return; }
+  if (!isPro() && DB.notes.length >= FREE.notes){ $("noteMsg").innerHTML = '<span class="err">' + limitMsg("notes") + "</span>"; return; }
+  DB.notes.unshift({ id: uid(), title: title || "Untitled note", body: body });
+  $("noteTitle").value = ""; $("noteBody").value = ""; $("noteMsg").innerHTML = '<span class="ok">Note saved ✓</span>'; save(); renderAll();
+});
+$("habitAdd").addEventListener("click", function(){
+  var name = $("habitName").value.trim(); if (!name){ $("habitMsg").innerHTML = '<span class="err">Type a habit first.</span>'; return; }
+  if (!isPro() && DB.habits.length >= FREE.habits){ $("habitMsg").innerHTML = '<span class="err">' + limitMsg("habits") + "</span>"; return; }
+  DB.habits.push({ id: uid(), name: name, days: {} });
+  $("habitName").value = ""; $("habitMsg").innerHTML = '<span class="ok">Habit added ✓</span>'; save(); renderAll();
+});
+$("dayNoteSave").addEventListener("click", function(){
+  var v = $("dayNote").value.trim();
+  if (v) DB.dayNotes[sel] = v; else delete DB.dayNotes[sel];
+  save(); renderCal(); $("dayNoteMsg").innerHTML = '<span class="ok">Saved ✓</span>';
+});
+document.addEventListener("click", function(ev){
+  var t = ev.target, k;
+  if (t.dataset && t.dataset.delEv){ DB.events[sel] = (DB.events[sel] || []).filter(function(e){ return e.id !== t.dataset.delEv; }); save(); renderAll(); }
+  if (t.dataset && t.dataset.delTask){ DB.tasks[sel] = (DB.tasks[sel] || []).filter(function(x){ return x.id !== t.dataset.delTask; }); save(); renderAll(); }
+  if (t.dataset && t.dataset.tog){ (DB.tasks[sel] || []).forEach(function(x){ if (x.id === t.dataset.tog) x.done = t.checked; }); save(); renderAll(); }
+  if (t.dataset && t.dataset.delNote){ DB.notes = DB.notes.filter(function(n){ return n.id !== t.dataset.delNote; }); save(); renderAll(); }
+  if (t.dataset && t.dataset.delHabit){ DB.habits = DB.habits.filter(function(h){ return h.id !== t.dataset.delHabit; }); save(); renderAll(); }
+  if (t.dataset && t.dataset.habit){ DB.habits.forEach(function(h){ if (h.id === t.dataset.habit){ var td = todayStr(); if (h.days[td]) delete h.days[td]; else h.days[td] = true; } }); save(); renderAll(); }
+});
+
+/* ================= QUICK ADD ================= */
+function quickParse(text){
+  var low = " " + text.toLowerCase() + " ", date = sel, isEvent = false, time = "";
+  var tm = low.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/) || low.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+  if (tm){
+    isEvent = true;
+    if (tm[3]){ var h = +tm[1] % 12; if (tm[3] === "pm") h += 12; time = pad(h) + ":" + (tm[2] || "00"); }
+    else time = pad(+tm[1]) + ":" + tm[2];
+    text = text.replace(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/i, "").replace(/\b([01]?\d|2[0-3]):([0-5]\d)\b/, "").trim();
+    low = " " + text.toLowerCase() + " ";
+  }
+  var days = ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
+  if (/\btomorrow\b/.test(low)){ date = addDays(todayStr(), 1); text = text.replace(/\btomorrow\b/i, "").trim(); }
+  else if (/\btoday\b/.test(low)){ date = todayStr(); text = text.replace(/\btoday\b/i, "").trim(); }
+  else { for (var i = 0; i < 7; i++){ if (low.indexOf(" " + days[i]) >= 0 || low.indexOf(" " + days[i].slice(0, 3) + " ") >= 0){ var d = parseD(todayStr()), diff = (i - d.getDay() + 7) % 7; if (diff === 0) diff = 7; date = addDays(todayStr(), diff); text = text.replace(new RegExp("\\b" + days[i] + "\\b", "i"), "").replace(new RegExp("\\b" + days[i].slice(0, 3) + "\\b", "i"), "").trim(); break; } } }
+  return { date: date, time: time, isEvent: isEvent, title: text.replace(/\s+/g, " ").trim() };
+}
+$("qaBtn").addEventListener("click", function(){
+  var raw = $("qaText").value.trim(); if (!raw){ $("qaMsg").innerHTML = '<span class="err">Type something first — e.g. "Dentist tomorrow 3pm".</span>'; return; }
+  var p = quickParse(raw);
+  if (!p.title){ $("qaMsg").innerHTML = '<span class="err">I could not find a title in that — try "Dentist tomorrow 3pm".</span>'; return; }
+  if (p.isEvent){
+    if (!isPro() && countEvents() >= FREE.events){ $("qaMsg").innerHTML = '<span class="err">' + limitMsg("events") + "</span>"; return; }
+    (DB.events[p.date] = DB.events[p.date] || []).push({ id: uid(), time: p.time, title: p.title });
+    $("qaMsg").innerHTML = '<span class="ok">Event added: ' + esc(p.title) + " · " + fmtShort(p.date) + " " + esc(p.time) + " ✓</span>";
+  } else {
+    if (!isPro() && countTasks() >= FREE.tasks){ $("qaMsg").innerHTML = '<span class="err">' + limitMsg("tasks") + "</span>"; return; }
+    (DB.tasks[p.date] = DB.tasks[p.date] || []).push({ id: uid(), title: p.title, prio: "normal", time: "", done: false, repeat: false });
+    $("qaMsg").innerHTML = '<span class="ok">Task added: ' + esc(p.title) + " · " + fmtShort(p.date) + " ✓</span>";
+  }
+  $("qaText").value = ""; sel = p.date; view = parseD(sel); view.setDate(1); save(); renderAll();
+});
+$("qaText").addEventListener("keydown", function(e){ if (e.key === "Enter") $("qaBtn").click(); });
+$("searchText").addEventListener("input", function(){ renderSearch($("searchText").value.trim()); });
+
+/* ================= MISC BUTTONS ================= */
+$("prevM").addEventListener("click", function(){ view.setMonth(view.getMonth() - 1); renderCal(); });
+$("nextM").addEventListener("click", function(){ view.setMonth(view.getMonth() + 1); renderCal(); });
+$("todayBtn").addEventListener("click", function(){ sel = todayStr(); view = new Date(); view.setDate(1); renderAll(); });
+$("weekBtn").addEventListener("click", function(){
+  if (!isPro()){ $("weekAgenda").innerHTML = '<p class="small">🔒 The week agenda is a Pro feature — $29 one-time.</p>'; return; }
+  renderWeek();
+});
+$("exportBtn").addEventListener("click", function(){
+  if (!isPro()){ alert("Backup / export is a Pro feature."); return; }
+  var blob = new Blob([JSON.stringify(DB, null, 2)], { type: "application/json" });
+  var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "maple-planner-backup.json"; a.click(); URL.revokeObjectURL(a.href);
+});
+$("printBtn").addEventListener("click", function(){
+  if (!isPro()){ alert("Printing is a Pro feature."); return; }
   window.print();
-};
-document.getElementById("exportBtn").onclick=function(){
-  if(!isPro()){ document.getElementById("taskMsg").innerHTML='<span class="err">Backup export is a Pro feature.</span>'; return; }
-  var blob=new Blob([JSON.stringify(DB,null,2)],{type:"application/json"});
-  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="maple-planner-backup.json"; a.click(); URL.revokeObjectURL(a.href);
-};
-/* ---------- buy / unlock ---------- */
-var BUY_URL="https://buy.stripe.com/fZu5kF80q7qC5yHgJP97G00"; /* Stripe LIVE payment link — Maple Planner Pro, CAD $29 one-time (live account Mapletoolkit, link created 2026-12-20) */
-function buy(){
-  if(!BUY_URL){ document.getElementById("buyMsg").innerHTML='<span class="err">Checkout opens today — Pro keys are being set up. Please check back shortly, or use the free plan meanwhile.</span>'; return; }
-  window.location.href=BUY_URL;
-}
-document.getElementById("buyBtn").onclick=buy;
-document.getElementById("buyBtnTop").onclick=function(){ document.getElementById("pricing").scrollIntoView({behavior:"smooth"}); };
-var dlg=document.getElementById("unlockDlg");
-document.getElementById("unlockBtnTop").onclick=function(){ dlg.showModal(); };
-document.getElementById("licCancel").onclick=function(){ dlg.close(); };
-document.getElementById("licGo").onclick=function(){
-  var em=document.getElementById("licEmail").value.trim().toLowerCase();
-  var ky=document.getElementById("licKey").value.trim().toUpperCase();
-  if(em && ky===keyFor(em)){ DB.pro={email:em,key:ky}; save(); dlg.close(); renderAll(); alert("Pro unlocked — thank you! 🍁"); }
-  else{ document.getElementById("licMsg").innerHTML='<span class="err">That key doesn’t match that email. Check both and try again.</span>'; }
-};
-if(new URLSearchParams(location.search).get("welcome")==="pro"){ dlg.showModal(); }
-/* ---------- PWA install ---------- */
-if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("planner-sw.js").catch(function(){}); }); }
-var deferredPrompt=null;
-var installBtn=document.getElementById("installBtn");
-var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
-var isStandalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;
-window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); deferredPrompt=e; if(!isStandalone) installBtn.style.display=""; });
-if(isIOS && !isStandalone){ installBtn.style.display=""; }
-installBtn.addEventListener("click",function(){
-  if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(function(){ deferredPrompt=null; installBtn.style.display="none"; }); }
-  else if(isIOS){ document.getElementById("installMsg").innerHTML="To install on iPhone/iPad: tap the <b>Share</b> button in Safari, then <b>Add to Home Screen</b>."; }
-  else{ document.getElementById("installMsg").textContent="To install: open your browser menu and tap \u201CInstall app\u201D or \u201CAdd to Home screen\u201D."; }
 });
-window.addEventListener("appinstalled",function(){ installBtn.style.display="none"; document.getElementById("installMsg").innerHTML='<span class="ok">Installed \u2713 \u2014 find Maple Planner on your home screen.</span>'; });
+$("clearBtn").addEventListener("click", function(){
+  if (confirm("Erase ALL your planner data from this browser? This cannot be undone.")){ localStorage.removeItem(LS); DB = load(); renderAll(); }
+});
+
+/* ================= UNLOCK ================= */
+var dlg = $("unlockDlg");
+function openUnlock(){ $("uMsg").innerHTML = ""; dlg.showModal(); }
+$("unlockBtnTop").addEventListener("click", openUnlock);
+$("unlockBtn2").addEventListener("click", openUnlock);
+$("uCancel").addEventListener("click", function(){ dlg.close(); });
+$("uGo").addEventListener("click", function(){
+  var email = $("uEmail").value.trim(), key = $("uKey").value.trim().toUpperCase();
+  if (email && key && keyFor(email) === key){
+    localStorage.setItem(LSLIC, JSON.stringify({ email: email.toLowerCase(), key: key }));
+    dlg.close(); renderPlan(); renderAll();
+    alert("🎉 Pro unlocked — unlimited everything, week agenda, repeating tasks, backup and print. Thank you!");
+  } else {
+    $("uMsg").innerHTML = '<span class="err">That key does not match that email. Check the email you used at checkout and the key on your key page.</span>';
+  }
+});
+
+/* ================= PLAN BAR ================= */
+function renderPlan(){
+  var pro = isPro();
+  $("planBadge").textContent = pro ? "PRO — LIFETIME" : "FREE PLAN";
+  $("planBadge").className = "badge" + (pro ? " pro" : "");
+  $("planText").textContent = pro ? "Unlimited tasks, events, notes & habits · week agenda · repeating tasks · backup & print" : "Free: 25 tasks · 30 events · 5 notes · 3 habits";
+  $("buyWrap").style.display = pro ? "none" : "";
+  $("unlockBtnTop").style.display = pro ? "none" : "";
+  $("buyBtn").href = BUY_URL; $("buyBtn2").href = BUY_URL;
+  $("weekLock").style.display = pro ? "none" : "";
+  if (pro) renderWeek();
+}
+
+/* ================= RENDER ALL ================= */
+function renderAll(){ renderCal(); renderDay(); renderHabits(); renderNotes(); renderUpcoming(); pomoDraw(); }
+
+if (new URLSearchParams(location.search).get("welcome") === "pro"){ dlg.showModal(); }
+
+/* ================= PWA ================= */
+if ("serviceWorker" in navigator){ window.addEventListener("load", function(){ navigator.serviceWorker.register("planner-sw.js").catch(function(){}); }); }
+var deferredPrompt = null;
+var installBtn = $("installBtn");
+var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+var isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredPrompt = e; if (!isStandalone) installBtn.style.display = ""; });
+if (isIOS && !isStandalone){ installBtn.style.display = ""; }
+installBtn.addEventListener("click", function(){
+  if (deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(function(){ deferredPrompt = null; installBtn.style.display = "none"; }); }
+  else if (isIOS){ $("installMsg").innerHTML = "To install on iPhone/iPad: tap the <b>Share</b> button in Safari, then <b>Add to Home Screen</b>."; }
+  else { $("installMsg").textContent = "To install: open your browser menu and tap “Install app” or “Add to Home screen”."; }
+});
+window.addEventListener("appinstalled", function(){ installBtn.style.display = "none"; $("installMsg").innerHTML = '<span class="ok">Installed ✓ — find Maple Planner on your home screen.</span>'; });
+
+renderPlan();
 renderAll();
 </script>
 </body>
