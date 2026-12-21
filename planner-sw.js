@@ -1,6 +1,6 @@
 /* Maple Planner service worker — caches only the Planner app shell.
    Every other page of Maple Toolkit is left completely alone. */
-var CACHE = "maple-planner-v1";
+var CACHE = "maple-planner-v2";
 var SHELL = [
   "planner.html",
   "manifest.webmanifest",
