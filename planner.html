@@ -24,6 +24,8 @@ header{position:sticky;top:0;background:#ffffffee;backdrop-filter:blur(8px);bord
 #mnav a:hover,#mnav a.on{color:var(--red)}
 .burger{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:24px;line-height:1;padding:7px 13px;cursor:pointer;color:var(--ink)}
 @media(max-width:640px){.burger{display:block}#mnav{display:none}#mnav.open{display:flex;flex-direction:column;gap:4px;position:absolute;top:60px;right:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;box-shadow:0 12px 32px rgba(20,32,46,.16);z-index:60}#mnav.open a{margin:6px 2px;font-size:18px}}
+#toTop{position:fixed;right:16px;bottom:16px;z-index:70;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--red);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:none;box-shadow:0 8px 20px rgba(20,32,46,.25)}
+#toTop.show{display:block}
 main{max-width:1080px;margin:0 auto;padding:18px 16px 60px}
 h1{font-size:30px;margin:8px 0 4px}.sub{color:var(--mut);margin:0 0 14px;font-size:16px}
 .probar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 16px}
@@ -242,6 +244,8 @@ footer .in{max-width:1080px;margin:0 auto;padding:18px 16px;color:var(--mut);fon
 </main>
 
 <footer><div class="in">🍁 Maple Toolkit — free Canadian tools &amp; planners. Data on this page is stored only in your browser.</div></footer>
+
+<button id="toTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
 
 <dialog id="unlockDlg">
   <h3 style="margin-top:0">Unlock Maple Planner Pro</h3>
@@ -624,6 +628,9 @@ window.addEventListener("appinstalled", function(){ installBtn.style.display = "
 
 document.getElementById("burger").onclick = function(){ document.getElementById("mnav").classList.toggle("open"); };
 window.addEventListener("scroll", function(){ document.getElementById("mnav").classList.remove("open"); }, { passive: true });
+var toTopBtn = document.getElementById("toTop");
+window.addEventListener("scroll", function(){ if (window.scrollY > 400) toTopBtn.classList.add("show"); else toTopBtn.classList.remove("show"); }, { passive: true });
+toTopBtn.addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: "smooth" }); });
 document.querySelectorAll("#mnav a").forEach(function(a){ a.onclick = function(){ document.getElementById("mnav").classList.remove("open"); }; });
 renderPlan();
 renderAll();
