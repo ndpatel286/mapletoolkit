@@ -25,6 +25,8 @@ header{position:sticky;top:0;background:#ffffffee;backdrop-filter:blur(8px);bord
 #mnav a:hover{color:var(--red)}
 .burger{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:24px;line-height:1;padding:7px 13px;cursor:pointer;color:var(--ink)}
 @media(max-width:640px){.burger{display:block}#mnav{display:none}#mnav.open{display:flex;flex-direction:column;gap:4px;position:absolute;top:60px;right:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;box-shadow:0 12px 32px rgba(20,32,46,.16);z-index:60}#mnav.open a{margin:6px 2px;font-size:18px}}
+#toTop{position:fixed;right:16px;bottom:16px;z-index:70;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--red);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:none;box-shadow:0 8px 20px rgba(20,32,46,.25)}
+#toTop.show{display:block}
 </style>
 </head>
 <body>
@@ -45,10 +47,14 @@ header{position:sticky;top:0;background:#ffffffee;backdrop-filter:blur(8px);bord
     <p style="margin-top:16px;font-size:13px">Didn’t complete a purchase? Just head back to the <a href="planner.html">Planner page</a> — the free plan works right away.</p>
   </div>
 </div>
+<button id="toTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
 <script>
 "use strict";
 document.getElementById("burger").onclick=function(){document.getElementById("mnav").classList.toggle("open")};
 window.addEventListener("scroll",function(){document.getElementById("mnav").classList.remove("open")},{passive:true});
+var toTopBtn=document.getElementById("toTop");
+window.addEventListener("scroll",function(){if(window.scrollY>400)toTopBtn.classList.add("show");else toTopBtn.classList.remove("show")},{passive:true});
+toTopBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
 document.querySelectorAll("#mnav a").forEach(function(a){a.onclick=function(){document.getElementById("mnav").classList.remove("open")}});
 var ALPH="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 function hashStr(s){ var h1=5381,h2=52711,i,c; for(i=0;i<s.length;i++){ c=s.charCodeAt(i); h1=((h1*33)^c)>>>0; h2=((h2*31)+c)>>>0; } return (h1*4096+h2)>>>0; }
