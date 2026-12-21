@@ -18,9 +18,17 @@ input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;fo
 .keybox{display:none;margin-top:18px;background:#fdf0f2;border:1px dashed #f0b7c0;border-radius:12px;padding:16px}
 .key{font-size:20px;font-weight:800;letter-spacing:.04em;word-break:break-all}
 .err{color:var(--red);font-size:14px;margin-top:8px}
+header{position:sticky;top:0;background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:50}
+.nav{max-width:1080px;margin:auto;padding:12px 16px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+.logo{font-weight:900;font-size:24px;color:var(--ink)}.logo span{color:var(--red)}
+#mnav a{color:var(--ink);text-decoration:none;font-weight:650;margin-left:18px}
+#mnav a:hover{color:var(--red)}
+.burger{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:24px;line-height:1;padding:7px 13px;cursor:pointer;color:var(--ink)}
+@media(max-width:640px){.burger{display:block}#mnav{display:none}#mnav.open{display:flex;flex-direction:column;gap:4px;position:absolute;top:60px;right:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;box-shadow:0 12px 32px rgba(20,32,46,.16);z-index:60}#mnav.open a{margin:6px 2px;font-size:18px}}
 </style>
 </head>
 <body>
+<header><div class="nav"><div class="logo">🍁 Maple<span>Toolkit</span></div><button class="burger" id="burger" aria-label="Open menu">☰</button><nav id="mnav"><a href="index.html#canada">Canada</a><a href="index.html#provinces">Provinces</a><a href="index.html#tools">Tools</a><a href="destinations.html">Destinations</a><a href="usa.html">USA</a><a href="planner.html">Planner</a><a href="index.html#about">About</a></nav></div></header>
 <div class="wrap">
   <div class="card">
     <div style="font-size:44px">🍁</div>
@@ -39,6 +47,8 @@ input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;fo
 </div>
 <script>
 "use strict";
+document.getElementById("burger").onclick=function(){document.getElementById("mnav").classList.toggle("open")};
+document.querySelectorAll("#mnav a").forEach(function(a){a.onclick=function(){document.getElementById("mnav").classList.remove("open")}});
 var ALPH="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 function hashStr(s){ var h1=5381,h2=52711,i,c; for(i=0;i<s.length;i++){ c=s.charCodeAt(i); h1=((h1*33)^c)>>>0; h2=((h2*31)+c)>>>0; } return (h1*4096+h2)>>>0; }
 function keyFor(email){
