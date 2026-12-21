@@ -204,7 +204,7 @@ $('chips').innerHTML=cats.map(c=>`<button class="chip${c=='All'?' on':''}" data-
 document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==b));render();$('grid').scrollIntoView({behavior:'smooth',block:'start'})});
 $('q').oninput=render;
 function render(){let q=$('q').value.toLowerCase(),list=T.filter(t=>(cat=='All'||t[1]==cat)&&(t[2]+t[3]+t[1]).toLowerCase().includes(q));
-$('count').textContent=list.length+' tools — tap one to use it. Everything runs on your device.';
+$('count').textContent=list.length+(list.length==1?' tool':' tools')+' — tap one to use it. Everything runs on your device.';
 $('grid').innerHTML=list.map(t=>`<button class="tool" onclick="openTool(${T.indexOf(t)})"><div class="ic">${t[0]}</div><div class="tag">${t[1]}</div><h3>${t[2]}</h3><p>${t[3]}</p></button>`).join('')||'<p>No tools match — try another word.</p>'}
 function getFavs(){try{let f=JSON.parse(localStorage.getItem('mt-favs')||'[]');return Array.isArray(f)?f.filter(x=>Number.isInteger(x)&&T[x]):[]}catch(e){return[]}}
 function setFavs(f){try{localStorage.setItem('mt-favs',JSON.stringify(f))}catch(e){}}
