@@ -48,6 +48,7 @@ header{position:sticky;top:0;background:#ffffffee;backdrop-filter:blur(8px);bord
 <script>
 "use strict";
 document.getElementById("burger").onclick=function(){document.getElementById("mnav").classList.toggle("open")};
+window.addEventListener("scroll",function(){document.getElementById("mnav").classList.remove("open")},{passive:true});
 document.querySelectorAll("#mnav a").forEach(function(a){a.onclick=function(){document.getElementById("mnav").classList.remove("open")}});
 var ALPH="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 function hashStr(s){ var h1=5381,h2=52711,i,c; for(i=0;i<s.length;i++){ c=s.charCodeAt(i); h1=((h1*33)^c)>>>0; h2=((h2*31)+c)>>>0; } return (h1*4096+h2)>>>0; }
