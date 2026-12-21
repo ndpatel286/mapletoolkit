@@ -265,7 +265,9 @@ window.FX=1.4449;
  if(pr){$('primerate').textContent=pr[1].toFixed(2)+'%';$('primenote').textContent='Bank of Canada weekly series \u2022 '+pr[0]}
  if(a||f)$('dashnote').textContent='Live rates from the Bank of Canada. Always confirm money decisions with the official source.';
 }catch(e){}})();
-</script><script>document.getElementById("burger").onclick=function(){document.getElementById("mnav").classList.toggle("open")};document.querySelectorAll("#mnav a").forEach(a=>a.onclick=()=>document.getElementById("mnav").classList.remove("open"));</script>
+</script><script>document.getElementById("burger").onclick=function(){document.getElementById("mnav").classList.toggle("open")};document.querySelectorAll("#mnav a").forEach(a=>a.onclick=()=>document.getElementById("mnav").classList.remove("open"));
+ window.addEventListener("scroll",function(){document.getElementById("mnav").classList.remove("open")},{passive:true});
+</script>
 <script>
 // --- Weather (Open-Meteo, live, no key) ---
 const WXCITIES=[
