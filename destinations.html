@@ -68,5 +68,7 @@ function render(){
  <div class="credit">Photo: <a href="${p.credit}" target="_blank" rel="noopener">Wikimedia Commons</a></div></div></article>`).join('')||'<p>No places match that region.</p>';
 }
 render();
-</script><script>document.getElementById("burger").onclick=function(){document.getElementById("mnav").classList.toggle("open")};document.querySelectorAll("#mnav a").forEach(a=>a.onclick=()=>document.getElementById("mnav").classList.remove("open"));</script>
+</script><script>document.getElementById("burger").onclick=function(){document.getElementById("mnav").classList.toggle("open")};document.querySelectorAll("#mnav a").forEach(a=>a.onclick=()=>document.getElementById("mnav").classList.remove("open"));
+ window.addEventListener("scroll",function(){document.getElementById("mnav").classList.remove("open")},{passive:true});
+</script>
 </body></html>
