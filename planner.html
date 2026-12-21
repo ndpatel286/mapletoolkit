@@ -623,6 +623,7 @@ installBtn.addEventListener("click", function(){
 window.addEventListener("appinstalled", function(){ installBtn.style.display = "none"; $("installMsg").innerHTML = '<span class="ok">Installed ✓ — find Maple Planner on your home screen.</span>'; });
 
 document.getElementById("burger").onclick = function(){ document.getElementById("mnav").classList.toggle("open"); };
+window.addEventListener("scroll", function(){ document.getElementById("mnav").classList.remove("open"); }, { passive: true });
 document.querySelectorAll("#mnav a").forEach(function(a){ a.onclick = function(){ document.getElementById("mnav").classList.remove("open"); }; });
 renderPlan();
 renderAll();
