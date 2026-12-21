@@ -114,5 +114,7 @@ $('ft_out').textContent=`Income: ${money(inc)}\nStandard deduction (single, 2026
 $('ft_run').onclick=runFedTax; runFedTax();
 (async()=>{try{const r=await fetch('https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?recent=5'); if(!r.ok)throw 0; const j=await r.json(),o=j.observations||[];
 for(let i=o.length-1;i>=0;i--){if(o[i].FXUSDCAD&&o[i].FXUSDCAD.v){$('usfx').textContent=parseFloat(o[i].FXUSDCAD.v).toFixed(4);$('usfxnote').textContent='Live Bank of Canada daily rate • '+o[i].d;break;}}}catch(e){}})();
-</script><script>document.getElementById("burger").onclick=function(){document.getElementById("mnav").classList.toggle("open")};document.querySelectorAll("#mnav a").forEach(a=>a.onclick=()=>document.getElementById("mnav").classList.remove("open"));</script>
+</script><script>document.getElementById("burger").onclick=function(){document.getElementById("mnav").classList.toggle("open")};document.querySelectorAll("#mnav a").forEach(a=>a.onclick=()=>document.getElementById("mnav").classList.remove("open"));
+  window.addEventListener("scroll",function(){document.getElementById("mnav").classList.remove("open")},{passive:true});
+</script>
 </body></html>
