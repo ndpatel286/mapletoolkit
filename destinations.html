@@ -27,7 +27,7 @@ h2{font-size:34px;margin:34px 0 6px}.note{color:var(--mut)}
 footer{background:#14213d;color:#dbe6f5;padding:36px 20px;text-align:center}
 .burger{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:24px;line-height:1;padding:7px 13px;cursor:pointer;color:var(--ink)}
 @media(max-width:640px){.burger{display:block}nav{display:none}nav.open{display:flex;flex-direction:column;gap:4px;position:absolute;top:62px;right:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;box-shadow:0 12px 32px rgba(20,33,61,.16);z-index:20}nav.open a{margin:6px 2px;font-size:19px}.hero{padding-top:34px}.grid{grid-template-columns:1fr}}
-</style></head><body>
+#toTop{position:fixed;right:16px;bottom:16px;z-index:70;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--red);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:none;box-shadow:0 8px 20px rgba(20,33,61,.25)}#toTop.show{display:block}</style></head><body>
 <header><div class="nav"><div class="logo"><a href="index.html">🍁 Maple<span>Toolkit</span></a></div><button class="burger" id="burger" aria-label="Open menu">☰</button><nav id="mnav"><a href="index.html#canada">Canada</a><a href="index.html#provinces">Provinces</a><a href="index.html#tools">Tools</a><a href="destinations.html" class="on">Destinations</a><a href="usa.html">USA</a><a href="planner.html">Planner</a><a href="index.html#about">About</a></nav></div></header>
 <section class="hero"><div class="tag">Travel • One must-see place per province &amp; territory</div>
 <h1>Canada's must-see places,<br>from coast to coast to <em>coast</em> 🍁</h1>
@@ -71,4 +71,4 @@ render();
 </script><script>document.getElementById("burger").onclick=function(){document.getElementById("mnav").classList.toggle("open")};document.querySelectorAll("#mnav a").forEach(a=>a.onclick=()=>document.getElementById("mnav").classList.remove("open"));
  window.addEventListener("scroll",function(){document.getElementById("mnav").classList.remove("open")},{passive:true});
 </script>
-</body></html>
+<button id="toTop" type="button" aria-label="Back to top" title="Back to top">↑</button><script>var toTopBtn=document.getElementById("toTop");window.addEventListener("scroll",function(){if(window.scrollY>400)toTopBtn.classList.add("show");else toTopBtn.classList.remove("show")},{passive:true});toTopBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});</script></body></html>
