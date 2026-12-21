@@ -6,6 +6,13 @@
 <title>Maple Planner — Calendar, Tasks & Notes in One Day View | Maple Toolkit</title>
 <meta name="description" content="Maple Planner brings your calendar, tasks and notes together in one simple day view. Free to start, works on any device, your data stays in your browser. One-time Pro upgrade, no subscription.">
 <link rel="canonical" href="https://mapletoolkit.ca/planner.html">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#d80621">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Planner">
 <style>
 :root{--red:#d80621;--ink:#1c2430;--muted:#5b6a7a;--line:#e3e8ee;--bg:#f7f9fb;--card:#fff;--soft:#fdf0f2;--ok:#0e7a3d}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -108,7 +115,9 @@ dialog .row{margin-top:12px;justify-content:flex-end}
       <span class="badge free" id="planBadge">Free plan</span>
       <button class="btn small" id="buyBtnTop" type="button">Get Pro — one-time $29 CAD</button>
       <button class="btn ghost small" id="unlockBtnTop" type="button">I have a license key</button>
+      <button class="btn ghost small" id="installBtn" type="button" style="display:none">📲 Install the app</button>
     </div>
+    <div class="msg" id="installMsg" style="text-align:center"></div>
   </div>
 
   <div class="layout">
@@ -250,11 +259,13 @@ dialog .row{margin-top:12px;justify-content:flex-end}
 
 <script>
 "use strict";
+/* ---------- storage ---------- */
 var LS_KEY="maplePlannerV1";
 function load(){ try{ var d=JSON.parse(localStorage.getItem(LS_KEY)); if(d&&typeof d==="object") return d; }catch(e){} return {events:{},tasks:{},notes:[],dayNotes:{},pro:null}; }
 function save(){ localStorage.setItem(LS_KEY, JSON.stringify(DB)); }
 var DB=load();
 var FREE={tasks:25,events:30,notes:5};
+/* ---------- license ---------- */
 var ALPH="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 function hashStr(s){ var h1=5381,h2=52711,i,c; for(i=0;i<s.length;i++){ c=s.charCodeAt(i); h1=((h1*33)^c)>>>0; h2=((h2*31)+c)>>>0; } return (h1*4096+h2)>>>0; }
 function keyFor(email){
@@ -264,6 +275,7 @@ function keyFor(email){
   return "MPLK-"+out;
 }
 function isPro(){ return !!(DB.pro && DB.pro.email && DB.pro.key===keyFor(DB.pro.email)); }
+/* ---------- dates ---------- */
 function dkey(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function parseKey(k){ var p=k.split("-"); return new Date(+p[0],+p[1]-1,+p[2]); }
 var today=new Date(); today.setHours(0,0,0,0);
@@ -271,7 +283,9 @@ var sel=new Date(today); var calCursor=new Date(today.getFullYear(),today.getMon
 var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 function esc(s){ return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+/* ---------- counts ---------- */
 function countAll(obj){ var n=0; for(var k in obj){ if(Array.isArray(obj[k])) n+=obj[k].length; } return n; }
+/* ---------- render ---------- */
 function renderCal(){
   document.getElementById("calTitle").textContent=MONTHS[calCursor.getMonth()]+" "+calCursor.getFullYear();
   var g=document.getElementById("calGrid"); var html="";
@@ -294,6 +308,7 @@ function renderCal(){
 function renderDay(){
   var k=dkey(sel);
   document.getElementById("dayTitle").textContent=DAYS[sel.getDay()]+", "+MONTHS[sel.getMonth()]+" "+sel.getDate();
+  /* events */
   var evs=(DB.events[k]||[]).slice().sort(function(a,b){return (a.time||"")<(b.time||"")?-1:1;});
   document.getElementById("eventsList").innerHTML= evs.length? "" : '<div class="empty">No events for this day yet.</div>';
   evs.forEach(function(ev){
@@ -303,6 +318,7 @@ function renderDay(){
     del.onclick=function(){ DB.events[k]=DB.events[k].filter(function(x){return x.id!==ev.id;}); save(); renderAll(); };
     div.appendChild(del); document.getElementById("eventsList").appendChild(div);
   });
+  /* tasks */
   var tks=DB.tasks[k]||[];
   document.getElementById("tasksList").innerHTML= tks.length? "" : '<div class="empty">No tasks for this day yet.</div>';
   tks.forEach(function(t){
@@ -316,8 +332,10 @@ function renderDay(){
     div.appendChild(cb); div.appendChild(grow); div.appendChild(del);
     document.getElementById("tasksList").appendChild(div);
   });
+  /* day note */
   var dn=document.getElementById("dayNote");
   if(document.activeElement!==dn) dn.value=DB.dayNotes[k]||"";
+  /* notes list */
   var nl=document.getElementById("notesList");
   nl.innerHTML= DB.notes.length? "" : '<div class="empty">No saved notes yet.</div>';
   DB.notes.forEach(function(n){
@@ -327,12 +345,14 @@ function renderDay(){
     del.onclick=function(){ DB.notes=DB.notes.filter(function(x){return x.id!==n.id;}); save(); renderAll(); };
     div.appendChild(del); nl.appendChild(div);
   });
+  /* plan badge */
   var b=document.getElementById("planBadge");
   if(isPro()){ b.textContent="Pro — lifetime ✓"; b.className="badge"; }
   else{ b.textContent="Free plan"; b.className="badge free"; }
   document.getElementById("repeatLock").textContent= isPro()? "" : "(Pro)";
 }
 function renderAll(){ renderCal(); renderDay(); }
+/* ---------- actions ---------- */
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
 document.getElementById("addEvent").onclick=function(){
   var t=document.getElementById("evTitle").value.trim(); if(!t) return;
@@ -378,7 +398,8 @@ document.getElementById("exportBtn").onclick=function(){
   var blob=new Blob([JSON.stringify(DB,null,2)],{type:"application/json"});
   var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="maple-planner-backup.json"; a.click(); URL.revokeObjectURL(a.href);
 };
-var BUY_URL="https://buy.stripe.com/fZu5kF80q7qC5yHgJP97G00";
+/* ---------- buy / unlock ---------- */
+var BUY_URL="https://buy.stripe.com/fZu5kF80q7qC5yHgJP97G00"; /* Stripe LIVE payment link — Maple Planner Pro, CAD $29 one-time (live account Mapletoolkit, link created 2026-12-20) */
 function buy(){
   if(!BUY_URL){ document.getElementById("buyMsg").innerHTML='<span class="err">Checkout opens today — Pro keys are being set up. Please check back shortly, or use the free plan meanwhile.</span>'; return; }
   window.location.href=BUY_URL;
@@ -395,6 +416,20 @@ document.getElementById("licGo").onclick=function(){
   else{ document.getElementById("licMsg").innerHTML='<span class="err">That key doesn’t match that email. Check both and try again.</span>'; }
 };
 if(new URLSearchParams(location.search).get("welcome")==="pro"){ dlg.showModal(); }
+/* ---------- PWA install ---------- */
+if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("planner-sw.js").catch(function(){}); }); }
+var deferredPrompt=null;
+var installBtn=document.getElementById("installBtn");
+var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+var isStandalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;
+window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); deferredPrompt=e; if(!isStandalone) installBtn.style.display=""; });
+if(isIOS && !isStandalone){ installBtn.style.display=""; }
+installBtn.addEventListener("click",function(){
+  if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(function(){ deferredPrompt=null; installBtn.style.display="none"; }); }
+  else if(isIOS){ document.getElementById("installMsg").innerHTML="To install on iPhone/iPad: tap the <b>Share</b> button in Safari, then <b>Add to Home Screen</b>."; }
+  else{ document.getElementById("installMsg").textContent="To install: open your browser menu and tap \u201CInstall app\u201D or \u201CAdd to Home screen\u201D."; }
+});
+window.addEventListener("appinstalled",function(){ installBtn.style.display="none"; document.getElementById("installMsg").innerHTML='<span class="ok">Installed \u2713 \u2014 find Maple Planner on your home screen.</span>'; });
 renderAll();
 </script>
 </body>
