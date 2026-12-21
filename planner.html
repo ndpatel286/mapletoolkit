@@ -269,13 +269,13 @@ var FREE = { tasks: 25, events: 30, notes: 5, habits: 3 };
 var LS = "maplePlannerV1", LSLIC = "maplePlannerLicense";
 
 /* ================= LICENSE ================= */
+var ALPH="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function hashStr(s){ var h1=5381,h2=52711,i,c; for(i=0;i<s.length;i++){ c=s.charCodeAt(i); h1=((h1*33)^c)>>>0; h2=((h2*31)+c)>>>0; } return (h1*4096+h2)>>>0; }
 function keyFor(email){
-  var s = "maple-planner::" + String(email||"").trim().toLowerCase(), h1 = 0x811c9dc5, h2 = 0x01000193, out = "", chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-  for (var i = 0; i < s.length; i++){ h1 = Math.imul(h1 ^ s.charCodeAt(i), 0x01000193) >>> 0; h2 = (Math.imul(h2, 31) + s.charCodeAt(i) * (i + 7)) >>> 0; }
-  var seed = (h1 ^ Math.imul(h2, 2654435761)) >>> 0;
-  function rnd(){ seed = (Math.imul(seed, 1103515245) + 12345) >>> 0; return seed; }
-  for (var g = 0; g < 4; g++){ if (g) out += "-"; for (var j = 0; j < 4; j++) out += chars[rnd() % chars.length]; }
-  return "MPLK-" + out;
+  var h=hashStr("mplk::"+String(email||"").trim().toLowerCase());
+  var out="",x=h;
+  for(var i=0;i<16;i++){ x=(x*1103515245+12345)>>>0; out+=ALPH[(x>>>8)%31]; if(i%4===3&&i<15) out+="-"; }
+  return "MPLK-"+out;
 }
 function isPro(){
   try { var lic = JSON.parse(localStorage.getItem(LSLIC) || "null"); return !!(lic && lic.email && lic.key && keyFor(lic.email) === String(lic.key).trim().toUpperCase()); }
