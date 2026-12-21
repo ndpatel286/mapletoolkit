@@ -201,7 +201,7 @@ function mtPdfFromJpegs(items){const enc=new TextEncoder();let chunks=[],off=0,o
 async function mtPdfLib(){if(window.PDFLib)return window.PDFLib;await new Promise((res,rej)=>{let s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js';s.onload=res;s.onerror=()=>rej(new Error('The PDF library could not load — check your connection and try again.'));document.head.appendChild(s)});return window.PDFLib}
 let cat='All';const cats=['All',...new Set(T.map(t=>t[1]))];
 $('chips').innerHTML=cats.map(c=>`<button class="chip${c=='All'?' on':''}" data-c="${c}">${c} (${c=='All'?T.length:T.filter(t=>t[1]==c).length})</button>`).join('');
-document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==b));render()});
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==b));render();$('grid').scrollIntoView({behavior:'smooth',block:'start'})});
 $('q').oninput=render;
 function render(){let q=$('q').value.toLowerCase(),list=T.filter(t=>(cat=='All'||t[1]==cat)&&(t[2]+t[3]+t[1]).toLowerCase().includes(q));
 $('count').textContent=list.length+' tools — tap one to use it. Everything runs on your device.';
