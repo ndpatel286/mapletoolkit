@@ -4,4 +4,6 @@
   <url><loc>https://mapletoolkit.ca/destinations.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://mapletoolkit.ca/usa.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://mapletoolkit.ca/planner.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mapletoolkit.ca/jobs.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mapletoolkit.ca/lottery.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
 </urlset>
