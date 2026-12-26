@@ -3,7 +3,7 @@
    Strategy: planner.html is NETWORK-FIRST (visitors always get the newest
    version when online, cache is only the offline fallback). Icons and the
    manifest are cache-first. */
-var CACHE = "maple-planner-v3";
+var CACHE = "maple-planner-v4";
 var SHELL = [
   "planner.html",
   "manifest.webmanifest",
