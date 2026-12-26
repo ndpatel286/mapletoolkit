@@ -31,11 +31,12 @@ label{display:block;font-weight:700;margin:14px 0 5px}input,textarea,select{widt
 <header><div class="nav"><div class="logo">🍁 Maple<span>Toolkit</span></div><button class="burger" id="burger" aria-label="Open menu">☰</button><nav id="mnav"><a href="#canada">Canada</a><a href="#provinces">Provinces</a><a href="#tools">Tools</a><a href="destinations.html">Destinations</a><a href="usa.html">USA</a><a href="planner.html">Planner</a><a href="#about">About</a></nav></div></header>
 <section class="hero"><div class="cswitch"><a href="index.html" class="on">🇨🇦 Canada</a><a href="usa.html">🇺🇸 USA</a></div><br>
 <div class="tag">Free • No sign-up • Private by design</div>
-<h1>Everyday tools,<br>made for <em>Canada</em> 🇨🇦</h1>
+<h1>Free tools for everyday life in Canada 🇨🇦</h1>
 <p class="sub">Money, tax, text, developer, health and home calculators that run right in your browser. Nothing you type is uploaded.</p>
 <input class="search" id="q" placeholder="🔎 Search tools… try “mortgage”, “HST”, “password”">
 <div class="chips" id="chips"></div></section>
 <main class="wrap">
+<div class="chips" style="margin-top:16px" aria-label="Popular right now"><strong style="font-size:13px">Popular right now:</strong><a class="chip" style="text-decoration:none;color:inherit" href="planner.html">Maple Planner</a><a class="chip" style="text-decoration:none;color:inherit" href="#mk-calcs">New Calculators</a><a class="chip" style="text-decoration:none;color:inherit" href="#currency">Currency Converter</a><a class="chip" style="text-decoration:none;color:inherit" href="destinations.html">Destinations</a><a class="chip" style="text-decoration:none;color:inherit" href="usa.html">USA Tools</a><a class="chip" style="text-decoration:none;color:inherit" href="#tools">All Tools</a></div>
 <section id="canada"><h2>🍁 Canada dashboard</h2><p class="note" id="dashnote">Live Bank of Canada rates load automatically when available; snapshot below was checked Dec 17, 2026. Always confirm money decisions with the official source.</p>
 <button type="button" class="refreshbtn" id="refreshData" onclick="location.replace(location.pathname+'?refresh='+Date.now())">↻ Refresh data</button><div class="dash">
 <div class="stat"><small>Bank of Canada policy rate</small><b id="bocrate">2.75%</b><small id="bocnote">Raised from 2.50% on Dec 9, 2026 • Bank of Canada</small></div>
@@ -125,7 +126,165 @@ label{display:block;font-weight:700;margin:14px 0 5px}input,textarea,select{widt
 <div class="dash" id="provOut"></div>
 <div class="grid" id="provGrid" style="margin-top:14px"></div>
 <p style="margin-top:20px"><a class="btn" href="destinations.html" style="text-decoration:none;display:inline-block">📸 See Canada's top tourist places with photos →</a></p></section>
-<section id="tools"><h2>🧰 Free tools</h2><p class="note" id="count"></p><div id="favRow" style="display:none;margin:10px 0"></div><div id="recentRow" style="display:none;margin:10px 0"></div><div class="grid" id="grid"></div></section>
+<section id="tools"><h2>🧰 Free tools</h2><p class="note" id="count"></p><div id="favRow" style="display:none;margin:10px 0"></div><div id="recentRow" style="display:none;margin:10px 0"></div><p class="note"><a href="#mk-calcs">New Calculators</a> &mdash; five new everyday calculators, below.</p>
+<div class="grid" id="grid"></div></section>
+<!-- Maple Toolkit — Phase 2 calculators block. Insert into index.html inside <main>, after the tools grid section. Self-contained: scoped styles (mk- prefix), no external assets. No source links on the page, per owner rule. -->
+<style>
+.mk-wrap{max-width:1100px;margin:24px auto;padding:0 16px}
+.mk-wrap h2{font-size:26px;margin:8px 0 4px}
+.mk-wrap .mk-sub{color:#555;margin:0 0 18px}
+.mk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.mk-card{background:#fff;border:1px solid #e3e6ee;border-radius:14px;padding:18px;box-shadow:0 1px 4px rgba(16,24,40,.05)}
+.mk-card h3{margin:0 0 4px;font-size:18px}
+.mk-card p.mk-d{color:#555;font-size:14px;margin:0 0 12px}
+.mk-card label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+.mk-card input,.mk-card select{width:100%;padding:9px 10px;border:1px solid #c9cedb;border-radius:9px;font-size:15px;box-sizing:border-box}
+.mk-card button{margin-top:14px;background:#d80621;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;width:100%}
+.mk-card button:hover{filter:brightness(1.08)}
+.mk-out{margin-top:14px;background:#f4f6ff;border:1px solid #dde3f5;border-radius:10px;padding:12px;font-size:14px;display:none}
+.mk-out b{font-size:16px}
+.mk-note{font-size:12px;color:#777;margin-top:10px}
+</style>
+<div class="mk-wrap" id="mk-calcs">
+<h2>🧮 New calculators</h2>
+<p class="mk-sub">Five new everyday calculators for 2027 — free, private, and calculated right on your device.</p>
+<div class="mk-grid">
+
+<div class="mk-card">
+<h3>💼 Canadian Salary Calculator 2027</h3>
+<p class="mk-d">Estimate your take-home pay from a salary — federal and provincial tax, CPP and EI.</p>
+<label>Annual salary ($)</label><input id="mk-sal" type="number" value="90000" min="0">
+<label>Province / territory</label><select id="mk-prov"></select>
+<button onclick="mkSalary()">Calculate take-home pay</button>
+<div class="mk-out" id="mk-sal-out"></div>
+<p class="mk-note">Estimate using 2027 brackets and basic personal amounts, CPP (5.75%) and EI (1.64%). Includes the Ontario surtax where it applies. Does not include the Ontario health premium, Quebec's QPP/QPIP, or personal credits and deductions — your actual paycheque will differ.</p>
+</div>
+
+<div class="mk-card">
+<h3>🏠 Mortgage Affordability Calculator</h3>
+<p class="mk-d">See the monthly payment for a home price, and the income usually needed to qualify.</p>
+<label>Home price ($)</label><input id="mk-m-price" type="number" value="650000" min="0">
+<label>Down payment ($)</label><input id="mk-m-down" type="number" value="130000" min="0">
+<label>Interest rate (% per year)</label><input id="mk-m-rate" type="number" value="4.79" step="0.01" min="0">
+<label>Amortization (years)</label><input id="mk-m-years" type="number" value="25" min="1" max="35">
+<button onclick="mkMortgage()">Calculate payment</button>
+<div class="mk-out" id="mk-m-out"></div>
+<p class="mk-note">Canadian mortgages compound semi-annually. The qualifying estimate uses the federal stress test (contract rate + 2%) and a 32% housing-cost ratio on the payment alone — lenders also count taxes, heating and other debts.</p>
+</div>
+
+<div class="mk-card">
+<h3>🧾 GST/HST Calculator</h3>
+<p class="mk-d">Add or remove GST/HST (and PST/QST where it applies) for any province.</p>
+<label>Amount ($)</label><input id="mk-g-amt" type="number" value="100" min="0">
+<label>Province / territory</label><select id="mk-g-prov"></select>
+<label>Direction</label><select id="mk-g-dir"><option value="add">Add tax to this amount</option><option value="remove">This amount includes tax — remove it</option></select>
+<button onclick="mkGst()">Calculate</button>
+<div class="mk-out" id="mk-g-out"></div>
+<p class="mk-note">Some goods and services are zero-rated or exempt (for example basic groceries and most health services), so no tax applies to those.</p>
+</div>
+
+<div class="mk-card">
+<h3>📈 Business Profit Calculator</h3>
+<p class="mk-d">Gross profit, net profit and margins from your revenue and costs.</p>
+<label>Revenue ($)</label><input id="mk-b-rev" type="number" value="10000" min="0">
+<label>Cost of goods sold ($)</label><input id="mk-b-cogs" type="number" value="4000" min="0">
+<label>Operating expenses ($)</label><input id="mk-b-exp" type="number" value="2500" min="0">
+<button onclick="mkProfit()">Calculate profit</button>
+<div class="mk-out" id="mk-b-out"></div>
+<p class="mk-note">Running a store, route or wholesale business? The Wholesale Distribution Operating System and the other business workbooks are in the ToysWinner digital store.</p>
+</div>
+
+<div class="mk-card">
+<h3>🚗 Car Ownership Calculator</h3>
+<p class="mk-d">The true monthly cost of a car — loan, fuel, insurance and upkeep together.</p>
+<label>Vehicle price ($)</label><input id="mk-c-price" type="number" value="35000" min="0">
+<label>Loan rate (% per year)</label><input id="mk-c-rate" type="number" value="6" step="0.01" min="0">
+<label>Loan term (months)</label><input id="mk-c-term" type="number" value="60" min="1">
+<label>Fuel per month ($)</label><input id="mk-c-fuel" type="number" value="220" min="0">
+<label>Insurance per month ($)</label><input id="mk-c-ins" type="number" value="180" min="0">
+<label>Maintenance & repairs per month ($)</label><input id="mk-c-maint" type="number" value="90" min="0">
+<button onclick="mkCar()">Calculate monthly cost</button>
+<div class="mk-out" id="mk-c-out"></div>
+<p class="mk-note">Loan payment assumes a standard monthly-compounded car loan with no down payment. Add your down payment by lowering the vehicle price.</p>
+</div>
+
+</div>
+</div>
+<script>
+// MATH-START
+var MK_FED=[[60044,.14],[120088,.205],[186157,.26],[265203,.29],[Infinity,.33]];
+var MK_PROV={
+ON:{n:'Ontario',b:[[55023,.0505],[110049,.0915],[150000,.1116],[220000,.1216],[Infinity,.1316]],bpa:13261,surtax:true},
+BC:{n:'British Columbia',b:[[50363,.056],[100728,.077],[115648,.105],[140430,.1229],[190405,.147],[265545,.168],[Infinity,.205]],bpa:13216},
+AB:{n:'Alberta',b:[[62424,.08],[157344,.10],[188813,.12],[251750,.13],[377625,.14],[Infinity,.15]],bpa:23225},
+QC:{n:'Quebec',b:[[56055,.14],[112105,.19],[136410,.24],[Infinity,.2575]],bpa:19549,abate:true},
+MB:{n:'Manitoba',b:[[47000,.108],[100000,.1275],[Infinity,.174]],bpa:15780},
+SK:{n:'Saskatchewan',b:[[55950,.105],[159856,.125],[Infinity,.145]],bpa:21411},
+NB:{n:'New Brunswick',b:[[53693,.094],[107388,.14],[198902,.16],[Infinity,.195]],bpa:14019},
+NS:{n:'Nova Scotia',b:[[32080,.0879],[64160,.1495],[100827,.1667],[162624,.175],[Infinity,.21]],bpa:12350},
+PE:{n:'Prince Edward Island',b:[[33928,.095],[65820,.1347],[106890,.166],[142520,.1762],[200000,.19],[Infinity,.20]],bpa:15000},
+NL:{n:'Newfoundland and Labrador',b:[[46152,.087],[92303,.145],[164792,.158],[230710,.178],[294734,.198],[589469,.208],[1178938,.213],[Infinity,.218]],bpa:15495},
+YT:{n:'Yukon',b:[[60044,.064],[120088,.09],[186157,.109],[500000,.128],[Infinity,.15]],bpa:16879},
+NT:{n:'Northwest Territories',b:[[54381,.059],[108765,.086],[176827,.122],[Infinity,.1405]],bpa:18672},
+NU:{n:'Nunavut',b:[[57252,.04],[114503,.07],[186156,.09],[Infinity,.115]],bpa:20170}};
+function mkBracketTax(inc,brackets){var tax=0,prev=0;for(var i=0;i<brackets.length;i++){var cap=brackets[i][0],rate=brackets[i][1];if(inc>prev){tax+= (Math.min(inc,cap)-prev)*rate;prev=cap;}else break;}return tax;}
+function mkFedBPA(inc){if(inc<=186157)return 16879;if(inc>=265203)return 15214;return 16879-1665*(inc-186157)/(265203-186157);}
+function mkSalaryCalc(sal,code){
+  var P=MK_PROV[code];
+  var fedGross=mkBracketTax(sal,MK_FED);
+  var fed=fedGross - mkFedBPA(sal)*0.14;
+  if(P.abate) fed=fed*0.835;
+  fed=Math.max(0,fed);
+  var provGross=mkBracketTax(sal,P.b);
+  var prov=provGross - P.bpa*P.b[0][1];
+  prov=Math.max(0,prov);
+  if(P.surtax){var s=0;if(prov>5940)s+= (prov-5940)*0.20;if(prov>7603)s+= (prov-7603)*0.36;prov+=s;}
+  var cppBase=Math.max(0,Math.min(sal,76700)-3500)*0.0575;
+  var cpp2=Math.max(0,Math.min(sal,87400)-76700)*0.04;
+  var cpp=cppBase+cpp2;
+  var ei=Math.min(sal,70800)*0.0164;
+  var total=fed+prov+cpp+ei;
+  return {fed:fed,prov:prov,cpp:cpp,ei:ei,total:total,net:sal-total};
+}
+var MK_TAX={
+ON:{n:'Ontario',parts:[['HST',13]]},
+AB:{n:'Alberta',parts:[['GST',5]]},
+BC:{n:'British Columbia',parts:[['GST',5],['PST',7]]},
+MB:{n:'Manitoba',parts:[['GST',5],['RST',7]]},
+SK:{n:'Saskatchewan',parts:[['GST',5],['PST',6]]},
+QC:{n:'Quebec',parts:[['GST',5],['QST',9.975]]},
+NB:{n:'New Brunswick',parts:[['HST',15]]},
+NS:{n:'Nova Scotia',parts:[['HST',14]]},
+PE:{n:'Prince Edward Island',parts:[['HST',15]]},
+NL:{n:'Newfoundland and Labrador',parts:[['HST',15]]},
+YT:{n:'Yukon',parts:[['GST',5]]},
+NT:{n:'Northwest Territories',parts:[['GST',5]]},
+NU:{n:'Nunavut',parts:[['GST',5]]}};
+function mkMortgageCalc(price,down,ratePct,years){
+  var loan=price-down;if(loan<0)loan=0;
+  var r=Math.pow(1+ratePct/100/2,2/12)-1;var n=years*12;
+  var pay=r>0? loan*r/(1-Math.pow(1+r,-n)) : (n>0?loan/n:0);
+  var rs=Math.pow(1+(ratePct+2)/100/2,2/12)-1;
+  var payStress=rs>0? loan*rs/(1-Math.pow(1+rs,-n)) : pay;
+  var incomeNeeded=payStress*12/0.32;
+  return {loan:loan,pay:pay,payStress:payStress,income:incomeNeeded};
+}
+function mkCarCalc(price,ratePct,term,fuel,ins,maint){
+  var r=ratePct/100/12;var pay=r>0? price*r/(1-Math.pow(1+r,-term)) : price/term;
+  return {pay:pay,total:pay+fuel+ins+maint};
+}
+// MATH-END
+function mk$(id){return document.getElementById(id);}
+function mkMoney(x){return '$'+x.toLocaleString('en-CA',{minimumFractionDigits:2,maximumFractionDigits:2});}
+(function(){var s=mk$('mk-prov'),g=mk$('mk-g-prov');for(var k in MK_PROV){var o=document.createElement('option');o.value=k;o.textContent=MK_PROV[k].n;if(k==='ON')o.selected=true;s.appendChild(o);}for(var k2 in MK_TAX){var o2=document.createElement('option');o2.value=k2;o2.textContent=MK_TAX[k2].n;if(k2==='ON')o2.selected=true;g.appendChild(o2);}})();
+function mkSalary(){var sal=parseFloat(mk$('mk-sal').value)||0;var code=mk$('mk-prov').value;var r=mkSalaryCalc(sal,code);var o=mk$('mk-sal-out');o.style.display='block';o.innerHTML='<b>Take-home pay: '+mkMoney(r.net)+' / year</b> ('+mkMoney(r.net/12)+' / month, '+mkMoney(r.net/26)+' bi-weekly)<br>Federal tax: '+mkMoney(r.fed)+'<br>'+MK_PROV[code].n+' tax: '+mkMoney(r.prov)+'<br>CPP: '+mkMoney(r.cpp)+'<br>EI: '+mkMoney(r.ei)+'<br>Total deductions: '+mkMoney(r.total)+' — average tax rate '+(sal>0?(r.total/sal*100).toFixed(1):'0')+'%';}
+function mkMortgage(){var r=mkMortgageCalc(parseFloat(mk$('mk-m-price').value)||0,parseFloat(mk$('mk-m-down').value)||0,parseFloat(mk$('mk-m-rate').value)||0,parseFloat(mk$('mk-m-years').value)||25);var o=mk$('mk-m-out');o.style.display='block';o.innerHTML='<b>Monthly payment: '+mkMoney(r.pay)+'</b><br>Mortgage amount: '+mkMoney(r.loan)+'<br>At the stress-test rate, the payment used for qualifying is '+mkMoney(r.payStress)+' / month, which needs a gross household income of roughly <b>'+mkMoney(r.income)+'</b> / year on the payment alone.';}
+function mkGst(){var amt=parseFloat(mk$('mk-g-amt').value)||0;var t=MK_TAX[mk$('mk-g-prov').value];var totalRate=0,i;for(i=0;i<t.parts.length;i++)totalRate+=t.parts[i][1];var o=mk$('mk-g-out');o.style.display='block';var lines='';if(mk$('mk-g-dir').value==='add'){var tot=amt;for(i=0;i<t.parts.length;i++){var tx=amt*t.parts[i][1]/100;tot+=tx;lines+=t.parts[i][0]+' ('+t.parts[i][1]+'%): '+mkMoney(tx)+'<br>';}o.innerHTML=lines+'<b>Total with tax: '+mkMoney(tot)+'</b>';}else{var net=amt/(1+totalRate/100);var totTax=amt-net;lines='Before tax: '+mkMoney(net)+'<br>';for(i=0;i<t.parts.length;i++){lines+=t.parts[i][0]+' included: '+mkMoney(net*t.parts[i][1]/100)+'<br>';}o.innerHTML=lines+'<b>Total tax included: '+mkMoney(totTax)+'</b>';}}
+function mkProfit(){var rev=parseFloat(mk$('mk-b-rev').value)||0,cogs=parseFloat(mk$('mk-b-cogs').value)||0,exp=parseFloat(mk$('mk-b-exp').value)||0;var gross=rev-cogs,net=gross-exp;var o=mk$('mk-b-out');o.style.display='block';o.innerHTML='<b>Gross profit: '+mkMoney(gross)+'</b> ('+(rev>0?(gross/rev*100).toFixed(1):'0')+'% margin)<br><b>Net profit: '+mkMoney(net)+'</b> ('+(rev>0?(net/rev*100).toFixed(1):'0')+'% margin)';}
+function mkCar(){var r=mkCarCalc(parseFloat(mk$('mk-c-price').value)||0,parseFloat(mk$('mk-c-rate').value)||0,parseFloat(mk$('mk-c-term').value)||60,parseFloat(mk$('mk-c-fuel').value)||0,parseFloat(mk$('mk-c-ins').value)||0,parseFloat(mk$('mk-c-maint').value)||0);var o=mk$('mk-c-out');o.style.display='block';o.innerHTML='Loan payment: '+mkMoney(r.pay)+' / month<br><b>True monthly cost: '+mkMoney(r.total)+'</b> ('+mkMoney(r.total*12)+' / year)';}
+</script>
+<!-- End of Phase 2 calculators block -->
+
 <section id="about"><h2>Why Maple Toolkit?</h2><p class="note">One clean place for the small jobs Canadians search for every day — in CAD, with Canadian tax and benefit rules, in plain language. Built to stay free and fast: static hosting, no accounts, no uploads.</p></section>
 </main>
 <footer>🍁 Maple Toolkit — free tools for Canadians.<br><small>In crisis? Call or text 988 — Canada’s Suicide Crisis Helpline, free, 24/7.</small><br><small>Estimates only, not financial or tax advice. Confirm with CRA / Bank of Canada.</small></footer>
