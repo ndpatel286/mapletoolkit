@@ -24,7 +24,7 @@ dialog{border:0;border-radius:24px;max-width:640px;width:calc(100% - 28px);paddi
 label{display:block;font-weight:700;margin:14px 0 5px}input,textarea,select{width:100%;padding:13px;border:1.5px solid #d9e1ec;border-radius:12px;font:inherit}
 .out{background:var(--mint);border-radius:14px;padding:16px;margin-top:16px;white-space:pre-wrap;word-break:break-word;min-height:56px}
 .btn{background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:800;cursor:pointer;margin-top:16px}
-.btn2{background:#eef2f7;color:var(--ink)}footer{background:#14213d;color:#dbe6f5;padding:36px 20px;text-align:center}
+.btn2{background:#eef2f7;color:var(--ink)}.refreshbtn{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font:inherit;font-weight:800;color:var(--red);cursor:pointer;margin:0 0 14px}.refreshbtn:hover{border-color:var(--red);background:#fff8f5}footer{background:#14213d;color:#dbe6f5;padding:36px 20px;text-align:center}
 .burger{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:24px;line-height:1;padding:7px 13px;cursor:pointer;color:var(--ink)}
 @media(max-width:640px){.burger{display:block}nav{display:none}nav.open{display:flex;flex-direction:column;gap:4px;position:absolute;top:62px;right:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;box-shadow:0 12px 32px rgba(20,33,61,.16);z-index:20}nav.open a{margin:6px 2px;font-size:19px}.hero{padding-top:34px}}
 #toTop{position:fixed;right:16px;bottom:16px;z-index:70;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--red);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:none;box-shadow:0 8px 20px rgba(20,33,61,.25)}#toTop.show{display:block}</style></head><body>
@@ -37,7 +37,7 @@ label{display:block;font-weight:700;margin:14px 0 5px}input,textarea,select{widt
 <div class="chips" id="chips"></div></section>
 <main class="wrap">
 <section id="canada"><h2>🍁 Canada dashboard</h2><p class="note" id="dashnote">Live Bank of Canada rates load automatically when available; snapshot below was checked Dec 17, 2026. Always confirm money decisions with the official source.</p>
-<div class="dash">
+<button type="button" class="refreshbtn" id="refreshData" onclick="location.replace(location.pathname+'?refresh='+Date.now())">↻ Refresh data</button><div class="dash">
 <div class="stat"><small>Bank of Canada policy rate</small><b id="bocrate">2.75%</b><small id="bocnote">Raised from 2.50% on Dec 9, 2026 • Bank of Canada</small></div>
 <div class="stat"><small>USD / CAD</small><b id="fxrate">1.4449</b><small id="fxnote">Bank of Canada daily rate, Dec 17, 2026</small></div>
 <div class="stat"><small>2027 TFSA limit</small><b>$7,500</b><small>Was $7,000 in 2026 • $116,500 total room if eligible since 2009 • CRA, announced Dec 1, 2026</small></div>
@@ -69,14 +69,14 @@ label{display:block;font-weight:700;margin:14px 0 5px}input,textarea,select{widt
 <p class="note">Times use each city&rsquo;s own clock rules, including daylight saving, so summer and winter can differ by an hour. &ldquo;Work hours&rdquo; is a rough guide only — always confirm a meeting time with the other person.</p></section>
 <section id="dates"><h2>📅 Benefit payment dates</h2><p class="note">The next payment dates for the main federal benefits, early 2027. Source: Government of Canada benefit payment dates (Canada.ca), checked Dec 17, 2026.</p>
 <div class="dash">
-<div class="stat"><small>Canada Pension Plan (CPP)</small><b style="font-size:19px;line-height:1.5">Dec 22, 2026<br>Jan 27, 2027<br>Feb 24, 2027<br>Mar 25, 2027</b><small>Paid by Service Canada</small></div>
-<div class="stat"><small>Old Age Security (OAS)</small><b style="font-size:19px;line-height:1.5">Dec 22, 2026<br>Jan 27, 2027<br>Feb 24, 2027<br>Mar 25, 2027</b><small>Same dates as CPP; GIS is paid with OAS</small></div>
+<div class="stat"><small>Canada Pension Plan (CPP)</small><b style="font-size:19px;line-height:1.5">Jan 27, 2027<br>Feb 24, 2027<br>Mar 25, 2027</b><small>Paid by Service Canada</small></div>
+<div class="stat"><small>Old Age Security (OAS)</small><b style="font-size:19px;line-height:1.5">Jan 27, 2027<br>Feb 24, 2027<br>Mar 25, 2027</b><small>Same dates as CPP; GIS is paid with OAS</small></div>
 <div class="stat"><small>Canada Child Benefit (CCB)</small><b style="font-size:19px;line-height:1.5">Jan 20, 2027<br>Feb 19, 2027<br>Mar 19, 2027<br>Apr 20, 2027</b><small>Paid by the CRA</small></div>
 <div class="stat"><small>Groceries &amp; Essentials Benefit</small><b style="font-size:19px;line-height:1.5">Jan 5, 2027<br>Apr 5, 2027<br>Jul 5, 2027<br>Oct 5, 2027</b><small>Quarterly • This benefit replaced the GST/HST credit in July 2026 • CRA</small></div>
 </div>
 <h2>🗓️ Important Canada dates</h2><p class="note">Counted from today, so you can see at a glance what is coming up.</p>
 <div class="dash">
-<div class="stat"><small>Next CPP &amp; OAS payment</small><b>Dec 22, 2026</b><small class="daysaway" data-date="2026-12-22">…</small></div>
+<div class="stat"><small>Next CPP &amp; OAS payment</small><b>Jan 27, 2027</b><small class="daysaway" data-date="2027-01-27">…</small></div>
 <div class="stat"><small>Next Groceries &amp; Essentials payment</small><b>Jan 5, 2027</b><small class="daysaway" data-date="2027-01-05">…</small></div>
 <div class="stat"><small>Next Canada Child Benefit</small><b>Jan 20, 2027</b><small class="daysaway" data-date="2027-01-20">…</small></div>
 <div class="stat"><small>Next Bank of Canada decision</small><b>Jan 27, 2027</b><small class="daysaway" data-date="2027-01-27">…</small></div>
@@ -87,7 +87,7 @@ label{display:block;font-weight:700;margin:14px 0 5px}input,textarea,select{widt
 <h2>🎉 Federal holidays, 2027</h2><p class="note">Statutory holidays for federally regulated workplaces. When a holiday falls on a weekend, the observed day off may shift — and provinces add their own, such as Family Day.</p>
 <div class="dash">
 <div class="stat"><small>New Year’s Day</small><b style="font-size:20px">Fri, Jan 1</b></div>
-<div class="stat"><small>Good Friday</small><b style="font-size:20px">Fri, Apr 2</b></div>
+<div class="stat"><small>Good Friday</small><b style="font-size:20px">Fri, Mar 26</b></div>
 <div class="stat"><small>Victoria Day</small><b style="font-size:20px">Mon, May 24</b></div>
 <div class="stat"><small>Canada Day</small><b style="font-size:20px">Thu, Jul 1</b></div>
 <div class="stat"><small>Labour Day</small><b style="font-size:20px">Mon, Sep 6</b></div>
