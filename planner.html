@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maple Planner — Calendar, Tasks, Habits & Notes | Maple Toolkit</title>
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <meta name="description" content="Maple Planner: your whole day in one place — calendar, a visual day timeline, tasks with carry-over, habits with streaks, a focus timer and notes. Free to start; Pro is a one-time upgrade, no subscription.">
 <link rel="canonical" href="https://mapletoolkit.ca/planner.html">
 <link rel="manifest" href="manifest.webmanifest">
@@ -95,12 +93,39 @@ dialog::backdrop{background:rgba(20,32,46,.45)}
 .seg button.on{background:var(--ink);color:#fff}
 .agenda-day{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;background:#fff}
 .agenda-day b{font-size:14.5px}
+.todaystrip{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.todaystrip .stat{flex:1;min-width:110px;text-align:center}
+.todaystrip .num{font-size:24px;font-weight:800}
+.viewseg{display:flex;gap:6px;flex-wrap:wrap}
+.viewseg button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font-weight:700;cursor:pointer;font-size:14px;color:var(--ink)}
+.viewseg button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.bchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:650;cursor:pointer;color:var(--ink)}
+.bchip.on{border-color:var(--ink);background:#eef3f6}
+.bdot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.boardwrap{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:860px){.boardwrap{display:flex;overflow-x:auto;padding-bottom:8px}.bcol{min-width:250px;flex:1}}
+.bcol{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:120px}
+.bcol.over{outline:2px dashed var(--red);outline-offset:-4px}
+.bcol h3{margin:2px 0 10px;font-size:15px}
+.bcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin:0 0 8px;cursor:grab}
+.bcard .t{font-weight:600;overflow-wrap:anywhere}
+.lbl{font-size:11px;font-weight:700;background:#eef3f6;border-radius:999px;padding:1px 7px;color:var(--mut);display:inline-flex;align-items:center;gap:4px}
+.subrow{display:flex;gap:6px;align-items:center;font-size:13.5px;margin:3px 0;cursor:pointer}
+.strip14{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
+.stripday{min-width:150px;flex:1;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px}
+.stripday.today{outline:2px solid var(--red);outline-offset:-2px}
+.chip{display:block;text-align:left;width:100%;border:1px solid var(--line);background:#fff;border-left:5px solid var(--mut);border-radius:8px;padding:6px 8px;margin:0 0 6px;font-size:13px;cursor:pointer;color:var(--ink)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:90;background:var(--ink);color:#fff;border-radius:12px;padding:11px 16px;display:none;align-items:center;gap:12px;box-shadow:0 10px 28px rgba(20,32,46,.3);font-size:14.5px;max-width:92vw}
+#toast button{background:#fff;color:var(--ink);border:0;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer}
+table.cal td.dropok{outline:2px dashed var(--red);outline-offset:-2px}
+input[type=date]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+.kbdhint{font-size:12.5px;color:var(--mut);margin:10px 0 0}
 footer{border-top:1px solid var(--line);background:#fff}
 footer .in{max-width:1080px;margin:0 auto;padding:18px 16px;color:var(--mut);font-size:13.5px}
 </style>
 </head>
 <body>
-<header><div class="nav"><div class="logo">🍁 Maple<span>Toolkit</span></div><button class="burger" id="burger" aria-label="Open menu">☰</button><nav id="mnav"><a href="index.html#canada">Canada</a><a href="index.html#provinces">Provinces</a><a href="index.html#tools">Tools</a><a href="jobs.html">Jobs</a><a href="lottery.html">Lottery</a><a href="destinations.html">Destinations</a><a href="usa.html">USA</a><a href="planner.html" class="on">Planner</a><a href="index.html#about">About</a></nav></div></header>
+<header><div class="nav"><div class="logo">🍁 Maple<span>Toolkit</span></div><button class="burger" id="burger" aria-label="Open menu">☰</button><nav id="mnav"><a href="index.html#canada">Canada</a><a href="index.html#provinces">Provinces</a><a href="index.html#tools">Tools</a><a href="destinations.html">Destinations</a><a href="usa.html">USA</a><a href="planner.html" class="on">Planner</a><a href="index.html#about">About</a></nav></div></header>
 
 <main>
   <h1>🗓️ Maple Planner</h1>
@@ -127,6 +152,23 @@ footer .in{max-width:1080px;margin:0 auto;padding:18px 16px;color:var(--mut);fon
       <input type="text" id="searchText" class="f2" placeholder="🔎 Search your events, tasks, notes and habits…">
     </div>
     <div id="searchResults"></div>
+  </div>
+
+  <div class="card" style="padding:12px 16px">
+    <div class="todaystrip" id="todayStrip"></div>
+  </div>
+
+  <div class="card">
+    <div class="viewseg" id="viewSeg">
+      <button type="button" data-view="cal" class="on">📅 Calendar</button>
+      <button type="button" data-view="board">🗂 Board</button>
+      <button type="button" data-view="strip">📊 Timeline</button>
+    </div>
+    <div class="row" style="margin-top:12px" id="boardChips"></div>
+    <div id="boardManage" style="margin-top:8px"></div>
+    <div id="boardView" style="display:none;margin-top:12px"></div>
+    <div id="stripView" style="display:none;margin-top:12px"></div>
+    <p class="kbdhint">⌨ Shortcuts: <b>n</b> new task · <b>b</b> board view · <b>c</b> calendar view · <b>/</b> search</p>
   </div>
 
   <div class="layout">
@@ -197,6 +239,15 @@ footer .in{max-width:1080px;margin:0 auto;padding:18px 16px;color:var(--mut);fon
           <input type="text" id="evTitle" class="f" placeholder="Event title — e.g. Dentist appointment">
           <button class="btn" id="evAdd" type="button">Add event</button>
         </div>
+        <div class="row" style="margin-top:6px">
+          <select id="evBoard" style="max-width:170px" title="Board"></select>
+          <select id="evRepeat" style="max-width:200px" title="Repeat">
+            <option value="none">Does not repeat</option>
+            <option value="weekly">Repeats weekly (Pro)</option>
+            <option value="monthly">Repeats monthly (Pro)</option>
+          </select>
+          <span class="small" id="evRepeatNote"></span>
+        </div>
         <div class="msg" id="evMsg"></div>
 
         <h3>Tasks</h3>
@@ -207,6 +258,14 @@ footer .in{max-width:1080px;margin:0 auto;padding:18px 16px;color:var(--mut);fon
           <select id="taskPrio" style="max-width:120px"><option value="normal">Normal</option><option value="high">High</option><option value="med">Medium</option><option value="low">Low</option></select>
           <label class="small" id="repeatWrap" style="display:none;align-items:center;gap:5px"><input type="checkbox" id="taskRepeat"> Repeat weekly (Pro)</label>
           <button class="btn" id="taskAdd" type="button">Add task</button>
+        </div>
+        <div class="row" style="margin-top:6px">
+          <select id="taskBoard" style="max-width:170px" title="Board"></select>
+          <input type="text" id="taskLabels" class="f" placeholder="Labels (up to 3, comma separated)">
+        </div>
+        <div class="row" style="margin-top:6px">
+          <input type="text" id="taskNote" class="f" placeholder="Note (optional)">
+          <input type="text" id="taskSubs" class="f" placeholder="Subtasks (optional, comma separated)">
         </div>
         <div class="msg" id="taskMsg"></div>
 
@@ -219,6 +278,8 @@ footer .in{max-width:1080px;margin:0 auto;padding:18px 16px;color:var(--mut);fon
 
         <div class="row" style="margin-top:14px">
           <button class="btn ghost small" id="exportBtn" type="button">⬇ Backup / export (Pro)</button>
+          <button class="btn ghost small" id="importBtn" type="button">⬆ Import backup (Pro)</button>
+          <input type="file" id="importFile" accept="application/json,.json" style="display:none">
           <button class="btn ghost small" id="printBtn" type="button">🖨 Print day (Pro)</button>
           <button class="btn ghost small" id="clearBtn" type="button">Erase all my data</button>
         </div>
@@ -228,11 +289,11 @@ footer .in{max-width:1080px;margin:0 auto;padding:18px 16px;color:var(--mut);fon
         <div class="price">
           <div class="plan">
             <h3>Free</h3><div class="amt">$0</div>
-            <ul><li>Calendar + day timeline</li><li>25 tasks · 30 events · 5 notes · 3 habits</li><li>Quick add, search &amp; carry-over</li><li>Focus timer</li><li>Saved privately in your browser</li></ul>
+            <ul><li>Calendar + day timeline</li><li>25 tasks · 30 events · 5 notes · 3 habits</li><li>Quick add, search &amp; carry-over</li><li>Board &amp; timeline views · 1 project board</li><li>Focus timer</li><li>Saved privately in your browser</li></ul>
           </div>
           <div class="plan pro">
             <h3>Pro — lifetime</h3><div class="amt">$29 <span style="font-size:14px;color:var(--mut)">CAD, one-time</span></div>
-            <ul><li><b>Unlimited</b> tasks, events, notes &amp; habits</li><li>Week agenda view</li><li>Weekly repeating tasks</li><li>Backup / export &amp; print</li><li>Pay once — no subscription, ever</li></ul>
+            <ul><li><b>Unlimited</b> tasks, events, notes &amp; habits</li><li><b>Unlimited project boards</b> with colours</li><li>Week agenda view</li><li>Weekly repeating tasks · recurring events</li><li>Backup / export &amp; print</li><li>Pay once — no subscription, ever</li></ul>
             <a class="btn" id="buyBtn2" href="#" target="_blank" rel="noopener">Buy Pro — $29 CAD</a>
             <p class="small">After paying, Stripe sends you to your license-key page. Enter your purchase email there, then unlock below.</p>
             <button class="btn ghost small" id="unlockBtn2" type="button">I have a license key</button>
@@ -248,6 +309,62 @@ footer .in{max-width:1080px;margin:0 auto;padding:18px 16px;color:var(--mut);fon
 <footer><div class="in">🍁 Maple Toolkit — free Canadian tools &amp; planners. Data on this page is stored only in your browser.</div></footer>
 
 <button id="toTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
+
+<dialog id="taskDlg">
+  <h3 style="margin-top:0">Edit task</h3>
+  <label class="small">Title</label>
+  <input type="text" id="etTitle">
+  <div style="height:8px"></div>
+  <div class="row">
+    <div class="f"><label class="small">Date</label><input type="date" id="etDate"></div>
+    <div class="f"><label class="small">Time (optional)</label><input type="time" id="etTime"></div>
+  </div>
+  <div style="height:8px"></div>
+  <div class="row">
+    <div class="f"><label class="small">Priority</label><select id="etPrio"><option value="normal">Normal</option><option value="high">High</option><option value="med">Medium</option><option value="low">Low</option></select></div>
+    <div class="f"><label class="small">Board</label><select id="etBoard"></select></div>
+  </div>
+  <div style="height:8px"></div>
+  <label class="small">Labels (up to 3, comma separated)</label>
+  <input type="text" id="etLabels">
+  <div style="height:8px"></div>
+  <label class="small">Note</label>
+  <textarea id="etNote" rows="2"></textarea>
+  <h3>Subtasks</h3>
+  <div id="etSubs"></div>
+  <div class="row"><input type="text" id="etSubNew" class="f" placeholder="New subtask"><button class="btn ghost small" id="etSubAdd" type="button">Add</button></div>
+  <div class="msg" id="etMsg"></div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn" id="etSave" type="button">Save task</button>
+    <button class="btn ghost" id="etDelete" type="button">Delete</button>
+    <button class="btn ghost" id="etCancel" type="button">Cancel</button>
+  </div>
+</dialog>
+
+<dialog id="evDlg">
+  <h3 style="margin-top:0">Edit event</h3>
+  <p class="small">Editing or deleting a repeating event applies to the <b>whole series</b>.</p>
+  <label class="small">Title</label>
+  <input type="text" id="eeTitle">
+  <div style="height:8px"></div>
+  <div class="row">
+    <div class="f"><label class="small">Date</label><input type="date" id="eeDate"></div>
+    <div class="f"><label class="small">Time</label><input type="time" id="eeTime"></div>
+  </div>
+  <div style="height:8px"></div>
+  <div class="row">
+    <div class="f"><label class="small">Board</label><select id="eeBoard"></select></div>
+    <div class="f"><label class="small">Repeat</label><select id="eeRepeat"><option value="none">Does not repeat</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></div>
+  </div>
+  <div class="msg" id="eeMsg"></div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn" id="eeSave" type="button">Save event</button>
+    <button class="btn ghost" id="eeDelete" type="button">Delete series</button>
+    <button class="btn ghost" id="eeCancel" type="button">Cancel</button>
+  </div>
+</dialog>
+
+<div id="toast"><span id="toastText"></span><button type="button" id="toastUndo">Undo</button></div>
 
 <dialog id="unlockDlg">
   <h3 style="margin-top:0">Unlock Maple Planner Pro</h3>
@@ -286,12 +403,79 @@ function isPro(){
 }
 
 /* ================= DATA ================= */
+var PALETTE = ["#d80621", "#2f7fd0", "#0a7d3b", "#e9a13b", "#7b5cd6", "#e05b9a", "#0e9594", "#5b6b7a"];
+function migrate(d){
+  if (!d || typeof d !== "object") d = {};
+  if (!d.events || typeof d.events !== "object") d.events = {};
+  if (!d.tasks || typeof d.tasks !== "object") d.tasks = {};
+  if (!Array.isArray(d.notes)) d.notes = [];
+  if (!d.dayNotes || typeof d.dayNotes !== "object") d.dayNotes = {};
+  if (!Array.isArray(d.habits)) d.habits = [];
+  if (!d.pomo || typeof d.pomo !== "object") d.pomo = {};
+  if (!Array.isArray(d.boards) || !d.boards.length) d.boards = [{ id: "b_default", name: "Personal", color: PALETTE[0] }];
+  d.boards.forEach(function(b, i){ if (!b.id) b.id = "b_" + i + "_" + Math.random().toString(36).slice(2, 7); if (!b.name) b.name = "Board"; if (!b.color) b.color = PALETTE[i % PALETTE.length]; });
+  var defB = d.boards[0].id, k, k2;
+  for (k in d.tasks) d.tasks[k].forEach(function(t){
+    if (!t.status) t.status = t.done ? "done" : "todo";
+    if (t.status !== "todo" && t.status !== "doing" && t.status !== "done") t.status = t.done ? "done" : "todo";
+    t.done = (t.status === "done");
+    if (!t.board) t.board = defB;
+    if (!Array.isArray(t.subtasks)) t.subtasks = [];
+    t.subtasks.forEach(function(s){ if (!s.id) s.id = Math.random().toString(36).slice(2, 9); if (typeof s.done !== "boolean") s.done = !!s.done; if (typeof s.text !== "string") s.text = String(s.text == null ? "" : s.text); });
+    if (typeof t.note !== "string") t.note = "";
+    if (!Array.isArray(t.labels)) t.labels = [];
+    t.labels = t.labels.filter(function(l){ return typeof l === "string" && l.trim(); }).slice(0, 3);
+    if (typeof t.time !== "string") t.time = "";
+    if (!t.prio) t.prio = "normal";
+  });
+  for (k2 in d.events) d.events[k2].forEach(function(e){
+    if (!e.board) e.board = defB;
+    if (e.repeat !== "weekly" && e.repeat !== "monthly") e.repeat = "none";
+    if (typeof e.time !== "string") e.time = "";
+  });
+  return d;
+}
 function load(){
-  try { var d = JSON.parse(localStorage.getItem(LS) || "null"); if (d && d.events && d.tasks && d.notes && d.dayNotes) { if(!d.habits) d.habits=[]; if(!d.pomo) d.pomo={}; return d; } } catch(e){}
-  return { events: {}, tasks: {}, notes: [], dayNotes: {}, habits: [], pomo: {} };
+  try { var d = JSON.parse(localStorage.getItem(LS) || "null"); if (d && d.events && d.tasks && d.notes && d.dayNotes) return migrate(d); } catch(e){}
+  return migrate({ events: {}, tasks: {}, notes: [], dayNotes: {}, habits: [], pomo: {} });
 }
 var DB = load();
 function save(){ localStorage.setItem(LS, JSON.stringify(DB)); }
+function boardById(id){ for (var i = 0; i < DB.boards.length; i++) if (DB.boards[i].id === id) return DB.boards[i]; return DB.boards[0]; }
+function defaultBoardId(){ return DB.boards[0].id; }
+function setTaskStatus(t, status){ t.status = status; t.done = (status === "done"); }
+function boardChip(boardId){ var b = boardById(boardId); return '<span class="lbl"><span class="bdot" style="background:' + esc(b.color) + '"></span>' + esc(b.name) + "</span>"; }
+function parseLabels(v){ return String(v || "").split(",").map(function(s){ return s.trim(); }).filter(Boolean).slice(0, 3); }
+function parseSubs(v){ return String(v || "").split(",").map(function(s){ return s.trim(); }).filter(Boolean).map(function(s){ return { id: uid(), text: s, done: false }; }); }
+function evOccurrences(e, baseDate, from, to){
+  var out = [];
+  if (!e.repeat || e.repeat === "none"){ if (baseDate >= from && baseDate <= to) out.push(baseDate); return out; }
+  if (e.repeat === "weekly"){
+    var start = baseDate, diff = Math.round((parseD(from) - parseD(baseDate)) / 86400000);
+    if (diff > 0) start = addDays(baseDate, Math.ceil(diff / 7) * 7);
+    for (var d = start; d <= to; d = addDays(d, 7)) if (d >= from) out.push(d);
+    return out;
+  }
+  var bp = parseD(baseDate), day = bp.getDate(), tp = parseD(to), lastIdx = tp.getFullYear() * 12 + tp.getMonth();
+  for (var idx = bp.getFullYear() * 12 + bp.getMonth(); idx <= lastIdx; idx++){
+    var y = Math.floor(idx / 12), m = idx % 12, dim = new Date(y, m + 1, 0).getDate();
+    if (day <= dim){ var cs = y + "-" + pad(m + 1) + "-" + pad(day); if (cs >= from && cs <= to) out.push(cs); }
+  }
+  return out;
+}
+function eventsOn(ds){
+  var out = [], k;
+  for (k in DB.events) DB.events[k].forEach(function(e){
+    if (k === ds) out.push({ ev: e, date: ds, occ: false });
+    else if (e.repeat && e.repeat !== "none" && evOccurrences(e, k, ds, ds).length) out.push({ ev: e, date: ds, occ: true });
+  });
+  out.sort(function(a, b){ return (a.ev.time || "99") < (b.ev.time || "99") ? -1 : 1; });
+  return out;
+}
+var boardFilter = "all";
+var viewMode = "cal";
+var lastDeleted = null, toastTimer = null;
+var editTaskCtx = null, editEvCtx = null;
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function pad(n){ return (n < 10 ? "0" : "") + n; }
@@ -317,7 +501,7 @@ function renderCal(){
   function cellHtml(dayNum, dateS, dim){
     var dots = "";
     if (dateS){
-      if ((DB.events[dateS] || []).length) dots += '<span class="dot"></span>';
+      if (eventsOn(dateS).length) dots += '<span class="dot"></span>';
       var ts = DB.tasks[dateS] || [];
       if (ts.length) dots += '<span class="dot ' + (ts.every(function(t){ return t.done; }) ? "done" : "task") + '"></span>';
       if (DB.dayNotes[dateS]) dots += '<span class="dot note"></span>';
@@ -332,29 +516,43 @@ function renderCal(){
   html += "</tr>";
   $("calBody").innerHTML = html;
   var tds = $("calBody").querySelectorAll("td[data-d]");
-  for (var k = 0; k < tds.length; k++) (function(td){ td.addEventListener("click", function(){ if (td.dataset.d){ sel = td.dataset.d; renderAll(); } }); })(tds[k]);
+  for (var k = 0; k < tds.length; k++) (function(td){
+    td.addEventListener("click", function(){ if (td.dataset.d){ sel = td.dataset.d; renderAll(); } });
+    td.addEventListener("dragover", function(e){ if (td.dataset.d){ e.preventDefault(); td.classList.add("dropok"); } });
+    td.addEventListener("dragleave", function(){ td.classList.remove("dropok"); });
+    td.addEventListener("drop", function(e){ e.preventDefault(); td.classList.remove("dropok"); if (!td.dataset.d) return; var p = dragPayload(e); if (p) moveItemToDate(p, td.dataset.d); });
+  })(tds[k]);
 }
 
 /* ================= DAY PANEL ================= */
-function evItem(e){
-  return '<div class="item"><div class="grow"><span class="t">' + esc(e.title) + '</span><div class="meta">🕒 ' + esc(e.time || "All day") + "</div></div>" +
+function evItem(o){
+  var e = o.ev;
+  return '<div class="item"' + (o.occ ? "" : ' draggable="true" data-dkind="event" data-did="' + e.id + '" data-dfrom="' + o.date + '"') + '><div class="grow"><span class="t">' + esc(e.title) + '</span><div class="meta">🕒 ' + esc(e.time || "All day") + (e.repeat && e.repeat !== "none" ? " · 🔁 " + esc(e.repeat) : "") + (o.occ ? " · part of a series" : "") + " · " + boardChip(e.board) + "</div></div>" +
+    '<button class="x" data-edit-ev="' + e.id + '" title="Edit">✎</button>' +
     '<button class="x" data-del-ev="' + e.id + '" title="Delete">✕</button></div>';
 }
-function taskItem(t){
-  return '<div class="item' + (t.done ? " done" : "") + '"><input type="checkbox" data-tog="' + t.id + '"' + (t.done ? " checked" : "") + ' style="width:20px;height:20px;margin-top:2px">' +
-    '<div class="grow"><span class="t">' + esc(t.title) + '</span><div class="meta">' + (t.time ? "🕒 " + esc(t.time) + " · " : "") + '<span class="prio ' + esc(t.prio) + '">' + esc(t.prio.toUpperCase()) + "</span>" + (t.repeat ? ' · <span class="meta">🔁 weekly</span>' : "") + "</div></div>" +
+function subProgress(t){ if (!t.subtasks || !t.subtasks.length) return ""; var d = t.subtasks.filter(function(s){ return s.done; }).length; return " · ☑ " + d + "/" + t.subtasks.length; }
+function taskItem(t, dateS){
+  var subs = t.subtasks.length ? '<div style="margin-top:4px">' + t.subtasks.map(function(s, i){
+    return '<label class="subrow"><input type="checkbox" data-subtog="' + t.id + '" data-subidx="' + i + '"' + (s.done ? " checked" : "") + ' style="width:16px;height:16px"><span' + (s.done ? ' style="text-decoration:line-through;color:var(--mut)"' : "") + ">" + esc(s.text) + "</span></label>";
+  }).join("") + "</div>" : "";
+  var labels = t.labels.length ? " " + t.labels.map(function(l){ return '<span class="lbl">🏷 ' + esc(l) + "</span>"; }).join(" ") : "";
+  return '<div class="item' + (t.done ? " done" : "") + '" draggable="true" data-dkind="task" data-did="' + t.id + '" data-dfrom="' + dateS + '"><input type="checkbox" data-tog="' + t.id + '"' + (t.done ? " checked" : "") + ' style="width:20px;height:20px;margin-top:2px">' +
+    '<div class="grow"><span class="t">' + esc(t.title) + '</span><div class="meta">' + (t.time ? "🕒 " + esc(t.time) + " · " : "") + '<span class="prio ' + esc(t.prio) + '">' + esc(t.prio.toUpperCase()) + "</span>" + (t.repeat ? ' · <span class="meta">🔁 weekly</span>' : "") + subProgress(t) + (t.note ? " · 📝 note" : "") + "<br>" + boardChip(t.board) + labels + "</div>" + subs + "</div>" +
+    '<button class="x" data-edit-task="' + t.id + '" title="Edit">✎</button>' +
     '<button class="x" data-del-task="' + t.id + '" title="Delete">✕</button></div>';
 }
 function renderDay(){
   $("dayTitle").textContent = fmtDay(sel);
-  var evs = (DB.events[sel] || []).slice().sort(function(a, b){ return (a.time || "99") < (b.time || "99") ? -1 : 1; });
+  var evs = eventsOn(sel);
   $("eventList").innerHTML = evs.length ? evs.map(evItem).join("") : '<p class="small">No events this day.</p>';
-  var ts = DB.tasks[sel] || [];
-  $("taskList").innerHTML = ts.length ? ts.map(taskItem).join("") : '<p class="small">No tasks this day. 🎉</p>';
+  var ts = (DB.tasks[sel] || []).filter(function(t){ return boardFilter === "all" || t.board === boardFilter; });
+  $("taskList").innerHTML = ts.length ? ts.map(function(t){ return taskItem(t, sel); }).join("") : '<p class="small">No tasks this day. 🎉</p>';
   $("dayNote").value = DB.dayNotes[sel] || "";
   $("dayNoteMsg").textContent = "";
   $("repeatWrap").style.display = isPro() ? "inline-flex" : "none";
-  renderTimeline(evs, ts);
+  if ($("evRepeat")){ $("evRepeat").disabled = !isPro(); $("evRepeatNote").textContent = isPro() ? "" : "🔒 Repeating events are a Pro feature."; }
+  renderTimeline(evs.map(function(o){ return { time: o.ev.time, title: o.ev.title + (o.occ ? " 🔁" : ""), kind: "event" }; }), DB.tasks[sel] || []);
   renderCarry();
 }
 function renderTimeline(evs, ts){
@@ -382,24 +580,26 @@ function renderCarry(){
 
 /* ================= UPCOMING + WEEK ================= */
 function renderUpcoming(){
-  var t = todayStr(), all = [];
-  for (var k in DB.events){ if (k >= t) DB.events[k].forEach(function(e){ all.push({ d: k, time: e.time, title: e.title }); }); }
+  var t = todayStr(), all = [], k;
+  for (k in DB.events) DB.events[k].forEach(function(e){
+    evOccurrences(e, k, t, addDays(t, 62)).forEach(function(ds){ all.push({ d: ds, time: e.time, title: e.title, id: e.id, from: k, occ: ds !== k }); });
+  });
   all.sort(function(a, b){ return (a.d + (a.time || "")) < (b.d + (b.time || "")) ? -1 : 1; });
   var next = all.slice(0, 5);
   $("upcomingList").innerHTML = next.length ? next.map(function(e){
     var days = Math.round((parseD(e.d) - parseD(t)) / 86400000);
     var when = days === 0 ? "Today" : days === 1 ? "Tomorrow" : "in " + days + " days";
-    return '<div class="item"><div class="grow"><span class="t">' + esc(e.title) + '</span><div class="meta">' + fmtShort(e.d) + (e.time ? " · " + esc(e.time) : "") + ' · <b>' + when + "</b></div></div></div>";
+    return '<div class="item"' + (e.occ ? "" : ' draggable="true" data-dkind="event" data-did="' + e.id + '" data-dfrom="' + e.from + '"') + '><div class="grow"><span class="t">' + esc(e.title) + '</span><div class="meta">' + fmtShort(e.d) + (e.time ? " · " + esc(e.time) : "") + (e.occ ? " · 🔁" : "") + ' · <b>' + when + "</b></div></div></div>";
   }).join("") : '<p class="small">Nothing coming up.</p>';
 }
 function renderWeek(){
   if (!isPro()){ $("weekAgenda").innerHTML = '<p class="small">🔒 The week agenda is a Pro feature.</p>'; return; }
   var html = "";
   for (var i = 0; i < 7; i++){
-    var ds = addDays(sel, i), evs = DB.events[ds] || [], ts = DB.tasks[ds] || [];
+    var ds = addDays(sel, i), evs = eventsOn(ds), ts = DB.tasks[ds] || [];
     html += '<div class="agenda-day"><b>' + fmtShort(ds) + (ds === todayStr() ? " · Today" : "") + "</b>";
     if (!evs.length && !ts.length) html += '<div class="small">— free —</div>';
-    evs.slice().sort(function(a, b){ return (a.time || "99") < (b.time || "99") ? -1 : 1; }).forEach(function(e){ html += '<div class="small">🕒 ' + esc(e.time || "All day") + " · " + esc(e.title) + "</div>"; });
+    evs.forEach(function(o){ html += '<div class="small">🕒 ' + esc(o.ev.time || "All day") + " · " + esc(o.ev.title) + (o.occ ? " 🔁" : "") + "</div>"; });
     ts.forEach(function(x){ html += '<div class="small">' + (x.done ? "☑" : "☐") + " " + esc(x.title) + "</div>"; });
     html += "</div>";
   }
@@ -481,17 +681,19 @@ function limitMsg(kind){
 $("evAdd").addEventListener("click", function(){
   var title = $("evTitle").value.trim(); if (!title){ $("evMsg").innerHTML = '<span class="err">Type an event title first.</span>'; return; }
   if (!isPro() && countEvents() >= FREE.events){ $("evMsg").innerHTML = '<span class="err">' + limitMsg("events") + "</span>"; return; }
-  (DB.events[sel] = DB.events[sel] || []).push({ id: uid(), time: $("evTime").value || "", title: title });
+  var rep = isPro() ? $("evRepeat").value : "none";
+  (DB.events[sel] = DB.events[sel] || []).push({ id: uid(), time: $("evTime").value || "", title: title, board: $("evBoard").value || defaultBoardId(), repeat: rep });
   $("evTitle").value = ""; $("evMsg").innerHTML = '<span class="ok">Event added ✓</span>'; save(); renderAll();
 });
 $("taskAdd").addEventListener("click", function(){
   var title = $("taskTitle").value.trim(); if (!title){ $("taskMsg").innerHTML = '<span class="err">Type a task first.</span>'; return; }
   if (!isPro() && countTasks() >= FREE.tasks){ $("taskMsg").innerHTML = '<span class="err">' + limitMsg("tasks") + "</span>"; return; }
   var rep = isPro() && $("taskRepeat").checked;
-  var base = { id: uid(), title: title, prio: $("taskPrio").value, time: $("taskTime").value || "", done: false, repeat: rep };
+  var board = $("taskBoard").value || defaultBoardId();
+  var base = { id: uid(), title: title, prio: $("taskPrio").value, time: $("taskTime").value || "", done: false, status: "todo", repeat: rep, board: board, subtasks: parseSubs($("taskSubs").value), note: $("taskNote").value.trim(), labels: parseLabels($("taskLabels").value) };
   (DB.tasks[sel] = DB.tasks[sel] || []).push(base);
-  if (rep){ for (var i = 1; i <= 12; i++){ var ds = addDays(sel, i * 7); (DB.tasks[ds] = DB.tasks[ds] || []).push({ id: uid(), title: title, prio: base.prio, time: base.time, done: false, repeat: true }); } }
-  $("taskTitle").value = ""; $("taskRepeat").checked = false;
+  if (rep){ for (var i = 1; i <= 12; i++){ var ds = addDays(sel, i * 7); (DB.tasks[ds] = DB.tasks[ds] || []).push({ id: uid(), title: title, prio: base.prio, time: base.time, done: false, status: "todo", repeat: true, board: board, subtasks: [], note: "", labels: [] }); } }
+  $("taskTitle").value = ""; $("taskRepeat").checked = false; $("taskSubs").value = ""; $("taskNote").value = ""; $("taskLabels").value = "";
   $("taskMsg").innerHTML = '<span class="ok">Task added ✓' + (rep ? " (repeats weekly for 12 weeks)" : "") + "</span>"; save(); renderAll();
 });
 $("noteAdd").addEventListener("click", function(){
@@ -514,12 +716,19 @@ $("dayNoteSave").addEventListener("click", function(){
 });
 document.addEventListener("click", function(ev){
   var t = ev.target, k;
-  if (t.dataset && t.dataset.delEv){ DB.events[sel] = (DB.events[sel] || []).filter(function(e){ return e.id !== t.dataset.delEv; }); save(); renderAll(); }
-  if (t.dataset && t.dataset.delTask){ DB.tasks[sel] = (DB.tasks[sel] || []).filter(function(x){ return x.id !== t.dataset.delTask; }); save(); renderAll(); }
-  if (t.dataset && t.dataset.tog){ (DB.tasks[sel] || []).forEach(function(x){ if (x.id === t.dataset.tog) x.done = t.checked; }); save(); renderAll(); }
-  if (t.dataset && t.dataset.delNote){ DB.notes = DB.notes.filter(function(n){ return n.id !== t.dataset.delNote; }); save(); renderAll(); }
+  if (t.dataset && t.dataset.delEv){ var fe = findEvent(t.dataset.delEv); if (fe){ var ei = DB.events[fe.date].indexOf(fe.ev); DB.events[fe.date].splice(ei, 1); setUndo("event", fe.date, ei, fe.ev, "Event"); } save(); renderAll(); }
+  if (t.dataset && t.dataset.delTask){ var ft = findTask(t.dataset.delTask); if (ft){ var ti = DB.tasks[ft.date].indexOf(ft.task); DB.tasks[ft.date].splice(ti, 1); setUndo("task", ft.date, ti, ft.task, "Task"); } save(); renderAll(); }
+  if (t.dataset && t.dataset.tog){ (DB.tasks[sel] || []).forEach(function(x){ if (x.id === t.dataset.tog) setTaskStatus(x, t.checked ? "done" : "todo"); }); save(); renderAll(); }
+  if (t.dataset && t.dataset.subtog){ var st = findTask(t.dataset.subtog); if (st){ var sb = st.task.subtasks[+t.dataset.subidx]; if (sb) sb.done = t.checked; } save(); renderAll(); }
+  if (t.dataset && t.dataset.editTask){ var et = findTask(t.dataset.editTask); if (et) openTaskDlg(et.task, et.date); }
+  if (t.dataset && t.dataset.editEv){ var ee = findEvent(t.dataset.editEv); if (ee) openEvDlg(ee.ev, ee.date); }
+  if (t.dataset && t.dataset.delNote){ var ni = DB.notes.findIndex(function(n){ return n.id === t.dataset.delNote; }); if (ni >= 0){ var nn = DB.notes.splice(ni, 1)[0]; setUndo("note", null, ni, nn, "Note"); } save(); renderAll(); }
   if (t.dataset && t.dataset.delHabit){ DB.habits = DB.habits.filter(function(h){ return h.id !== t.dataset.delHabit; }); save(); renderAll(); }
   if (t.dataset && t.dataset.habit){ DB.habits.forEach(function(h){ if (h.id === t.dataset.habit){ var td = todayStr(); if (h.days[td]) delete h.days[td]; else h.days[td] = true; } }); save(); renderAll(); }
+});
+document.addEventListener("change", function(ev){
+  var t = ev.target;
+  if (t.dataset && t.dataset.bmove){ var f = findTask(t.dataset.bmove); if (f){ setTaskStatus(f.task, t.value); save(); renderAll(); } }
 });
 
 /* ================= QUICK ADD ================= */
@@ -545,11 +754,11 @@ $("qaBtn").addEventListener("click", function(){
   if (!p.title){ $("qaMsg").innerHTML = '<span class="err">I could not find a title in that — try "Dentist tomorrow 3pm".</span>'; return; }
   if (p.isEvent){
     if (!isPro() && countEvents() >= FREE.events){ $("qaMsg").innerHTML = '<span class="err">' + limitMsg("events") + "</span>"; return; }
-    (DB.events[p.date] = DB.events[p.date] || []).push({ id: uid(), time: p.time, title: p.title });
+    (DB.events[p.date] = DB.events[p.date] || []).push({ id: uid(), time: p.time, title: p.title, board: defaultBoardId(), repeat: "none" });
     $("qaMsg").innerHTML = '<span class="ok">Event added: ' + esc(p.title) + " · " + fmtShort(p.date) + " " + esc(p.time) + " ✓</span>";
   } else {
     if (!isPro() && countTasks() >= FREE.tasks){ $("qaMsg").innerHTML = '<span class="err">' + limitMsg("tasks") + "</span>"; return; }
-    (DB.tasks[p.date] = DB.tasks[p.date] || []).push({ id: uid(), title: p.title, prio: "normal", time: "", done: false, repeat: false });
+    (DB.tasks[p.date] = DB.tasks[p.date] || []).push({ id: uid(), title: p.title, prio: "normal", time: "", done: false, status: "todo", repeat: false, board: defaultBoardId(), subtasks: [], note: "", labels: [] });
     $("qaMsg").innerHTML = '<span class="ok">Task added: ' + esc(p.title) + " · " + fmtShort(p.date) + " ✓</span>";
   }
   $("qaText").value = ""; sel = p.date; view = parseD(sel); view.setDate(1); save(); renderAll();
@@ -600,7 +809,7 @@ function renderPlan(){
   var pro = isPro();
   $("planBadge").textContent = pro ? "PRO — LIFETIME" : "FREE PLAN";
   $("planBadge").className = "badge" + (pro ? " pro" : "");
-  $("planText").textContent = pro ? "Unlimited tasks, events, notes & habits · week agenda · repeating tasks · backup & print" : "Free: 25 tasks · 30 events · 5 notes · 3 habits";
+  $("planText").textContent = pro ? "Unlimited tasks, events, notes, habits & boards · board view · timeline · recurring events · backup & print" : "Free: 25 tasks · 30 events · 5 notes · 3 habits · 1 board";
   $("buyWrap").style.display = pro ? "none" : "";
   $("unlockBtnTop").style.display = pro ? "none" : "";
   $("buyBtn").href = BUY_URL; $("buyBtn2").href = BUY_URL;
@@ -609,9 +818,300 @@ function renderPlan(){
 }
 
 /* ================= RENDER ALL ================= */
-function renderAll(){ renderCal(); renderDay(); renderHabits(); renderNotes(); renderUpcoming(); pomoDraw(); }
+function renderAll(){ renderCal(); renderDay(); renderHabits(); renderNotes(); renderUpcoming(); renderToday(); renderBoards(); renderBoardView(); renderStrip(); pomoDraw(); }
 
 if (new URLSearchParams(location.search).get("welcome") === "pro"){ dlg.showModal(); }
+
+/* ================= FIND HELPERS ================= */
+function findTask(id){ for (var k in DB.tasks){ var arr = DB.tasks[k]; for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return { task: arr[i], date: k }; } return null; }
+function findEvent(id){ for (var k in DB.events){ var arr = DB.events[k]; for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return { ev: arr[i], date: k }; } return null; }
+
+/* ================= TODAY HEADER ================= */
+function renderToday(){
+  var t = todayStr(), due = 0, over = 0, doneWeek = 0, k, wkStart = addDays(t, -6);
+  for (k in DB.tasks) DB.tasks[k].forEach(function(x){
+    if (k === t && !x.done) due++;
+    if (k < t && !x.done) over++;
+    if (x.done && k >= wkStart && k <= t) doneWeek++;
+  });
+  var best = 0; DB.habits.forEach(function(h){ var s = streak(h); if (s > best) best = s; });
+  $("todayStrip").innerHTML =
+    '<div class="stat"><div class="num">' + due + '</div><div class="small">due today</div></div>' +
+    '<div class="stat"><div class="num"' + (over ? ' style="color:var(--red)"' : "") + ">" + over + '</div><div class="small">overdue</div></div>' +
+    '<div class="stat"><div class="num">' + doneWeek + '</div><div class="small">done this week</div></div>' +
+    '<div class="stat"><div class="num">' + (best ? "🔥 " + best : "0") + '</div><div class="small">best habit streak</div></div>' +
+    '<div class="stat"><div class="num" style="font-size:19px;padding-top:4px">' + fmtShort(t) + '</div><div class="small">' + (boardFilter === "all" ? "Showing all boards" : "Board: " + esc(boardById(boardFilter).name)) + "</div></div>";
+}
+
+/* ================= BOARDS ================= */
+function fillBoardSelect(selEl, preferred){
+  if (!selEl) return;
+  var cur = preferred || selEl.value;
+  selEl.innerHTML = DB.boards.map(function(b){ return '<option value="' + esc(b.id) + '">' + esc(b.name) + "</option>"; }).join("");
+  var ok = false; DB.boards.forEach(function(b){ if (b.id === cur) ok = true; });
+  selEl.value = ok ? cur : defaultBoardId();
+}
+function renderBoards(){
+  var chips = '<button type="button" class="bchip' + (boardFilter === "all" ? " on" : "") + '" data-board-filter="all">All boards</button>';
+  DB.boards.forEach(function(b){
+    chips += '<button type="button" class="bchip' + (boardFilter === b.id ? " on" : "") + '" data-board-filter="' + esc(b.id) + '"><span class="bdot" style="background:' + esc(b.color) + '"></span>' + esc(b.name) + "</button>";
+  });
+  $("boardChips").innerHTML = chips;
+  var bs = $("boardChips").querySelectorAll("[data-board-filter]");
+  for (var i = 0; i < bs.length; i++) (function(b){ b.addEventListener("click", function(){ boardFilter = b.dataset.boardFilter; renderAll(); }); })(bs[i]);
+  var pro = isPro(), mg = "";
+  if (pro){
+    mg = '<div class="row"><input type="text" id="newBoardName" class="f" placeholder="New board name — e.g. Work, Home, Business"><select id="newBoardColor" style="max-width:120px">' + PALETTE.map(function(c){ return '<option value="' + c + '" style="color:' + c + '">● ' + c + "</option>"; }).join("") + '</select><button class="btn ghost small" id="addBoardBtn" type="button">Add board</button></div>';
+    if (boardFilter !== "all" && boardFilter !== defaultBoardId())
+      mg += '<div class="row" style="margin-top:6px"><button class="btn ghost small" id="renameBoardBtn" type="button">Rename this board</button><button class="btn ghost small" id="delBoardBtn" type="button">Delete this board (items move to ' + esc(DB.boards[0].name) + ")</button></div>";
+  } else {
+    mg = '<p class="small" style="margin:2px 0 0">🔒 Free includes 1 board. Pro unlocks unlimited colour boards — $29 one-time.</p>';
+  }
+  $("boardManage").innerHTML = mg;
+  if (pro){
+    $("addBoardBtn").addEventListener("click", function(){
+      var name = $("newBoardName").value.trim(); if (!name){ alert("Type a board name first."); return; }
+      DB.boards.push({ id: "b_" + uid(), name: name, color: $("newBoardColor").value });
+      save(); renderAll();
+    });
+    var rb = $("renameBoardBtn");
+    if (rb) rb.addEventListener("click", function(){ var b = boardById(boardFilter); var n = prompt("Rename board", b.name); if (n && n.trim()){ b.name = n.trim(); save(); renderAll(); } });
+    var del = $("delBoardBtn");
+    if (del) del.addEventListener("click", function(){
+      if (!confirm("Delete this board? Its tasks and events move to “" + DB.boards[0].name + "” — no items are deleted.")) return;
+      var target = defaultBoardId(), gone = boardFilter, k;
+      for (k in DB.tasks) DB.tasks[k].forEach(function(x){ if (x.board === gone) x.board = target; });
+      for (k in DB.events) DB.events[k].forEach(function(x){ if (x.board === gone) x.board = target; });
+      DB.boards = DB.boards.filter(function(b){ return b.id !== gone; });
+      boardFilter = "all"; save(); renderAll();
+    });
+  }
+  var defSel = boardFilter !== "all" ? boardFilter : defaultBoardId();
+  fillBoardSelect($("evBoard"), $("evBoard").value || defSel);
+  fillBoardSelect($("taskBoard"), $("taskBoard").value || defSel);
+}
+
+/* ================= BOARD VIEW ================= */
+function renderBoardView(){
+  var wrap = $("boardView");
+  if (viewMode !== "board"){ wrap.style.display = "none"; return; }
+  wrap.style.display = "";
+  var cols = [["todo", "📋 To do"], ["doing", "🔨 Doing"], ["done", "✅ Done"]], byStatus = { todo: [], doing: [], done: [] }, k;
+  for (k in DB.tasks) DB.tasks[k].forEach(function(t){
+    if (boardFilter !== "all" && t.board !== boardFilter) return;
+    byStatus[t.status || (t.done ? "done" : "todo")].push({ t: t, date: k });
+  });
+  ["todo", "doing", "done"].forEach(function(s){ byStatus[s].sort(function(a, b){ return (a.date + (a.t.time || "")) < (b.date + (b.t.time || "")) ? -1 : 1; }); });
+  wrap.innerHTML = '<div class="boardwrap">' + cols.map(function(c){
+    var items = byStatus[c[0]];
+    var cards = items.slice(0, 50).map(function(o){
+      var t = o.t;
+      return '<div class="bcard" draggable="true" data-dkind="task" data-did="' + t.id + '" data-dfrom="' + o.date + '"><span class="t">' + esc(t.title) + '</span><div class="meta">' + fmtShort(o.date) + (t.time ? " · 🕒 " + esc(t.time) : "") + ' · <span class="prio ' + esc(t.prio) + '">' + esc(t.prio.toUpperCase()) + "</span>" + subProgress(t) + (t.note ? " · 📝" : "") + "</div>" +
+        '<div style="margin-top:4px">' + boardChip(t.board) + (t.labels.length ? " " + t.labels.map(function(l){ return '<span class="lbl">🏷 ' + esc(l) + "</span>"; }).join(" ") : "") + "</div>" +
+        '<div class="row" style="margin-top:6px"><select data-bmove="' + t.id + '" style="max-width:112px;padding:5px 8px;font-size:13px"><option value="todo"' + (t.status === "todo" ? " selected" : "") + '>To do</option><option value="doing"' + (t.status === "doing" ? " selected" : "") + '>Doing</option><option value="done"' + (t.status === "done" ? " selected" : "") + ">Done</option></select>" +
+        '<button class="x" data-edit-task="' + t.id + '" title="Edit">✎</button><button class="x" data-del-task="' + t.id + '" title="Delete">✕</button></div></div>';
+    }).join("");
+    return '<div class="bcol" data-status="' + c[0] + '"><h3>' + c[1] + " (" + items.length + ")</h3>" + (cards || '<p class="small">Nothing here — drag a card over, or use a card\u2019s menu to move it.</p>') + (items.length > 50 ? '<p class="small">…and ' + (items.length - 50) + " more</p>" : "") + "</div>";
+  }).join("") + "</div>";
+  var colEls = wrap.querySelectorAll(".bcol");
+  for (var i = 0; i < colEls.length; i++) (function(col){
+    col.addEventListener("dragover", function(e){ e.preventDefault(); col.classList.add("over"); });
+    col.addEventListener("dragleave", function(){ col.classList.remove("over"); });
+    col.addEventListener("drop", function(e){ e.preventDefault(); col.classList.remove("over"); var p = dragPayload(e); if (p && p.kind === "task"){ var f = findTask(p.id); if (f){ setTaskStatus(f.task, col.dataset.status); save(); renderAll(); } } });
+  })(colEls[i]);
+}
+
+/* ================= TIMELINE STRIP (14 DAYS) ================= */
+function renderStrip(){
+  var wrap = $("stripView");
+  if (viewMode !== "strip"){ wrap.style.display = "none"; return; }
+  wrap.style.display = "";
+  var t = todayStr(), over = [], k;
+  for (k in DB.tasks) if (k < t) DB.tasks[k].forEach(function(x){ if (!x.done) over.push({ t: x, date: k }); });
+  over.sort(function(a, b){ return a.date < b.date ? -1 : 1; });
+  var html = "";
+  if (over.length) html += '<p style="margin:0 0 10px"><b style="color:var(--red)">Overdue:</b> ' + over.slice(0, 12).map(function(o){ return '<button type="button" class="bchip" data-goto-day="' + o.date + '">⚠ ' + esc(o.t.title) + " · " + fmtShort(o.date) + "</button>"; }).join(" ") + "</p>";
+  html += '<div class="strip14">';
+  for (var i = 0; i < 14; i++){
+    var ds = addDays(sel, i), evs = eventsOn(ds), ts = DB.tasks[ds] || [];
+    html += '<div class="stripday' + (ds === t ? " today" : "") + '"><b>' + fmtShort(ds) + "</b>";
+    evs.forEach(function(o){ html += '<button type="button" class="chip" style="border-left-color:' + esc(boardById(o.ev.board).color) + '" data-goto-day="' + ds + '">🕒 ' + esc(o.ev.time || "All day") + " " + esc(o.ev.title) + (o.occ ? " 🔁" : "") + "</button>"; });
+    ts.forEach(function(x){ html += '<button type="button" class="chip" style="border-left-color:' + esc(boardById(x.board).color) + '" data-goto-day="' + ds + '">' + (x.done ? "☑ " : "☐ ") + esc(x.title) + subProgress(x) + "</button>"; });
+    if (!evs.length && !ts.length) html += '<div class="small">— free —</div>';
+    html += "</div>";
+  }
+  html += "</div>";
+  wrap.innerHTML = html;
+  var gs = wrap.querySelectorAll("[data-goto-day]");
+  for (var j = 0; j < gs.length; j++) (function(b){ b.addEventListener("click", function(){ sel = b.dataset.gotoDay; view = parseD(sel); view.setDate(1); setView("cal"); renderAll(); }); })(gs[j]);
+}
+
+/* ================= VIEW SWITCHING ================= */
+function setView(mode){
+  viewMode = mode;
+  var btns = $("viewSeg").querySelectorAll("button");
+  for (var i = 0; i < btns.length; i++) btns[i].className = btns[i].dataset.view === mode ? "on" : "";
+  document.querySelector(".layout").style.display = mode === "cal" ? "" : "none";
+  renderBoardView(); renderStrip();
+}
+$("viewSeg").addEventListener("click", function(e){ var b = e.target.closest ? e.target.closest("[data-view]") : null; if (b) setView(b.dataset.view); });
+
+/* ================= DRAG & DROP ================= */
+function dragPayload(e){
+  try { var s = e.dataTransfer.getData("text/plain"); return s ? JSON.parse(s) : null; } catch(err){ return null; }
+}
+document.addEventListener("dragstart", function(e){
+  var el = e.target.closest ? e.target.closest("[data-dkind]") : null;
+  if (!el) return;
+  try { e.dataTransfer.setData("text/plain", JSON.stringify({ kind: el.dataset.dkind, id: el.dataset.did, from: el.dataset.dfrom })); e.dataTransfer.effectAllowed = "move"; } catch(err){}
+});
+function moveItemToDate(p, target){
+  if (!target || p.from === target) return;
+  if (p.kind === "task"){
+    var f = findTask(p.id); if (!f || f.date !== p.from) return;
+    DB.tasks[f.date] = DB.tasks[f.date].filter(function(x){ return x.id !== p.id; });
+    (DB.tasks[target] = DB.tasks[target] || []).push(f.task);
+  } else if (p.kind === "event"){
+    var g = findEvent(p.id); if (!g || g.date !== p.from) return;
+    DB.events[g.date] = DB.events[g.date].filter(function(x){ return x.id !== p.id; });
+    (DB.events[target] = DB.events[target] || []).push(g.ev);
+  } else return;
+  save(); renderAll();
+}
+
+/* ================= UNDO ================= */
+function setUndo(kind, date, idx, item, label){
+  lastDeleted = { kind: kind, date: date, idx: idx, item: item };
+  $("toastText").textContent = label + " deleted.";
+  $("toast").style.display = "flex";
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ $("toast").style.display = "none"; lastDeleted = null; }, 6000);
+}
+$("toastUndo").addEventListener("click", function(){
+  if (!lastDeleted) return;
+  var d = lastDeleted, arr;
+  if (d.kind === "task"){ arr = (DB.tasks[d.date] = DB.tasks[d.date] || []); arr.splice(Math.min(d.idx, arr.length), 0, d.item); }
+  else if (d.kind === "event"){ arr = (DB.events[d.date] = DB.events[d.date] || []); arr.splice(Math.min(d.idx, arr.length), 0, d.item); }
+  else if (d.kind === "note"){ DB.notes.splice(Math.min(d.idx, DB.notes.length), 0, d.item); }
+  lastDeleted = null; $("toast").style.display = "none"; if (toastTimer) clearTimeout(toastTimer);
+  save(); renderAll();
+});
+
+/* ================= EDIT DIALOGS ================= */
+var taskDlg = $("taskDlg"), evDlg = $("evDlg");
+function renderEtSubs(){
+  if (!editTaskCtx) return;
+  $("etSubs").innerHTML = editTaskCtx.subs.length ? editTaskCtx.subs.map(function(s, i){
+    return '<div class="subrow"><input type="checkbox" data-etsub="' + i + '"' + (s.done ? " checked" : "") + ' style="width:17px;height:17px"><span style="flex:1">' + esc(s.text) + '</span><button type="button" class="x" data-etsub-del="' + i + '">✕</button></div>';
+  }).join("") : '<p class="small">No subtasks yet.</p>';
+}
+function openTaskDlg(task, date){
+  editTaskCtx = { task: task, date: date, subs: JSON.parse(JSON.stringify(task.subtasks || [])) };
+  $("etTitle").value = task.title; $("etDate").value = date; $("etTime").value = task.time || "";
+  $("etPrio").value = task.prio; fillBoardSelect($("etBoard"), task.board);
+  $("etLabels").value = task.labels.join(", "); $("etNote").value = task.note || "";
+  $("etMsg").innerHTML = task.repeat ? '<span class="small">🔁 This task is part of a weekly series — editing changes this one only.</span>' : "";
+  renderEtSubs();
+  taskDlg.showModal();
+}
+$("etSubAdd").addEventListener("click", function(){
+  if (!editTaskCtx) return;
+  var v = $("etSubNew").value.trim(); if (!v) return;
+  editTaskCtx.subs.push({ id: uid(), text: v, done: false });
+  $("etSubNew").value = ""; renderEtSubs();
+});
+$("etSubs").addEventListener("click", function(e){
+  if (!editTaskCtx) return;
+  var t = e.target;
+  if (t.dataset && t.dataset.etsub !== undefined && t.type === "checkbox"){ var s = editTaskCtx.subs[+t.dataset.etsub]; if (s){ s.done = t.checked; renderEtSubs(); } }
+  if (t.dataset && t.dataset.etsubDel !== undefined){ editTaskCtx.subs.splice(+t.dataset.etsubDel, 1); renderEtSubs(); }
+});
+$("etSave").addEventListener("click", function(){
+  if (!editTaskCtx) return;
+  var t = editTaskCtx.task, title = $("etTitle").value.trim();
+  if (!title){ $("etMsg").innerHTML = '<span class="err">Title cannot be empty.</span>'; return; }
+  t.title = title; t.time = $("etTime").value || ""; t.prio = $("etPrio").value;
+  t.board = $("etBoard").value || defaultBoardId();
+  t.labels = parseLabels($("etLabels").value); t.note = $("etNote").value.trim();
+  t.subtasks = editTaskCtx.subs;
+  var nd = $("etDate").value;
+  if (nd && nd !== editTaskCtx.date){
+    DB.tasks[editTaskCtx.date] = (DB.tasks[editTaskCtx.date] || []).filter(function(x){ return x.id !== t.id; });
+    (DB.tasks[nd] = DB.tasks[nd] || []).push(t);
+  }
+  editTaskCtx = null; taskDlg.close(); save(); renderAll();
+});
+$("etDelete").addEventListener("click", function(){
+  if (!editTaskCtx) return;
+  var f = findTask(editTaskCtx.task.id);
+  editTaskCtx = null; taskDlg.close();
+  if (f){ var ix = DB.tasks[f.date].indexOf(f.task); DB.tasks[f.date].splice(ix, 1); setUndo("task", f.date, ix, f.task, "Task"); }
+  save(); renderAll();
+});
+$("etCancel").addEventListener("click", function(){ editTaskCtx = null; taskDlg.close(); });
+function openEvDlg(ev, baseDate){
+  editEvCtx = { ev: ev, date: baseDate };
+  $("eeTitle").value = ev.title; $("eeDate").value = baseDate; $("eeTime").value = ev.time || "";
+  fillBoardSelect($("eeBoard"), ev.board);
+  var rs = $("eeRepeat"); rs.value = ev.repeat || "none"; rs.disabled = !isPro();
+  $("eeMsg").innerHTML = isPro() ? "" : '<span class="small">🔒 Changing repeat is a Pro feature.</span>';
+  evDlg.showModal();
+}
+$("eeSave").addEventListener("click", function(){
+  if (!editEvCtx) return;
+  var e = editEvCtx.ev, title = $("eeTitle").value.trim();
+  if (!title){ $("eeMsg").innerHTML = '<span class="err">Title cannot be empty.</span>'; return; }
+  e.title = title; e.time = $("eeTime").value || "";
+  e.board = $("eeBoard").value || defaultBoardId();
+  if (isPro()) e.repeat = $("eeRepeat").value;
+  var nd = $("eeDate").value;
+  if (nd && nd !== editEvCtx.date){
+    DB.events[editEvCtx.date] = (DB.events[editEvCtx.date] || []).filter(function(x){ return x.id !== e.id; });
+    (DB.events[nd] = DB.events[nd] || []).push(e);
+  }
+  editEvCtx = null; evDlg.close(); save(); renderAll();
+});
+$("eeDelete").addEventListener("click", function(){
+  if (!editEvCtx) return;
+  var f = findEvent(editEvCtx.ev.id);
+  editEvCtx = null; evDlg.close();
+  if (f){ var ix = DB.events[f.date].indexOf(f.ev); DB.events[f.date].splice(ix, 1); setUndo("event", f.date, ix, f.ev, "Event"); }
+  save(); renderAll();
+});
+$("eeCancel").addEventListener("click", function(){ editEvCtx = null; evDlg.close(); });
+
+/* ================= IMPORT BACKUP ================= */
+$("importBtn").addEventListener("click", function(){
+  if (!isPro()){ alert("Importing a backup is a Pro feature."); return; }
+  $("importFile").click();
+});
+$("importFile").addEventListener("change", function(){
+  var f = this.files && this.files[0]; if (!f) return;
+  var r = new FileReader();
+  r.onload = function(){
+    try {
+      var d = JSON.parse(r.result);
+      if (!d || typeof d !== "object" || !d.events || !d.tasks) throw new Error("bad file");
+      if (!confirm("Replace ALL current planner data with this backup?")){ $("importFile").value = ""; return; }
+      DB = migrate(d); boardFilter = "all"; save(); renderPlan(); renderAll();
+      alert("Backup imported ✓ — old backups are upgraded automatically.");
+    } catch(e){ alert("That file could not be imported — it is not a Maple Planner backup."); }
+    $("importFile").value = "";
+  };
+  r.readAsText(f);
+});
+
+/* ================= KEYBOARD SHORTCUTS ================= */
+document.addEventListener("keydown", function(e){
+  var t = e.target, tag = (t.tagName || "").toLowerCase();
+  if (tag === "input" || tag === "textarea" || tag === "select" || t.isContentEditable) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (taskDlg.open || evDlg.open || dlg.open) return;
+  if (e.key === "n"){ e.preventDefault(); if (viewMode !== "cal") setView("cal"); $("taskTitle").focus(); }
+  else if (e.key === "b"){ setView("board"); }
+  else if (e.key === "c"){ setView("cal"); }
+  else if (e.key === "/"){ e.preventDefault(); $("searchText").focus(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+});
 
 /* ================= PWA ================= */
 if ("serviceWorker" in navigator){ window.addEventListener("load", function(){ navigator.serviceWorker.register("planner-sw.js").catch(function(){}); }); }
