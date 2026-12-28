@@ -1,0 +1,1546 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>44 Free Online Tools — PDF, Image, Text &amp; More | Maple Toolkit</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<meta name="description" content="44 free online tools that run right in your browser: merge and split PDFs, compress images to an exact KB size, convert files, generate QR codes, format JSON, count words and more. No uploads, no accounts, no fees — your files never leave your device.">
+<style>
+:root{--red:#d80621;--ink:#14213d;--mut:#5b6b82;--bg:#fff8f5;--card:#fff;--line:#f0ddd6;--mint:#e8f7f1}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);font-size:18px;line-height:1.5}
+header{position:sticky;top:0;background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+.nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+.logo{font-weight:900;font-size:26px}.logo span{color:var(--red)}.logo a{color:inherit;text-decoration:none}nav a{color:var(--ink);text-decoration:none;font-weight:650;margin-left:18px}nav a.on{color:var(--red)}
+.hero{max-width:1180px;margin:auto;padding:48px 20px 6px;text-align:center}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.05;margin:8px 0}h1 em{color:var(--red);font-style:normal}
+.sub{color:var(--mut);font-size:21px;max-width:780px;margin:14px auto}
+.wrap{max-width:1180px;margin:auto;padding:10px 20px 60px}
+.searchbar{max-width:640px;margin:22px auto 4px;display:flex;gap:10px}
+.searchbar input{flex:1;padding:14px 18px;border:1px solid var(--line);border-radius:999px;font:inherit;background:#fff}
+.chips{margin:16px 0 4px;text-align:center}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;margin:4px;cursor:pointer;font-size:16px;font:inherit;text-decoration:none;color:var(--ink);display:inline-block}.chip:hover{border-color:var(--red)}
+h2{font-size:32px;margin:38px 0 4px}.note{color:var(--mut);margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-top:16px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.tool.open{grid-column:1/-1;border-color:var(--red)}
+.toolhead{all:unset;display:block;width:100%;padding:16px 18px;cursor:pointer}
+.toolhead:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.tname{font-size:21px;font-weight:850;display:block}
+.tdesc{color:var(--mut);font-size:16px;display:block;margin-top:2px}
+.chev{float:right;color:var(--red);font-weight:900}
+.toolbody{display:none;padding:4px 18px 20px;border-top:1px solid var(--line)}
+.tool.open .toolbody{display:block}
+.tool label{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
+.tool input[type=text],.tool input[type=number],.tool input[type=date],.tool select,.tool textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.tool textarea{min-height:110px;resize:vertical}
+.tool input[type=file]{margin:10px 0}
+.tool input[type=color]{width:70px;height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:2px}
+.tool input[type=range]{width:100%}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:999px;padding:11px 22px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;margin-top:14px}
+.btn2{display:inline-block;background:#eef2f7;color:var(--ink);border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;margin-top:14px}
+.btn:disabled,.btn2:disabled{opacity:.5;cursor:default}
+.out{background:#0f1c33;color:#e8f0ff;border-radius:12px;padding:14px 16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;white-space:pre-wrap;word-break:break-word;margin-top:14px;max-height:340px;overflow:auto}
+.out:empty{display:none}
+.msg{margin-top:10px;font-size:16px}.msg.err{color:var(--red);font-weight:700}.msg.ok{color:#0a7a4b;font-weight:700}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.stat{background:var(--mint);border-radius:12px;padding:10px 16px;min-width:110px}.stat b{display:block;font-size:24px}.stat span{color:var(--mut);font-size:14px}
+canvas.prev,img.prev{max-width:100%;border:1px solid var(--line);border-radius:12px;margin-top:12px;background:#fff}
+.swatch{height:64px;border-radius:12px;border:1px solid var(--line);margin-top:12px}
+.chk{display:flex;gap:8px;align-items:center;font-weight:600;font-size:16px;margin-top:10px}.chk input{width:auto}
+footer{border-top:1px solid var(--line);margin-top:40px}
+.foot{max-width:1180px;margin:auto;padding:26px 20px;color:var(--mut);font-size:16px}
+.hidden{display:none!important}
+@media (max-width:760px){.grid{grid-template-columns:1fr}nav a{margin-left:12px}}
+</style>
+</head><body>
+<header><div class="nav"><div class="logo"><a href="index.html">Maple<span>Toolkit</span></a></div>
+<nav id="mnav"><a href="index.html#canada">Canada</a><a href="index.html#provinces">Provinces</a><a href="index.html#tools">Tools</a><a href="freetools.html" class="on">More Tools</a><a href="jobs.html">Jobs</a><a href="lottery.html">Lottery</a><a href="destinations.html">Destinations</a><a href="usa.html">USA</a><a href="planner.html">Planner</a><a href="index.html#about">About</a></nav></div></header>
+
+<div class="hero">
+<h1>44 free tools.<br><em>$0. No uploads.</em></h1>
+<p class="sub">Merge PDFs, shrink a photo to an exact size for a form, make a QR code, clean up text, convert files and more — every tool runs right in your browser, so your files never leave your device.</p>
+<div class="searchbar"><input type="text" id="toolSearch" placeholder="Search tools… try “pdf”, “qr” or “json”" aria-label="Search tools"></div>
+<div class="chips">
+<a class="chip" href="#cat-pdf">PDF</a><a class="chip" href="#cat-image">Image</a><a class="chip" href="#cat-text">Text</a><a class="chip" href="#cat-dev">Developer</a><a class="chip" href="#cat-data">Data</a><a class="chip" href="#cat-design">Design</a><a class="chip" href="#cat-util">Utilities</a>
+</div>
+<p class="note" id="noResults" style="display:none">No tool matches that search — try a shorter word.</p>
+</div>
+
+<div class="wrap">
+
+<!-- ================= PDF ================= -->
+<section class="cat" id="cat-pdf"><h2>PDF tools</h2><p class="note">Combine, split, rotate and convert PDFs — processed on your device, nothing is uploaded.</p>
+<div class="grid">
+
+<div class="tool" data-name="merge pdf combine join pdfs">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Merge PDF</span><span class="tdesc">Combine several PDFs into one, in the order you add them.</span></button>
+<div class="toolbody">
+<label>Add PDF files (add them in the order you want)</label>
+<input type="file" id="mergeFiles" accept="application/pdf" multiple>
+<div class="msg" id="mergeList"></div>
+<button class="btn" onclick="pdfMerge()">Merge &amp; download</button>
+<div class="msg" id="mergeMsg"></div>
+</div></div>
+
+<div class="tool" data-name="split pdf extract pages separate">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Split PDF</span><span class="tdesc">Pull a page range into a new PDF, or save every page as its own file.</span></button>
+<div class="toolbody">
+<label>PDF file</label><input type="file" id="splitFile" accept="application/pdf">
+<div class="row"><div><label>From page</label><input type="number" id="splitFrom" min="1" value="1"></div>
+<div><label>To page</label><input type="number" id="splitTo" min="1" value="1"></div></div>
+<button class="btn" onclick="pdfSplitRange()">Extract pages</button>
+<button class="btn2" onclick="pdfSplitAll()">Every page as its own PDF</button>
+<div class="msg" id="splitMsg"></div>
+</div></div>
+
+<div class="tool" data-name="rotate pdf pages turn sideways">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Rotate PDF</span><span class="tdesc">Turn every page in a PDF by 90°, 180° or 270°.</span></button>
+<div class="toolbody">
+<label>PDF file</label><input type="file" id="rotFile" accept="application/pdf">
+<label>Rotate by</label><select id="rotAngle"><option value="90">90° clockwise</option><option value="180">180°</option><option value="270">270° clockwise</option></select>
+<button class="btn" onclick="pdfRotate()">Rotate &amp; download</button>
+<div class="msg" id="rotMsg"></div>
+</div></div>
+
+<div class="tool" data-name="jpg png image to pdf convert photo">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Images to PDF</span><span class="tdesc">Turn JPG and PNG images into one PDF — one image per page.</span></button>
+<div class="toolbody">
+<label>Image files</label><input type="file" id="img2pdfFiles" accept="image/*" multiple>
+<button class="btn" onclick="imagesToPdf()">Make PDF &amp; download</button>
+<div class="msg" id="img2pdfMsg"></div>
+</div></div>
+
+<div class="tool" data-name="pdf to image png jpg extract pages pictures">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">PDF to Images</span><span class="tdesc">Save each page of a PDF as a PNG picture you can download.</span></button>
+<div class="toolbody">
+<label>PDF file</label><input type="file" id="pdf2imgFile" accept="application/pdf">
+<button class="btn" onclick="pdfToImages()">Convert pages</button>
+<div class="msg" id="pdf2imgMsg"></div>
+<div id="pdf2imgOut"></div>
+</div></div>
+
+<div class="tool" data-name="pdf page numbers add numbering footer">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Add Page Numbers</span><span class="tdesc">Stamp page numbers at the bottom of every page of a PDF.</span></button>
+<div class="toolbody">
+<label>PDF file</label><input type="file" id="numFile" accept="application/pdf">
+<div class="row"><div><label>Start at</label><input type="number" id="numStart" value="1" min="0"></div>
+<div><label>Position</label><select id="numPos"><option value="c">Bottom centre</option><option value="r">Bottom right</option><option value="l">Bottom left</option></select></div></div>
+<button class="btn" onclick="pdfPageNumbers()">Add numbers &amp; download</button>
+<div class="msg" id="numMsg"></div>
+</div></div>
+
+<div class="tool" data-name="pdf info page counter size metadata details">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">PDF Info &amp; Page Counter</span><span class="tdesc">See a PDF’s page count, page sizes, file size and document details.</span></button>
+<div class="toolbody">
+<label>PDF file</label><input type="file" id="infoFile" accept="application/pdf">
+<button class="btn" onclick="pdfInfo()">Inspect PDF</button>
+<div class="out" id="infoOut"></div>
+<div class="msg" id="infoMsg"></div>
+</div></div>
+
+</div></section>
+
+<!-- ================= IMAGE ================= -->
+<section class="cat" id="cat-image"><h2>Image tools</h2><p class="note">Shrink, resize, crop and convert photos — handy for online forms with strict size limits.</p>
+<div class="grid">
+
+<div class="tool" data-name="compress image to kb exact size form photo reduce">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Compress Image to KB</span><span class="tdesc">Shrink a photo to an exact target size — 20, 50, 100 KB or your own number.</span></button>
+<div class="toolbody">
+<label>Image file</label><input type="file" id="kbFile" accept="image/*">
+<div class="row"><div><label>Target size (KB)</label><input type="number" id="kbTarget" value="100" min="5"></div>
+<div><label>Format</label><select id="kbFormat"><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select></div></div>
+<button class="btn" onclick="imgCompressKb()">Compress</button>
+<div class="msg" id="kbMsg"></div>
+<div id="kbOut"></div>
+</div></div>
+
+<div class="tool" data-name="resize image pixels dimensions shrink enlarge">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Resize Image</span><span class="tdesc">Change a picture’s width and height in pixels, or scale it by percent.</span></button>
+<div class="toolbody">
+<label>Image file</label><input type="file" id="rsFile" accept="image/*">
+<div class="msg" id="rsInfo"></div>
+<div class="row"><div><label>Width (px)</label><input type="number" id="rsW" min="1"></div>
+<div><label>Height (px)</label><input type="number" id="rsH" min="1"></div>
+<div><label>Or scale %</label><input type="number" id="rsPct" min="1" placeholder="50"></div></div>
+<label class="chk"><input type="checkbox" id="rsLock" checked> Keep the same shape (lock proportions)</label>
+<button class="btn" onclick="imgResize()">Resize &amp; download</button>
+<div class="msg" id="rsMsg"></div>
+</div></div>
+
+<div class="tool" data-name="crop image cut trim photo area">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Crop Image</span><span class="tdesc">Cut out one area of a picture — set the corner and size in pixels.</span></button>
+<div class="toolbody">
+<label>Image file</label><input type="file" id="crFile" accept="image/*">
+<div class="msg" id="crInfo"></div>
+<div class="row"><div><label>Left (px)</label><input type="number" id="crX" value="0" min="0"></div>
+<div><label>Top (px)</label><input type="number" id="crY" value="0" min="0"></div>
+<div><label>Width (px)</label><input type="number" id="crW" min="1"></div>
+<div><label>Height (px)</label><input type="number" id="crH" min="1"></div></div>
+<button class="btn2" onclick="cropPreview()">Preview crop</button>
+<button class="btn" onclick="imgCrop()">Crop &amp; download</button>
+<div class="msg" id="crMsg"></div>
+<div id="crOut"></div>
+</div></div>
+
+<div class="tool" data-name="rotate flip image photo turn mirror">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Rotate &amp; Flip Image</span><span class="tdesc">Turn a photo 90° at a time, or mirror it left-right or top-bottom.</span></button>
+<div class="toolbody">
+<label>Image file</label><input type="file" id="rfFile" accept="image/*">
+<div class="row"><div><label>Action</label><select id="rfAction"><option value="r90">Rotate 90° clockwise</option><option value="r180">Rotate 180°</option><option value="r270">Rotate 90° counter-clockwise</option><option value="fh">Flip left ↔ right</option><option value="fv">Flip top ↔ bottom</option></select></div>
+<div><label>Save as</label><select id="rfFormat"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select></div></div>
+<button class="btn" onclick="imgRotateFlip()">Apply &amp; download</button>
+<div class="msg" id="rfMsg"></div>
+</div></div>
+
+<div class="tool" data-name="image filters grayscale sepia invert brightness contrast photo adjust black white">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Photo Filters &amp; Adjust</span><span class="tdesc">Black &amp; white, sepia or inverted colours, plus brightness and contrast sliders.</span></button>
+<div class="toolbody">
+<label>Image file</label><input type="file" id="fltFile" accept="image/*">
+<label>Look</label><select id="fltKind"><option value="none">None</option><option value="gray">Black &amp; white</option><option value="sepia">Sepia</option><option value="invert">Invert colours</option></select>
+<label>Brightness <span id="fltBVal">100</span>%</label><input type="range" id="fltB" min="30" max="200" value="100">
+<label>Contrast <span id="fltCVal">100</span>%</label><input type="range" id="fltC" min="30" max="200" value="100">
+<button class="btn2" onclick="filterPreview()">Preview</button>
+<button class="btn" onclick="imgFilter()">Apply &amp; download</button>
+<div class="msg" id="fltMsg"></div>
+<div id="fltOut"></div>
+</div></div>
+
+<div class="tool" data-name="watermark image text stamp photo copyright">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Add Watermark</span><span class="tdesc">Stamp text across a photo — your name, “DRAFT”, anything.</span></button>
+<div class="toolbody">
+<label>Image file</label><input type="file" id="wmFile" accept="image/*">
+<div class="row"><div><label>Watermark text</label><input type="text" id="wmText" value="© My Photo"></div>
+<div><label>Position</label><select id="wmPos"><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="c">Centre</option><option value="tile">Tiled across</option></select></div></div>
+<label>Strength <span id="wmOVal">55</span>%</label><input type="range" id="wmO" min="10" max="100" value="55">
+<button class="btn2" onclick="wmPreviewFn()">Preview</button>
+<button class="btn" onclick="imgWatermark()">Apply &amp; download</button>
+<div class="msg" id="wmMsg"></div>
+<div id="wmOut"></div>
+</div></div>
+
+<div class="tool" data-name="convert image format png jpg webp to">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Convert Image Format</span><span class="tdesc">Change a picture between PNG, JPG and WebP.</span></button>
+<div class="toolbody">
+<label>Image file</label><input type="file" id="cvFile" accept="image/*">
+<label>Convert to</label><select id="cvFormat"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select>
+<button class="btn" onclick="imgConvert()">Convert &amp; download</button>
+<div class="msg" id="cvMsg"></div>
+</div></div>
+
+<div class="tool" data-name="favicon generator icon ico website tab">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Favicon Maker</span><span class="tdesc">Turn any picture into website icons — PNG sizes plus a ready .ico file.</span></button>
+<div class="toolbody">
+<label>Image file (a square picture works best)</label><input type="file" id="fvFile" accept="image/*">
+<button class="btn" onclick="imgFavicon()">Make icons</button>
+<div class="msg" id="fvMsg"></div>
+<div id="fvOut"></div>
+</div></div>
+
+</div></section>
+
+<!-- ================= TEXT ================= -->
+<section class="cat" id="cat-text"><h2>Text tools</h2><p class="note">Everyday writing helpers — count, clean, convert and compare text.</p>
+<div class="grid">
+
+<div class="tool" data-name="word counter count words characters sentences reading time">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Word Counter</span><span class="tdesc">Count words, characters, sentences and paragraphs as you type.</span></button>
+<div class="toolbody">
+<label>Your text</label><textarea id="wcText" placeholder="Paste or type here…"></textarea>
+<div class="stats">
+<div class="stat"><b id="wcWords">0</b><span>Words</span></div>
+<div class="stat"><b id="wcChars">0</b><span>Characters</span></div>
+<div class="stat"><b id="wcNoSpace">0</b><span>No spaces</span></div>
+<div class="stat"><b id="wcSent">0</b><span>Sentences</span></div>
+<div class="stat"><b id="wcPara">0</b><span>Paragraphs</span></div>
+<div class="stat"><b id="wcRead">0 min</b><span>Reading time</span></div>
+</div>
+</div></div>
+
+<div class="tool" data-name="case converter uppercase lowercase title sentence camel snake text">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Case Converter</span><span class="tdesc">Switch text between UPPER, lower, Title, Sentence, camelCase and snake_case.</span></button>
+<div class="toolbody">
+<label>Your text</label><textarea id="ccText" placeholder="Type or paste text…"></textarea>
+<div class="row">
+<button class="btn2" onclick="caseConvert('upper')">UPPERCASE</button>
+<button class="btn2" onclick="caseConvert('lower')">lowercase</button>
+<button class="btn2" onclick="caseConvert('title')">Title Case</button>
+<button class="btn2" onclick="caseConvert('sentence')">Sentence case</button>
+<button class="btn2" onclick="caseConvert('camel')">camelCase</button>
+<button class="btn2" onclick="caseConvert('snake')">snake_case</button>
+</div>
+<button class="btn" onclick="copyOut('ccText')">Copy result</button>
+</div></div>
+
+<div class="tool" data-name="slug generator url link permalink seo">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Slug Generator</span><span class="tdesc">Turn a title into a clean web link, like my-great-article.</span></button>
+<div class="toolbody">
+<label>Title or sentence</label><input type="text" id="slugIn" placeholder="My Great Article — 10 Tips &amp; Tricks!">
+<label>Your slug</label><input type="text" id="slugOut" readonly>
+<button class="btn" onclick="copyOut('slugOut')">Copy slug</button>
+</div></div>
+
+<div class="tool" data-name="find and replace text search swap words">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Find &amp; Replace</span><span class="tdesc">Swap every occurrence of one word or phrase for another.</span></button>
+<div class="toolbody">
+<label>Your text</label><textarea id="frText"></textarea>
+<div class="row"><div><label>Find</label><input type="text" id="frFind"></div>
+<div><label>Replace with</label><input type="text" id="frRepl"></div></div>
+<label class="chk"><input type="checkbox" id="frCase"> Match case exactly</label>
+<button class="btn" onclick="findReplace()">Replace all</button>
+<div class="msg" id="frMsg"></div>
+</div></div>
+
+<div class="tool" data-name="sort lines deduplicate remove duplicates alphabetize list clean">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Sort &amp; Clean Lines</span><span class="tdesc">Alphabetize a list, remove duplicate lines and drop blank ones.</span></button>
+<div class="toolbody">
+<label>One item per line</label><textarea id="slText"></textarea>
+<label class="chk"><input type="checkbox" id="slSort" checked> Sort A → Z</label>
+<label class="chk"><input type="checkbox" id="slDedup" checked> Remove duplicates</label>
+<label class="chk"><input type="checkbox" id="slBlank" checked> Remove blank lines</label>
+<label class="chk"><input type="checkbox" id="slTrim" checked> Trim spaces on each line</label>
+<button class="btn" onclick="sortLines()">Clean the list</button>
+<div class="msg" id="slMsg"></div>
+</div></div>
+
+<div class="tool" data-name="lorem ipsum generator placeholder dummy text filler">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Lorem Ipsum Generator</span><span class="tdesc">Make filler paragraphs for layouts and mock-ups.</span></button>
+<div class="toolbody">
+<div class="row"><div><label>Paragraphs</label><input type="number" id="liCount" value="3" min="1" max="20"></div>
+<div><label>Start with the classic line?</label><select id="liClassic"><option value="1">Yes</option><option value="0">No</option></select></div></div>
+<button class="btn" onclick="loremGen()">Generate</button>
+<button class="btn2" onclick="copyOut('liOut')">Copy</button>
+<div class="out" id="liOut"></div>
+</div></div>
+
+<div class="tool" data-name="text diff compare difference changes two versions">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Text Diff Checker</span><span class="tdesc">Compare two versions line by line — see what was added and removed.</span></button>
+<div class="toolbody">
+<div class="row"><div><label>Original</label><textarea id="diffA"></textarea></div>
+<div><label>New version</label><textarea id="diffB"></textarea></div></div>
+<button class="btn" onclick="textDiff()">Compare</button>
+<div class="out" id="diffOut"></div>
+</div></div>
+
+</div></section>
+
+<!-- ================= DEVELOPER ================= -->
+<section class="cat" id="cat-dev"><h2>Developer tools</h2><p class="note">Small, fast utilities for people who build and debug things.</p>
+<div class="grid">
+
+<div class="tool" data-name="json formatter validator beautify minify pretty">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">JSON Formatter</span><span class="tdesc">Beautify, minify and validate JSON, with a clear error when it’s broken.</span></button>
+<div class="toolbody">
+<label>JSON</label><textarea id="jsonIn" placeholder='{"name":"Maple","tools":44}'></textarea>
+<button class="btn" onclick="jsonFmt(false)">Beautify</button>
+<button class="btn2" onclick="jsonFmt(true)">Minify</button>
+<div class="msg" id="jsonMsg"></div>
+</div></div>
+
+<div class="tool" data-name="base64 encoder decoder encode decode text">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Base64 Encoder / Decoder</span><span class="tdesc">Convert text to Base64 and back — accents and emoji included.</span></button>
+<div class="toolbody">
+<label>Input</label><textarea id="b64In"></textarea>
+<button class="btn" onclick="b64(true)">Encode</button>
+<button class="btn2" onclick="b64(false)">Decode</button>
+<label>Result</label><textarea id="b64Out" readonly></textarea>
+<div class="msg" id="b64Msg"></div>
+</div></div>
+
+<div class="tool" data-name="url encoder decoder percent encoding link">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">URL Encoder / Decoder</span><span class="tdesc">Make text safe for a web address, or turn %20 back into words.</span></button>
+<div class="toolbody">
+<label>Input</label><textarea id="urlIn"></textarea>
+<button class="btn" onclick="urlEnc(true)">Encode</button>
+<button class="btn2" onclick="urlEnc(false)">Decode</button>
+<label>Result</label><textarea id="urlOut" readonly></textarea>
+<div class="msg" id="urlMsg"></div>
+</div></div>
+
+<div class="tool" data-name="uuid generator guid unique id random">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">UUID Generator</span><span class="tdesc">Make random unique IDs (UUID v4) — one, ten or fifty at a time.</span></button>
+<div class="toolbody">
+<div class="row"><div><label>How many</label><select id="uuidCount"><option>1</option><option>10</option><option>50</option></select></div>
+<div><label>Case</label><select id="uuidCase"><option value="l">lowercase</option><option value="u">UPPERCASE</option></select></div></div>
+<button class="btn" onclick="uuidGen()">Generate</button>
+<button class="btn2" onclick="copyOut('uuidOut')">Copy all</button>
+<div class="out" id="uuidOut"></div>
+</div></div>
+
+<div class="tool" data-name="hash generator sha md5 checksum text sha256 sha512">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Hash Generator</span><span class="tdesc">SHA-1, SHA-256, SHA-384 and SHA-512 fingerprints of any text.</span></button>
+<div class="toolbody">
+<label>Text</label><textarea id="hashIn"></textarea>
+<button class="btn" onclick="hashGen()">Generate hashes</button>
+<div class="out" id="hashOut"></div>
+</div></div>
+
+<div class="tool" data-name="timestamp converter epoch unix date time">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Timestamp Converter</span><span class="tdesc">Turn Unix timestamps into readable dates and back again.</span></button>
+<div class="toolbody">
+<div class="msg">Right now: <b id="tsNow">—</b> (Unix seconds)</div>
+<div class="row"><div><label>Unix timestamp (seconds)</label><input type="number" id="tsEpoch" placeholder="1767225600"></div>
+<div><label>Date &amp; time</label><input type="text" id="tsDate" placeholder="2026-01-01 00:00:00"></div></div>
+<button class="btn" onclick="tsToDate()">Timestamp → date</button>
+<button class="btn2" onclick="tsToEpoch()">Date → timestamp</button>
+<div class="out" id="tsOut"></div>
+</div></div>
+
+<div class="tool" data-name="jwt decoder token json web token inspect header payload">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">JWT Decoder</span><span class="tdesc">Peek inside a JSON Web Token — header, payload and expiry, decoded locally.</span></button>
+<div class="toolbody">
+<label>Token</label><textarea id="jwtIn" placeholder="eyJhbGciOi…"></textarea>
+<button class="btn" onclick="jwtDecode()">Decode</button>
+<div class="out" id="jwtOut"></div>
+<div class="msg" id="jwtMsg"></div>
+</div></div>
+
+<div class="tool" data-name="regex tester regular expression pattern match test">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Regex Tester</span><span class="tdesc">Test a regular expression against sample text and see every match.</span></button>
+<div class="toolbody">
+<div class="row"><div><label>Pattern</label><input type="text" id="rxPattern" placeholder="\d{3}-\d{4}"></div>
+<div><label>Flags</label><input type="text" id="rxFlags" value="g"></div></div>
+<label>Test text</label><textarea id="rxText" placeholder="Call 555-1234 or 555-9876 today"></textarea>
+<button class="btn" onclick="regexTest()">Find matches</button>
+<div class="out" id="rxOut"></div>
+<div class="msg" id="rxMsg"></div>
+</div></div>
+
+</div></section>
+
+<!-- ================= DATA ================= -->
+<section class="cat" id="cat-data"><h2>Data tools</h2><p class="note">Move data between spreadsheets and code without the headache.</p>
+<div class="grid">
+
+<div class="tool" data-name="csv to json convert spreadsheet data">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">CSV to JSON</span><span class="tdesc">Turn spreadsheet rows into a JSON array, using the first row as names.</span></button>
+<div class="toolbody">
+<label>CSV</label><textarea id="c2jIn" placeholder="name,city&#10;Sam,Toronto&#10;Priya,Guelph"></textarea>
+<button class="btn" onclick="csvToJson()">Convert</button>
+<button class="btn2" onclick="copyOut('c2jOut')">Copy JSON</button>
+<div class="out" id="c2jOut"></div>
+<div class="msg" id="c2jMsg"></div>
+</div></div>
+
+<div class="tool" data-name="json to csv convert download spreadsheet excel">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">JSON to CSV</span><span class="tdesc">Turn a JSON array of objects into a CSV file you can open in Excel.</span></button>
+<div class="toolbody">
+<label>JSON array</label><textarea id="j2cIn" placeholder='[{"name":"Sam","city":"Toronto"}]'></textarea>
+<button class="btn" onclick="jsonToCsv()">Convert &amp; download CSV</button>
+<div class="out" id="j2cOut"></div>
+<div class="msg" id="j2cMsg"></div>
+</div></div>
+
+<div class="tool" data-name="csv column extractor pick one column list values">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">CSV Column Extractor</span><span class="tdesc">Pull a single column out of CSV data as a clean list.</span></button>
+<div class="toolbody">
+<label>CSV</label><textarea id="cceIn" placeholder="name,city&#10;Sam,Toronto&#10;Priya,Guelph"></textarea>
+<div class="row"><div><label>Column name or number</label><input type="text" id="cceCol" placeholder="city"></div>
+<div><label>Skip the header row?</label><select id="cceHead"><option value="1">Yes</option><option value="0">No</option></select></div></div>
+<button class="btn" onclick="csvColumn()">Extract column</button>
+<button class="btn2" onclick="copyOut('cceOut')">Copy list</button>
+<div class="out" id="cceOut"></div>
+<div class="msg" id="cceMsg"></div>
+</div></div>
+
+</div></section>
+
+<!-- ================= DESIGN ================= -->
+<section class="cat" id="cat-design"><h2>Design tools</h2><p class="note">Colours, contrast and CSS building blocks for websites and documents.</p>
+<div class="grid">
+
+<div class="tool" data-name="color colour converter hex rgb hsl picker">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Colour Converter</span><span class="tdesc">Pick a colour and see its HEX, RGB and HSL values.</span></button>
+<div class="toolbody">
+<label>Pick a colour</label><input type="color" id="colPick" value="#d80621">
+<div class="swatch" id="colSwatch" style="background:#d80621"></div>
+<div class="out" id="colOut"></div>
+<button class="btn" onclick="copyOut('colOut')">Copy values</button>
+</div></div>
+
+<div class="tool" data-name="contrast checker wcag accessibility text background ratio aa aaa">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Contrast Checker</span><span class="tdesc">Check whether text is readable on its background — WCAG AA and AAA.</span></button>
+<div class="toolbody">
+<div class="row"><div><label>Text colour</label><input type="color" id="ctText" value="#14213d"></div>
+<div><label>Background colour</label><input type="color" id="ctBg" value="#ffffff"></div></div>
+<div class="swatch" id="ctPrev" style="background:#fff;color:#14213d;display:flex;align-items:center;justify-content:center;font-weight:800">Sample text — the quick brown fox</div>
+<div class="out" id="ctOut"></div>
+</div></div>
+
+<div class="tool" data-name="css gradient generator background linear colours">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">CSS Gradient Generator</span><span class="tdesc">Blend two colours into a gradient and copy the ready CSS.</span></button>
+<div class="toolbody">
+<div class="row"><div><label>Colour 1</label><input type="color" id="grA" value="#d80621"></div>
+<div><label>Colour 2</label><input type="color" id="grB" value="#14213d"></div>
+<div><label>Direction</label><select id="grDir"><option value="90deg">Left → right</option><option value="180deg">Top → bottom</option><option value="45deg">Diagonal ↗</option><option value="135deg">Diagonal ↘</option></select></div></div>
+<div class="swatch" id="grPrev" style="height:90px"></div>
+<div class="out" id="grOut"></div>
+<button class="btn" onclick="copyOut('grOut')">Copy CSS</button>
+</div></div>
+
+<div class="tool" data-name="colour palette generator harmony complementary analogous triadic shades scheme">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Palette Generator</span><span class="tdesc">Start from one colour and get matching sets — complementary, analogous, triadic and shades.</span></button>
+<div class="toolbody">
+<label>Base colour</label><input type="color" id="palBase" value="#d80621">
+<div id="palOut"></div>
+<div class="out" id="palHex"></div>
+</div></div>
+
+<div class="tool" data-name="css box shadow generator shadow effect code">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">CSS Box Shadow Generator</span><span class="tdesc">Slide until the shadow looks right, then copy the CSS.</span></button>
+<div class="toolbody">
+<div class="swatch" id="bsPrev" style="background:#fff;height:110px;margin:26px 12px"></div>
+<label>Right ↔ left <span id="bsXVal">8</span>px</label><input type="range" id="bsX" min="-40" max="40" value="8">
+<label>Down ↔ up <span id="bsYVal">12</span>px</label><input type="range" id="bsY" min="-40" max="40" value="12">
+<label>Blur <span id="bsBVal">24</span>px</label><input type="range" id="bsB" min="0" max="80" value="24">
+<label>Spread <span id="bsSVal">0</span>px</label><input type="range" id="bsS" min="-20" max="40" value="0">
+<label>Shadow colour</label><input type="color" id="bsCol" value="#14213d">
+<div class="out" id="bsOut"></div>
+<button class="btn" onclick="copyOut('bsOut')">Copy CSS</button>
+</div></div>
+
+</div></section>
+
+<!-- ================= UTILITIES ================= -->
+<section class="cat" id="cat-util"><h2>Utilities</h2><p class="note">Handy everyday calculators and generators.</p>
+<div class="grid">
+
+<div class="tool" data-name="qr code generator link wifi text barcode scan">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">QR Code Generator</span><span class="tdesc">Make a QR code for a link, Wi-Fi password or any text — free, never expires.</span></button>
+<div class="toolbody">
+<label>Text or link</label><input type="text" id="qrText" placeholder="https://example.ca">
+<div class="row"><div><label>Size</label><select id="qrSize"><option value="256">256 px</option><option value="512">512 px</option><option value="1024">1024 px</option></select></div>
+<div><label>Colour</label><input type="color" id="qrCol" value="#14213d"></div></div>
+<button class="btn" onclick="qrGen()">Generate QR code</button>
+<div id="qrOut"></div>
+<div class="msg" id="qrMsg"></div>
+</div></div>
+
+<div class="tool" data-name="password generator strong random secure create">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Password Generator</span><span class="tdesc">Strong random passwords, made on your device and never sent anywhere.</span></button>
+<div class="toolbody">
+<label>Length <span id="pwLenVal">16</span></label><input type="range" id="pwLen" min="8" max="64" value="16">
+<label class="chk"><input type="checkbox" id="pwUpper" checked> ABC uppercase</label>
+<label class="chk"><input type="checkbox" id="pwLower" checked> abc lowercase</label>
+<label class="chk"><input type="checkbox" id="pwNums" checked> 123 numbers</label>
+<label class="chk"><input type="checkbox" id="pwSym" checked> #$&amp; symbols</label>
+<button class="btn" onclick="pwGen()">Generate password</button>
+<button class="btn2" onclick="copyOut('pwOut')">Copy</button>
+<div class="out" id="pwOut"></div>
+</div></div>
+
+<div class="tool" data-name="age calculator birthday years months days old born">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Age Calculator</span><span class="tdesc">Exact age in years, months and days — plus the next birthday countdown.</span></button>
+<div class="toolbody">
+<label>Date of birth</label><input type="date" id="ageDob">
+<button class="btn" onclick="ageCalc()">Calculate age</button>
+<div class="out" id="ageOut"></div>
+</div></div>
+
+<div class="tool" data-name="unit converter length weight temperature volume speed data metric imperial">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Unit Converter</span><span class="tdesc">Length, weight, temperature, volume, speed and data — metric and imperial.</span></button>
+<div class="toolbody">
+<label>Category</label><select id="ucCat" onchange="ucFill()"></select>
+<div class="row"><div><label>Amount</label><input type="number" id="ucAmt" value="1"></div>
+<div><label>From</label><select id="ucFrom"></select></div>
+<div><label>To</label><select id="ucTo"></select></div></div>
+<button class="btn" onclick="ucConvert()">Convert</button>
+<div class="out" id="ucOut"></div>
+</div></div>
+
+<div class="tool" data-name="percentage calculator percent of change increase decrease">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Percentage Calculator</span><span class="tdesc">Three everyday questions: percent of, what percent, and percent change.</span></button>
+<div class="toolbody">
+<div class="row"><div><label>What is</label><input type="number" id="pcA" placeholder="15"></div>
+<div><label>% of</label><input type="number" id="pcB" placeholder="200"></div></div>
+<button class="btn2" onclick="pct(1)">Answer</button><span class="msg" id="pcOut1"></span>
+<div class="row"><div><label>Value</label><input type="number" id="pcC" placeholder="30"></div>
+<div><label>is what % of</label><input type="number" id="pcD" placeholder="200"></div></div>
+<button class="btn2" onclick="pct(2)">Answer</button><span class="msg" id="pcOut2"></span>
+<div class="row"><div><label>Change from</label><input type="number" id="pcE" placeholder="150"></div>
+<div><label>to</label><input type="number" id="pcF" placeholder="200"></div></div>
+<button class="btn2" onclick="pct(3)">Answer</button><span class="msg" id="pcOut3"></span>
+</div></div>
+
+<div class="tool" data-name="aspect ratio calculator dimensions screen video resize 16 9">
+<button class="toolhead" onclick="toggleTool(this)"><span class="chev">▾</span><span class="tname">Aspect Ratio Calculator</span><span class="tdesc">Get the ratio of any width × height, and resize without stretching.</span></button>
+<div class="toolbody">
+<div class="row"><div><label>Width</label><input type="number" id="arW" value="1920"></div>
+<div><label>Height</label><input type="number" id="arH" value="1080"></div></div>
+<button class="btn" onclick="aspectCalc()">Get ratio</button>
+<div class="out" id="arOut"></div>
+<div class="row"><div><label>New width</label><input type="number" id="arNW" placeholder="1280"></div>
+<div><label>New height (auto)</label><input type="number" id="arNH" readonly></div></div>
+</div></div>
+
+</div></section>
+
+</div>
+
+<footer><div class="foot">Maple Toolkit — free tools for everyday life in Canada. Every tool on this page runs in your browser: your files and text are never uploaded or stored. <a href="index.html">Back to the homepage</a>.</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+function toggleTool(btn){
+  const t = btn.closest('.tool');
+  const wasOpen = t.classList.contains('open');
+  document.querySelectorAll('.tool.open').forEach(x => x.classList.remove('open'));
+  if(!wasOpen) t.classList.add('open');
+}
+$('toolSearch').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  let any = false;
+  document.querySelectorAll('.tool').forEach(t => {
+    const hit = !q || t.dataset.name.includes(q) || t.querySelector('.tname').textContent.toLowerCase().includes(q);
+    t.classList.toggle('hidden', !hit);
+    if(hit) any = true;
+  });
+  document.querySelectorAll('section.cat').forEach(s => {
+    const vis = s.querySelectorAll('.tool:not(.hidden)').length;
+    s.classList.toggle('hidden', vis === 0);
+  });
+  $('noResults').style.display = any ? 'none' : 'block';
+});
+function msg(id, text, ok){
+  const el = $(id); if(!el) return;
+  el.textContent = text || '';
+  el.className = 'msg ' + (text ? (ok ? 'ok' : 'err') : '');
+}
+function copyOut(id){
+  const el = $(id);
+  const v = el.value !== undefined && el.tagName !== 'DIV' ? el.value : el.textContent;
+  if(!v) return;
+  navigator.clipboard.writeText(v).then(() => {
+    const prev = el.tagName === 'DIV' ? null : null;
+    alert('Copied to clipboard.');
+  }).catch(() => { if(el.select) el.select(); });
+}
+function download(blob, name){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function fmtBytes(n){
+  if(n < 1024) return n + ' B';
+  if(n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+  return (n / 1048576).toFixed(2) + ' MB';
+}
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ---------- shared image loader ---------- */
+function loadImageFile(file){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => res({ img, url });
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('That file could not be read as an image.')); };
+    img.src = url;
+  });
+}
+function canvasToBlobP(canvas, type, q){
+  return new Promise(res => canvas.toBlob(res, type, q));
+}
+function drawToCanvas(img, w, h, draw){
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const ctx = c.getContext('2d');
+  if(draw) draw(ctx, w, h); else ctx.drawImage(img, 0, 0, w, h);
+  return c;
+}
+function extFor(type){ return type === 'image/jpeg' ? 'jpg' : type === 'image/webp' ? 'webp' : 'png'; }
+function baseName(file){ return (file.name || 'file').replace(/\.[^.]+$/, ''); }
+
+/* ================= TEXT TOOLS ================= */
+$('wcText').addEventListener('input', () => {
+  const t = $('wcText').value;
+  const words = (t.match(/\S+/g) || []).length;
+  $('wcWords').textContent = words;
+  $('wcChars').textContent = t.length;
+  $('wcNoSpace').textContent = t.replace(/\s/g, '').length;
+  $('wcSent').textContent = t.trim() ? (t.split(/[.!?]+/).filter(s => s.trim()).length) : 0;
+  $('wcPara').textContent = t.trim() ? t.split(/\n\s*\n/).filter(s => s.trim()).length : 0;
+  const mins = words / 200;
+  $('wcRead').textContent = words === 0 ? '0 min' : mins < 1 ? '<1 min' : mins.toFixed(1) + ' min';
+});
+function caseConvert(kind){
+  const el = $('ccText');
+  let t = el.value;
+  if(kind === 'upper') t = t.toUpperCase();
+  else if(kind === 'lower') t = t.toLowerCase();
+  else if(kind === 'title') t = t.toLowerCase().replace(/\w\S*/g, w => w.charAt(0).toUpperCase() + w.slice(1));
+  else if(kind === 'sentence') t = t.toLowerCase().replace(/(^\s*[a-z])|([.!?]\s*[a-z])/g, m => m.toUpperCase());
+  else if(kind === 'camel'){
+    const parts = t.split(/[^a-zA-Z0-9]+/).filter(Boolean);
+    t = parts.map((w, i) => i === 0 ? w.charAt(0).toLowerCase() + w.slice(1) : w.charAt(0).toUpperCase() + w.slice(1)).join('');
+  }
+  else if(kind === 'snake') t = t.trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+  el.value = t;
+}
+$('slugIn').addEventListener('input', () => {
+  $('slugOut').value = $('slugIn').value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+});
+function findReplace(){
+  const find = $('frFind').value;
+  if(!find){ msg('frMsg', 'Type something in the Find box first.'); return; }
+  const t = $('frText').value;
+  let count = 0, out;
+  if($('frCase').checked){ count = t.split(find).length - 1; out = t.split(find).join($('frRepl').value); }
+  else{
+    const re = new RegExp(find.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+    count = (t.match(re) || []).length;
+    out = t.replace(re, $('frRepl').value);
+  }
+  $('frText').value = out;
+  msg('frMsg', count + ' replacement' + (count === 1 ? '' : 's') + ' made.', true);
+}
+function sortLines(){
+  let lines = $('slText').value.split('\n');
+  const before = lines.length;
+  if($('slTrim').checked) lines = lines.map(l => l.trim());
+  if($('slBlank').checked) lines = lines.filter(l => l !== '');
+  if($('slDedup').checked) lines = [...new Set(lines)];
+  if($('slSort').checked) lines.sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
+  $('slText').value = lines.join('\n');
+  msg('slMsg', before + ' lines → ' + lines.length + ' lines.', true);
+}
+const LOREM_WORDS = 'lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum'.split(' ');
+function loremGen(){
+  const n = Math.min(20, Math.max(1, parseInt($('liCount').value) || 3));
+  const paras = [];
+  for(let p = 0; p < n; p++){
+    const sents = [];
+    const ns = 3 + Math.floor(Math.random() * 3);
+    for(let s = 0; s < ns; s++){
+      const nw = 8 + Math.floor(Math.random() * 7);
+      const words = [];
+      for(let w = 0; w < nw; w++) words.push(LOREM_WORDS[Math.floor(Math.random() * LOREM_WORDS.length)]);
+      let sent = words.join(' ');
+      sent = sent.charAt(0).toUpperCase() + sent.slice(1) + '.';
+      sents.push(sent);
+    }
+    paras.push(sents.join(' '));
+  }
+  if($('liClassic').value === '1') paras[0] = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. ' + paras[0];
+  $('liOut').textContent = paras.join('\n\n');
+}
+function textDiff(){
+  const A = $('diffA').value.split('\n');
+  const B = $('diffB').value.split('\n');
+  let out = [];
+  if(A.length * B.length <= 1000000){
+    const dp = Array.from({ length: A.length + 1 }, () => new Uint32Array(B.length + 1));
+    for(let i = A.length - 1; i >= 0; i--) for(let j = B.length - 1; j >= 0; j--)
+      dp[i][j] = A[i] === B[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    let i = 0, j = 0;
+    while(i < A.length && j < B.length){
+      if(A[i] === B[j]){ out.push('   ' + A[i]); i++; j++; }
+      else if(dp[i + 1][j] >= dp[i][j + 1]){ out.push('-  ' + A[i]); i++; }
+      else { out.push('+  ' + B[j]); j++; }
+    }
+    while(i < A.length) out.push('-  ' + A[i++]);
+    while(j < B.length) out.push('+  ' + B[j++]);
+  } else {
+    const setB = new Set(B), setA = new Set(A);
+    A.forEach(l => { if(!setB.has(l)) out.push('-  ' + l); });
+    B.forEach(l => { if(!setA.has(l)) out.push('+  ' + l); });
+    out.unshift('(Large text — showing only the lines that differ.)');
+  }
+  const added = out.filter(l => l.startsWith('+')).length;
+  const removed = out.filter(l => l.startsWith('-')).length;
+  $('diffOut').textContent = added + ' line(s) added, ' + removed + ' line(s) removed.\n\n' + out.join('\n');
+}
+
+/* ================= DEVELOPER TOOLS ================= */
+function jsonFmt(min){
+  try{
+    const obj = JSON.parse($('jsonIn').value);
+    $('jsonIn').value = min ? JSON.stringify(obj) : JSON.stringify(obj, null, 2);
+    msg('jsonMsg', 'Valid JSON ✓', true);
+  }catch(e){ msg('jsonMsg', 'Invalid JSON: ' + e.message); }
+}
+function b64(enc){
+  try{
+    if(enc){
+      const bytes = new TextEncoder().encode($('b64In').value);
+      let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b));
+      $('b64Out').value = btoa(bin);
+    } else {
+      const bin = atob($('b64In').value.trim());
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      $('b64Out').value = new TextDecoder().decode(bytes);
+    }
+    msg('b64Msg', '', true);
+  }catch(e){ msg('b64Msg', 'That did not work — check the input is valid ' + (enc ? 'text.' : 'Base64.')); }
+}
+function urlEnc(enc){
+  try{
+    $('urlOut').value = enc ? encodeURIComponent($('urlIn').value) : decodeURIComponent($('urlIn').value);
+    msg('urlMsg', '', true);
+  }catch(e){ msg('urlMsg', 'That did not work — the input may not be valid encoded text.'); }
+}
+function uuidGen(){
+  const n = parseInt($('uuidCount').value);
+  const up = $('uuidCase').value === 'u';
+  const list = [];
+  for(let i = 0; i < n; i++){
+    let u;
+    if(crypto.randomUUID) u = crypto.randomUUID();
+    else{
+      const b = crypto.getRandomValues(new Uint8Array(16));
+      b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
+      const h = [...b].map(x => x.toString(16).padStart(2, '0')).join('');
+      u = h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20);
+    }
+    list.push(up ? u.toUpperCase() : u);
+  }
+  $('uuidOut').textContent = list.join('\n');
+}
+async function hashGen(){
+  const data = new TextEncoder().encode($('hashIn').value);
+  const lines = [];
+  for(const algo of ['SHA-1', 'SHA-256', 'SHA-384', 'SHA-512']){
+    const buf = await crypto.subtle.digest(algo, data);
+    lines.push(algo + ':\n' + [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join(''));
+  }
+  $('hashOut').textContent = lines.join('\n\n');
+}
+setInterval(() => { const el = $('tsNow'); if(el) el.textContent = Math.floor(Date.now() / 1000); }, 1000);
+function relTime(d){
+  const secs = Math.round((d - new Date()) / 1000);
+  const abs = Math.abs(secs);
+  const unit = abs < 60 ? 'second' : abs < 3600 ? 'minute' : abs < 86400 ? 'hour' : abs < 2592000 ? 'day' : abs < 31557600 ? 'month' : 'year';
+  const div = { second: 1, minute: 60, hour: 3600, day: 86400, month: 2592000, year: 31557600 }[unit];
+  const v = Math.round(abs / div);
+  return (secs >= 0 ? 'in ' : '') + v + ' ' + unit + (v === 1 ? '' : 's') + (secs >= 0 ? '' : ' ago');
+}
+function tsToDate(){
+  let v = Number($('tsEpoch').value);
+  if(!v){ $('tsOut').textContent = 'Enter a timestamp first.'; return; }
+  if(v > 1e12) v = Math.floor(v / 1000);
+  const d = new Date(v * 1000);
+  $('tsOut').textContent = 'Your time:  ' + d.toLocaleString('en-CA') + '\nUTC:        ' + d.toISOString().replace('T', ' ').replace('.000Z', ' UTC') + '\nThat is ' + relTime(d) + '.';
+}
+function tsToEpoch(){
+  const ms = Date.parse($('tsDate').value.replace(' ', 'T'));
+  if(isNaN(ms)){ $('tsOut').textContent = 'That date could not be read — try 2026-01-01 00:00:00.'; return; }
+  $('tsOut').textContent = 'Unix timestamp (seconds): ' + Math.floor(ms / 1000) + '\nUnix timestamp (milliseconds): ' + ms;
+}
+function jwtDecode(){
+  try{
+    const parts = $('jwtIn').value.trim().split('.');
+    if(parts.length < 2) throw new Error('A JWT has at least two parts separated by dots.');
+    const dec = p => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(p.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
+    const header = dec(parts[0]), payload = dec(parts[1]);
+    let out = 'HEADER:\n' + JSON.stringify(header, null, 2) + '\n\nPAYLOAD:\n' + JSON.stringify(payload, null, 2);
+    if(payload.exp){
+      const d = new Date(payload.exp * 1000);
+      out += '\n\nExpires: ' + d.toLocaleString('en-CA') + (d < new Date() ? ' (already expired)' : ' (still valid by date)');
+    }
+    $('jwtOut').textContent = out;
+    msg('jwtMsg', '', true);
+  }catch(e){ $('jwtOut').textContent = ''; msg('jwtMsg', 'Could not decode that token: ' + e.message); }
+}
+function regexTest(){
+  try{
+    let flags = $('rxFlags').value || 'g';
+    if(!flags.includes('g')) flags += 'g';
+    const re = new RegExp($('rxPattern').value, flags);
+    const text = $('rxText').value;
+    const matches = [];
+    let m, guard = 0;
+    while((m = re.exec(text)) !== null && guard++ < 500){
+      matches.push('“' + m[0] + '” at position ' + m.index);
+      if(m[0] === '') re.lastIndex++;
+      if(matches.length >= 100) break;
+    }
+    $('rxOut').textContent = matches.length ? matches.length + ' match(es):\n' + matches.join('\n') : 'No matches found.';
+    msg('rxMsg', '', true);
+  }catch(e){ $('rxOut').textContent = ''; msg('rxMsg', 'Invalid pattern: ' + e.message); }
+}
+
+/* ================= DATA TOOLS ================= */
+function parseCSVText(text){
+  const rows = []; let row = [], field = '', inQ = false;
+  const s = String(text).replace(/\r\n/g, '\n');
+  for(let i = 0; i < s.length; i++){
+    const ch = s[i];
+    if(inQ){
+      if(ch === '"'){ if(s[i + 1] === '"'){ field += '"'; i++; } else inQ = false; }
+      else field += ch;
+    } else if(ch === '"') inQ = true;
+    else if(ch === ','){ row.push(field); field = ''; }
+    else if(ch === '\n'){ row.push(field); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if(field.length || row.length){ row.push(field); rows.push(row); }
+  return rows.filter(r => r.some(c => String(c).trim() !== ''));
+}
+function csvToJson(){
+  try{
+    const rows = parseCSVText($('c2jIn').value);
+    if(rows.length < 2) throw new Error('Needs a header row plus at least one data row.');
+    const heads = rows[0].map(h => h.trim());
+    const objs = rows.slice(1).map(r => { const o = {}; heads.forEach((h, i) => o[h] = r[i] !== undefined ? r[i] : ''); return o; });
+    $('c2jOut').textContent = JSON.stringify(objs, null, 2);
+    msg('c2jMsg', objs.length + ' rows converted.', true);
+  }catch(e){ msg('c2jMsg', e.message); }
+}
+function csvEscape(v){
+  const s = v === null || v === undefined ? '' : String(v);
+  return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function jsonToCsv(){
+  try{
+    const data = JSON.parse($('j2cIn').value);
+    if(!Array.isArray(data) || !data.length) throw new Error('Needs a JSON array with at least one item.');
+    let csv;
+    if(typeof data[0] === 'object' && data[0] !== null && !Array.isArray(data[0])){
+      const heads = [];
+      data.forEach(o => Object.keys(o).forEach(k => { if(!heads.includes(k)) heads.push(k); }));
+      csv = heads.join(',') + '\n' + data.map(o => heads.map(h => csvEscape(o[h])).join(',')).join('\n');
+    } else if(Array.isArray(data[0])){
+      csv = data.map(r => r.map(csvEscape).join(',')).join('\n');
+    } else {
+      csv = data.map(csvEscape).join('\n');
+    }
+    $('j2cOut').textContent = csv;
+    download(new Blob([csv], { type: 'text/csv' }), 'converted.csv');
+    msg('j2cMsg', 'Converted and downloaded.', true);
+  }catch(e){ msg('j2cMsg', e.message); }
+}
+function csvColumn(){
+  try{
+    const rows = parseCSVText($('cceIn').value);
+    if(!rows.length) throw new Error('Paste some CSV first.');
+    const want = $('cceCol').value.trim();
+    if(!want) throw new Error('Name a column (its header name or a number starting at 1).');
+    let idx;
+    if(/^\d+$/.test(want)) idx = parseInt(want) - 1;
+    else{
+      idx = rows[0].findIndex(h => h.trim().toLowerCase() === want.toLowerCase());
+      if(idx < 0) throw new Error('No column named “' + want + '” in the header row.');
+    }
+    const start = $('cceHead').value === '1' ? 1 : 0;
+    const vals = rows.slice(start).map(r => r[idx] !== undefined ? r[idx] : '');
+    $('cceOut').textContent = vals.join('\n');
+    msg('cceMsg', vals.length + ' values extracted.', true);
+  }catch(e){ msg('cceMsg', e.message); }
+}
+
+/* ================= DESIGN TOOLS ================= */
+function hexToRgb(hex){
+  const h = hex.replace('#', '');
+  return { r: parseInt(h.slice(0, 2), 16), g: parseInt(h.slice(2, 4), 16), b: parseInt(h.slice(4, 6), 16) };
+}
+function rgbToHsl(r, g, b){
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  let h = 0, s = 0; const l = (max + min) / 2;
+  if(max !== min){
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    if(max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+    else if(max === g) h = ((b - r) / d + 2) * 60;
+    else h = ((r - g) / d + 4) * 60;
+  }
+  return { h: Math.round(h), s: Math.round(s * 100), l: Math.round(l * 100) };
+}
+function hslToHex(h, s, l){
+  s /= 100; l /= 100;
+  const k = n => (n + h / 30) % 12;
+  const a = s * Math.min(l, 1 - l);
+  const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  const to = x => Math.round(x * 255).toString(16).padStart(2, '0');
+  return ('#' + to(f(0)) + to(f(8)) + to(f(4))).toUpperCase();
+}
+function colUpdate(){
+  const hex = $('colPick').value.toUpperCase();
+  const { r, g, b } = hexToRgb(hex);
+  const hsl = rgbToHsl(r, g, b);
+  $('colSwatch').style.background = hex;
+  $('colOut').textContent = 'HEX  ' + hex + '\nRGB  rgb(' + r + ', ' + g + ', ' + b + ')\nHSL  hsl(' + hsl.h + ', ' + hsl.s + '%, ' + hsl.l + '%)';
+}
+$('colPick').addEventListener('input', colUpdate); colUpdate();
+function relLum(hex){
+  const { r, g, b } = hexToRgb(hex);
+  const f = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+}
+function ctUpdate(){
+  const t = $('ctText').value, bg = $('ctBg').value;
+  const prev = $('ctPrev');
+  prev.style.color = t; prev.style.background = bg;
+  const ratio = (Math.max(relLum(t), relLum(bg)) + 0.05) / (Math.min(relLum(t), relLum(bg)) + 0.05);
+  const mark = (cond) => cond ? '✓ pass' : '✗ fail';
+  $('ctOut').textContent = 'Contrast ratio: ' + ratio.toFixed(2) + ' : 1\nNormal text (under 18pt):  AA ' + mark(ratio >= 4.5) + ' · AAA ' + mark(ratio >= 7) + '\nLarge text (18pt+ or bold 14pt+):  AA ' + mark(ratio >= 3) + ' · AAA ' + mark(ratio >= 4.5);
+}
+$('ctText').addEventListener('input', ctUpdate);
+$('ctBg').addEventListener('input', ctUpdate); ctUpdate();
+function grUpdate(){
+  const css = 'linear-gradient(' + $('grDir').value + ', ' + $('grA').value + ', ' + $('grB').value + ')';
+  $('grPrev').style.background = css;
+  $('grOut').textContent = 'background: ' + css + ';';
+}
+['grA', 'grB', 'grDir'].forEach(id => $(id).addEventListener('input', grUpdate)); grUpdate();
+function palUpdate(){
+  const { r, g, b } = hexToRgb($('palBase').value);
+  const hsl = rgbToHsl(r, g, b);
+  const groups = [
+    ['Complementary', [hsl.h, (hsl.h + 180) % 360]],
+    ['Analogous', [(hsl.h + 330) % 360, hsl.h, (hsl.h + 30) % 360]],
+    ['Triadic', [hsl.h, (hsl.h + 120) % 360, (hsl.h + 240) % 360]],
+    ['Shades', null],
+  ];
+  let html = '', hexLines = [];
+  for(const [name, hues] of groups){
+    let cols;
+    if(hues) cols = hues.map(h => hslToHex(h, hsl.s, hsl.l));
+    else cols = [25, 40, 55, 70, 85].map(l => hslToHex(hsl.h, hsl.s, l));
+    hexLines.push(name + ': ' + cols.join('  '));
+    html += '<label>' + name + '</label><div style="display:flex;gap:8px;flex-wrap:wrap">' +
+      cols.map(c => '<div style="flex:1;min-width:70px"><div style="height:52px;border-radius:10px;border:1px solid var(--line);background:' + c + '"></div><div style="font-size:13px;text-align:center;margin-top:3px">' + c + '</div></div>').join('') + '</div>';
+  }
+  $('palOut').innerHTML = html;
+  $('palHex').textContent = hexLines.join('\n');
+}
+$('palBase').addEventListener('input', palUpdate); palUpdate();
+function bsUpdate(){
+  const x = $('bsX').value, y = $('bsY').value, bl = $('bsB').value, sp = $('bsS').value, col = $('bsCol').value;
+  $('bsXVal').textContent = x; $('bsYVal').textContent = y; $('bsBVal').textContent = bl; $('bsSVal').textContent = sp;
+  const css = x + 'px ' + y + 'px ' + bl + 'px ' + sp + 'px ' + col;
+  $('bsPrev').style.boxShadow = css;
+  $('bsOut').textContent = 'box-shadow: ' + css + ';';
+}
+['bsX', 'bsY', 'bsB', 'bsS', 'bsCol'].forEach(id => $(id).addEventListener('input', bsUpdate)); bsUpdate();
+
+/* ================= UTILITY TOOLS ================= */
+function qrGen(){
+  const text = $('qrText').value.trim();
+  if(!text){ msg('qrMsg', 'Type the text or link for the QR code first.'); return; }
+  if(typeof QRCode === 'undefined'){ msg('qrMsg', 'The QR library did not load — check your connection and try again.'); return; }
+  QRCode.toDataURL(text, { width: parseInt($('qrSize').value), margin: 2, color: { dark: $('qrCol').value, light: '#ffffff' } }, (err, url) => {
+    if(err){ msg('qrMsg', 'That text is too long for one QR code.'); return; }
+    $('qrOut').innerHTML = '<img class="prev" src="' + url + '" alt="QR code" style="max-width:280px"><br><a class="btn" href="' + url + '" download="qr-code.png">Download PNG</a>';
+    msg('qrMsg', '', true);
+  });
+}
+$('pwLen').addEventListener('input', () => $('pwLenVal').textContent = $('pwLen').value);
+function pwGen(){
+  let chars = '';
+  if($('pwUpper').checked) chars += 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+  if($('pwLower').checked) chars += 'abcdefghjkmnpqrstuvwxyz';
+  if($('pwNums').checked) chars += '23456789';
+  if($('pwSym').checked) chars += '!@#$%^&*()-_=+';
+  if(!chars){ $('pwOut').textContent = 'Tick at least one character set.'; return; }
+  const len = parseInt($('pwLen').value);
+  const buf = crypto.getRandomValues(new Uint32Array(len));
+  let pw = '';
+  for(let i = 0; i < len; i++) pw += chars[buf[i] % chars.length];
+  $('pwOut').textContent = pw;
+}
+function ageCalc(){
+  const v = $('ageDob').value;
+  if(!v){ $('ageOut').textContent = 'Pick a date of birth first.'; return; }
+  const dob = new Date(v + 'T00:00:00'), now = new Date();
+  if(dob > now){ $('ageOut').textContent = 'That date is in the future.'; return; }
+  let years = now.getFullYear() - dob.getFullYear();
+  let months = now.getMonth() - dob.getMonth();
+  let days = now.getDate() - dob.getDate();
+  if(days < 0){ months--; days += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+  if(months < 0){ years--; months += 12; }
+  const totalDays = Math.floor((now - dob) / 86400000);
+  let next = new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
+  if(next < new Date(now.getFullYear(), now.getMonth(), now.getDate())) next = new Date(now.getFullYear() + 1, dob.getMonth(), dob.getDate());
+  const until = Math.round((next - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+  $('ageOut').textContent = 'Age: ' + years + ' years, ' + months + ' months, ' + days + ' days\nTotal days lived: ' + totalDays.toLocaleString('en-CA') + '\nNext birthday: ' + next.toLocaleDateString('en-CA', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) + (until === 0 ? ' — that is today. Happy birthday!' : ' (' + until + ' days to go)');
+}
+const UC = {
+  'Length': { base: 'metres', units: { 'Millimetres': 0.001, 'Centimetres': 0.01, 'Metres': 1, 'Kilometres': 1000, 'Inches': 0.0254, 'Feet': 0.3048, 'Yards': 0.9144, 'Miles': 1609.344 } },
+  'Weight': { base: 'grams', units: { 'Grams': 1, 'Kilograms': 1000, 'Tonnes': 1000000, 'Ounces': 28.3495, 'Pounds': 453.592 } },
+  'Volume': { base: 'litres', units: { 'Millilitres': 0.001, 'Litres': 1, 'Teaspoons': 0.004929, 'Tablespoons': 0.014787, 'Fluid ounces': 0.029574, 'Cups': 0.236588, 'Pints': 0.473176, 'Gallons (US)': 3.78541 } },
+  'Speed': { base: 'km/h', units: { 'Kilometres/hour': 1, 'Miles/hour': 1.60934, 'Metres/second': 3.6, 'Knots': 1.852 } },
+  'Data': { base: 'bytes', units: { 'Bytes': 1, 'Kilobytes': 1024, 'Megabytes': 1048576, 'Gigabytes': 1073741824, 'Terabytes': 1099511627776 } },
+  'Temperature': { base: 'celsius', units: { 'Celsius °C': 'c', 'Fahrenheit °F': 'f', 'Kelvin K': 'k' } },
+};
+function ucFill(){
+  const cat = UC[$('ucCat').value];
+  const names = Object.keys(cat.units);
+  $('ucFrom').innerHTML = names.map(n => '<option>' + n + '</option>').join('');
+  $('ucTo').innerHTML = names.map((n, i) => '<option' + (i === 1 ? ' selected' : '') + '>' + n + '</option>').join('');
+}
+function ucConvert(){
+  const catName = $('ucCat').value, cat = UC[catName];
+  const amt = parseFloat($('ucAmt').value);
+  if(isNaN(amt)){ $('ucOut').textContent = 'Enter an amount first.'; return; }
+  const from = $('ucFrom').value, to = $('ucTo').value;
+  let result;
+  if(catName === 'Temperature'){
+    let c = amt;
+    if(cat.units[from] === 'f') c = (amt - 32) * 5 / 9;
+    if(cat.units[from] === 'k') c = amt - 273.15;
+    result = c;
+    if(cat.units[to] === 'f') result = c * 9 / 5 + 32;
+    if(cat.units[to] === 'k') result = c + 273.15;
+  } else {
+    result = amt * cat.units[from] / cat.units[to];
+  }
+  const nice = Math.abs(result) >= 1000 || (Math.abs(result) < 0.01 && result !== 0) ? result.toPrecision(6).replace(/\.?0+$/, '') : String(Math.round(result * 10000) / 10000);
+  $('ucOut').textContent = amt + ' ' + from + '  =  ' + nice + ' ' + to;
+}
+$('ucCat').innerHTML = Object.keys(UC).map(c => '<option>' + c + '</option>').join('');
+ucFill();
+function pct(n){
+  const v = id => parseFloat($(id).value);
+  if(n === 1){
+    const a = v('pcA'), b = v('pcB');
+    $('pcOut1').textContent = (isNaN(a) || isNaN(b)) ? ' — fill in both numbers' : ' = ' + (a * b / 100).toLocaleString('en-CA');
+  } else if(n === 2){
+    const c = v('pcC'), d = v('pcD');
+    $('pcOut2').textContent = (isNaN(c) || isNaN(d) || d === 0) ? ' — fill in both numbers' : ' = ' + (c / d * 100).toFixed(2).replace(/\.?0+$/, '') + '%';
+  } else {
+    const e = v('pcE'), f = v('pcF');
+    $('pcOut3').textContent = (isNaN(e) || isNaN(f) || e === 0) ? ' — fill in both numbers' : ' = ' + ((f - e) / Math.abs(e) * 100).toFixed(2).replace(/\.?0+$/, '') + '% ' + (f >= e ? 'increase' : 'decrease');
+  }
+}
+function gcd(a, b){ return b ? gcd(b, a % b) : a; }
+function aspectCalc(){
+  const w = parseInt($('arW').value), h = parseInt($('arH').value);
+  if(!w || !h){ $('arOut').textContent = 'Enter both a width and a height.'; return; }
+  const g = gcd(w, h);
+  const rw = w / g, rh = h / g;
+  const known = { '16:9': 'most screens & video', '4:3': 'older screens', '1:1': 'square — Instagram posts', '9:16': 'phone video — Reels, TikTok, Shorts', '3:2': 'classic photo', '21:9': 'ultrawide' };
+  const key = rw + ':' + rh;
+  $('arOut').textContent = w + ' × ' + h + '  →  ratio ' + key + (known[key] ? ' (' + known[key] + ')' : '');
+  aspectSync();
+}
+function aspectSync(){
+  const w = parseFloat($('arW').value), h = parseFloat($('arH').value), nw = parseFloat($('arNW').value);
+  if(w && h && nw) $('arNH').value = Math.round(nw * h / w);
+}
+$('arNW').addEventListener('input', aspectSync);
+
+/* ================= IMAGE TOOLS ================= */
+function resultBar(containerId, blob, name, note){
+  const url = URL.createObjectURL(blob);
+  $(containerId).innerHTML = (note ? '<div class="msg ok">' + esc(note) + '</div>' : '') +
+    '<img class="prev" src="' + url + '" alt="Result preview"><br>' +
+    '<a class="btn" href="' + url + '" download="' + esc(name) + '">Download (' + fmtBytes(blob.size) + ')</a>';
+}
+async function imgCompressKb(){
+  const file = $('kbFile').files[0];
+  if(!file){ msg('kbMsg', 'Choose an image first.'); return; }
+  const target = (parseFloat($('kbTarget').value) || 100) * 1024;
+  const type = $('kbFormat').value;
+  msg('kbMsg', 'Working…', true);
+  try{
+    const { img } = await loadImageFile(file);
+    let scale = 1, best = null;
+    for(let round = 0; round < 14 && !best; round++){
+      const w = Math.max(24, Math.round(img.naturalWidth * scale));
+      const h = Math.max(24, Math.round(img.naturalHeight * scale));
+      const c = drawToCanvas(img, w, h);
+      for(const q of [0.92, 0.85, 0.78, 0.7, 0.62, 0.54, 0.46, 0.38, 0.3, 0.22]){
+        const blob = await canvasToBlobP(c, type, q);
+        if(blob && blob.size <= target){ best = { blob, w, h, q }; break; }
+        if(q === 0.22) best = { blob, w, h, q, over: true };
+      }
+      if(best && !best.over) break;
+      if(best && best.over && round < 13){ best = null; scale *= 0.8; }
+    }
+    const note = 'Done — ' + fmtBytes(best.blob.size) + ' at ' + best.w + '×' + best.h + (best.over ? ' (the smallest we could reach; try a bigger target if the form allows)' : ' — inside your ' + (target / 1024) + ' KB target') + '. Original was ' + fmtBytes(file.size) + '.';
+    resultBar('kbOut', best.blob, baseName(file) + '-' + Math.round(target / 1024) + 'kb.' + extFor(type), note);
+    msg('kbMsg', '', true);
+  }catch(e){ msg('kbMsg', e.message); }
+}
+let RS = { w: 0, h: 0 };
+$('rsFile').addEventListener('change', async () => {
+  const file = $('rsFile').files[0];
+  if(!file) return;
+  const { img, url } = await loadImageFile(file);
+  RS = { w: img.naturalWidth, h: img.naturalHeight };
+  $('rsW').value = RS.w; $('rsH').value = RS.h; $('rsPct').value = '';
+  $('rsInfo').textContent = 'Original: ' + RS.w + ' × ' + RS.h + ' px, ' + fmtBytes(file.size);
+  URL.revokeObjectURL(url);
+});
+$('rsW').addEventListener('input', () => { if($('rsLock').checked && RS.w) $('rsH').value = Math.max(1, Math.round($('rsW').value * RS.h / RS.w)); $('rsPct').value = ''; });
+$('rsH').addEventListener('input', () => { if($('rsLock').checked && RS.h) $('rsW').value = Math.max(1, Math.round($('rsH').value * RS.w / RS.h)); $('rsPct').value = ''; });
+$('rsPct').addEventListener('input', () => {
+  const p = parseFloat($('rsPct').value);
+  if(p > 0 && RS.w){ $('rsW').value = Math.max(1, Math.round(RS.w * p / 100)); $('rsH').value = Math.max(1, Math.round(RS.h * p / 100)); }
+});
+async function imgResize(){
+  const file = $('rsFile').files[0];
+  if(!file){ msg('rsMsg', 'Choose an image first.'); return; }
+  const w = parseInt($('rsW').value), h = parseInt($('rsH').value);
+  if(!w || !h){ msg('rsMsg', 'Set a width and height first.'); return; }
+  try{
+    const { img } = await loadImageFile(file);
+    const c = drawToCanvas(img, w, h);
+    const type = ['image/jpeg', 'image/webp', 'image/png'].includes(file.type) ? file.type : 'image/png';
+    const blob = await canvasToBlobP(c, type, 0.92);
+    download(blob, baseName(file) + '-' + w + 'x' + h + '.' + extFor(type));
+    msg('rsMsg', 'Saved at ' + w + '×' + h + ', ' + fmtBytes(blob.size) + '.', true);
+  }catch(e){ msg('rsMsg', e.message); }
+}
+let CR = { w: 0, h: 0 };
+$('crFile').addEventListener('change', async () => {
+  const file = $('crFile').files[0];
+  if(!file) return;
+  const { img, url } = await loadImageFile(file);
+  CR = { w: img.naturalWidth, h: img.naturalHeight };
+  $('crW').value = CR.w; $('crH').value = CR.h; $('crX').value = 0; $('crY').value = 0;
+  $('crInfo').textContent = 'Image is ' + CR.w + ' × ' + CR.h + ' px.';
+  URL.revokeObjectURL(url);
+});
+async function cropCanvas(){
+  const file = $('crFile').files[0];
+  if(!file) throw new Error('Choose an image first.');
+  const x = Math.max(0, parseInt($('crX').value) || 0), y = Math.max(0, parseInt($('crY').value) || 0);
+  const w = parseInt($('crW').value), h = parseInt($('crH').value);
+  if(!w || !h || w < 1 || h < 1) throw new Error('Set a crop width and height.');
+  const { img } = await loadImageFile(file);
+  if(x + w > img.naturalWidth || y + h > img.naturalHeight) throw new Error('That crop area goes past the edge of the picture (' + img.naturalWidth + '×' + img.naturalHeight + ').');
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  c.getContext('2d').drawImage(img, x, y, w, h, 0, 0, w, h);
+  return c;
+}
+async function cropPreview(){
+  try{ const c = await cropCanvas(); $('crOut').innerHTML = ''; $('crOut').appendChild(c); c.className = 'prev'; msg('crMsg', '', true); }
+  catch(e){ msg('crMsg', e.message); }
+}
+async function imgCrop(){
+  try{
+    const c = await cropCanvas();
+    const file = $('crFile').files[0];
+    const blob = await canvasToBlobP(c, 'image/png');
+    download(blob, baseName(file) + '-cropped.png');
+    msg('crMsg', 'Saved — ' + c.width + '×' + c.height + ', ' + fmtBytes(blob.size) + '.', true);
+  }catch(e){ msg('crMsg', e.message); }
+}
+async function imgRotateFlip(){
+  const file = $('rfFile').files[0];
+  if(!file){ msg('rfMsg', 'Choose an image first.'); return; }
+  try{
+    const { img } = await loadImageFile(file);
+    const act = $('rfAction').value;
+    const swap = act === 'r90' || act === 'r270';
+    const w = swap ? img.naturalHeight : img.naturalWidth;
+    const h = swap ? img.naturalWidth : img.naturalHeight;
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const ctx = c.getContext('2d');
+    ctx.translate(w / 2, h / 2);
+    if(act === 'r90') ctx.rotate(Math.PI / 2);
+    if(act === 'r180') ctx.rotate(Math.PI);
+    if(act === 'r270') ctx.rotate(-Math.PI / 2);
+    if(act === 'fh') ctx.scale(-1, 1);
+    if(act === 'fv') ctx.scale(1, -1);
+    ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+    const type = $('rfFormat').value;
+    const blob = await canvasToBlobP(c, type, 0.92);
+    download(blob, baseName(file) + '-edited.' + extFor(type));
+    msg('rfMsg', 'Saved — ' + fmtBytes(blob.size) + '.', true);
+  }catch(e){ msg('rfMsg', e.message); }
+}
+$('fltB').addEventListener('input', () => $('fltBVal').textContent = $('fltB').value);
+$('fltC').addEventListener('input', () => $('fltCVal').textContent = $('fltC').value);
+async function filterCanvas(){
+  const file = $('fltFile').files[0];
+  if(!file) throw new Error('Choose an image first.');
+  const { img } = await loadImageFile(file);
+  const kind = $('fltKind').value;
+  const kf = kind === 'gray' ? 'grayscale(1)' : kind === 'sepia' ? 'sepia(1)' : kind === 'invert' ? 'invert(1)' : '';
+  const c = document.createElement('canvas');
+  c.width = img.naturalWidth; c.height = img.naturalHeight;
+  const ctx = c.getContext('2d');
+  ctx.filter = (kf + ' brightness(' + $('fltB').value + '%) contrast(' + $('fltC').value + '%)').trim();
+  ctx.drawImage(img, 0, 0);
+  return c;
+}
+async function filterPreview(){
+  try{ const c = await filterCanvas(); $('fltOut').innerHTML = ''; c.className = 'prev'; $('fltOut').appendChild(c); msg('fltMsg', '', true); }
+  catch(e){ msg('fltMsg', e.message); }
+}
+async function imgFilter(){
+  try{
+    const c = await filterCanvas();
+    const blob = await canvasToBlobP(c, 'image/png');
+    download(blob, baseName($('fltFile').files[0]) + '-filtered.png');
+    msg('fltMsg', 'Saved — ' + fmtBytes(blob.size) + '.', true);
+  }catch(e){ msg('fltMsg', e.message); }
+}
+$('wmO').addEventListener('input', () => $('wmOVal').textContent = $('wmO').value);
+async function wmCanvas(){
+  const file = $('wmFile').files[0];
+  if(!file) throw new Error('Choose an image first.');
+  const text = $('wmText').value || '©';
+  const { img } = await loadImageFile(file);
+  const c = document.createElement('canvas');
+  c.width = img.naturalWidth; c.height = img.naturalHeight;
+  const ctx = c.getContext('2d');
+  ctx.drawImage(img, 0, 0);
+  const size = Math.max(16, Math.round(c.width * 0.045));
+  ctx.font = '700 ' + size + 'px system-ui, sans-serif';
+  ctx.globalAlpha = parseInt($('wmO').value) / 100;
+  ctx.fillStyle = '#ffffff';
+  ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = size / 6;
+  const pos = $('wmPos').value;
+  const tw = ctx.measureText(text).width;
+  if(pos === 'tile'){
+    ctx.save();
+    ctx.translate(c.width / 2, c.height / 2);
+    ctx.rotate(-Math.PI / 7);
+    ctx.textAlign = 'center';
+    for(let y = -c.height; y < c.height; y += size * 4)
+      for(let x = -c.width; x < c.width; x += tw + size * 3)
+        ctx.fillText(text, x, y);
+    ctx.restore();
+  } else {
+    const pad = size * 0.7;
+    let x = pad, y = c.height - pad;
+    ctx.textAlign = 'left';
+    if(pos === 'br'){ x = c.width - tw - pad; }
+    if(pos === 'c'){ x = (c.width - tw) / 2; y = c.height / 2; }
+    ctx.fillText(text, x, y);
+  }
+  return c;
+}
+async function wmPreviewFn(){
+  try{ const c = await wmCanvas(); $('wmOut').innerHTML = ''; c.className = 'prev'; $('wmOut').appendChild(c); msg('wmMsg', '', true); }
+  catch(e){ msg('wmMsg', e.message); }
+}
+async function imgWatermark(){
+  try{
+    const c = await wmCanvas();
+    const blob = await canvasToBlobP(c, 'image/png');
+    download(blob, baseName($('wmFile').files[0]) + '-watermarked.png');
+    msg('wmMsg', 'Saved — ' + fmtBytes(blob.size) + '.', true);
+  }catch(e){ msg('wmMsg', e.message); }
+}
+async function imgConvert(){
+  const file = $('cvFile').files[0];
+  if(!file){ msg('cvMsg', 'Choose an image first.'); return; }
+  try{
+    const { img } = await loadImageFile(file);
+    const type = $('cvFormat').value;
+    const c = drawToCanvas(img, img.naturalWidth, img.naturalHeight, (ctx, w, h) => {
+      if(type === 'image/jpeg'){ ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); }
+      ctx.drawImage(img, 0, 0);
+    });
+    const blob = await canvasToBlobP(c, type, 0.92);
+    download(blob, baseName(file) + '.' + extFor(type));
+    msg('cvMsg', 'Saved as ' + extFor(type).toUpperCase() + ' — ' + fmtBytes(blob.size) + ' (original ' + fmtBytes(file.size) + ').', true);
+  }catch(e){ msg('cvMsg', e.message); }
+}
+async function imgFavicon(){
+  const file = $('fvFile').files[0];
+  if(!file){ msg('fvMsg', 'Choose an image first.'); return; }
+  try{
+    const { img } = await loadImageFile(file);
+    const side = Math.min(img.naturalWidth, img.naturalHeight);
+    const sizes = [16, 32, 48, 64, 180];
+    const pngs = {};
+    let links = '';
+    for(const s of sizes){
+      const c = document.createElement('canvas');
+      c.width = s; c.height = s;
+      c.getContext('2d').drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, s, s);
+      const blob = await canvasToBlobP(c, 'image/png');
+      pngs[s] = new Uint8Array(await blob.arrayBuffer());
+      links += '<a class="btn2" href="' + URL.createObjectURL(blob) + '" download="favicon-' + s + 'x' + s + '.png">PNG ' + s + '×' + s + '</a> ';
+    }
+    // ICO container holding the 16/32/48 PNGs (supported by all modern browsers).
+    const icoSizes = [16, 32, 48];
+    const head = 6 + icoSizes.length * 16;
+    let total = head;
+    icoSizes.forEach(s => total += pngs[s].length);
+    const buf = new DataView(new ArrayBuffer(total));
+    const u8 = new Uint8Array(buf.buffer);
+    buf.setUint16(0, 0, true); buf.setUint16(2, 1, true); buf.setUint16(4, icoSizes.length, true);
+    let off = head;
+    icoSizes.forEach((s, i) => {
+      const e = 6 + i * 16;
+      u8[e] = s >= 256 ? 0 : s; u8[e + 1] = s >= 256 ? 0 : s; u8[e + 2] = 0; u8[e + 3] = 0;
+      buf.setUint16(e + 4, 1, true); buf.setUint16(e + 6, 32, true);
+      buf.setUint32(e + 8, pngs[s].length, true); buf.setUint32(e + 12, off, true);
+      u8.set(pngs[s], off); off += pngs[s].length;
+    });
+    const icoUrl = URL.createObjectURL(new Blob([buf.buffer], { type: 'image/x-icon' }));
+    $('fvOut').innerHTML = '<div style="margin-top:14px">' + links + '<a class="btn" href="' + icoUrl + '" download="favicon.ico">Download favicon.ico (16+32+48)</a></div>';
+    msg('fvMsg', 'Icons ready — the .ico is the one most websites use.', true);
+  }catch(e){ msg('fvMsg', e.message); }
+}
+
+/* ================= PDF TOOLS ================= */
+function pdfLibReady(id){
+  if(typeof PDFLib === 'undefined'){ msg(id, 'The PDF library did not load — check your connection and try again.'); return false; }
+  return true;
+}
+$('mergeFiles').addEventListener('change', () => {
+  const names = [...$('mergeFiles').files].map(f => f.name);
+  $('mergeList').textContent = names.length ? names.length + ' file(s): ' + names.join(' · ') : '';
+  $('mergeList').className = 'msg';
+});
+async function pdfMerge(){
+  if(!pdfLibReady('mergeMsg')) return;
+  const files = [...$('mergeFiles').files];
+  if(files.length < 2){ msg('mergeMsg', 'Add at least two PDF files.'); return; }
+  try{
+    msg('mergeMsg', 'Merging…', true);
+    const out = await PDFLib.PDFDocument.create();
+    for(const f of files){
+      const src = await PDFLib.PDFDocument.load(await f.arrayBuffer());
+      const pages = await out.copyPages(src, src.getPageIndices());
+      pages.forEach(p => out.addPage(p));
+    }
+    download(new Blob([await out.save()], { type: 'application/pdf' }), 'merged.pdf');
+    msg('mergeMsg', 'Done — ' + out.getPageCount() + ' pages in merged.pdf.', true);
+  }catch(e){ msg('mergeMsg', 'Could not merge: ' + e.message); }
+}
+async function loadOnePdf(inputId, msgId){
+  const file = $(inputId).files[0];
+  if(!file) throw new Error('Choose a PDF file first.');
+  return { file, doc: await PDFLib.PDFDocument.load(await file.arrayBuffer()) };
+}
+async function pdfSplitRange(){
+  if(!pdfLibReady('splitMsg')) return;
+  try{
+    const { file, doc } = await loadOnePdf('splitFile', 'splitMsg');
+    const total = doc.getPageCount();
+    const from = Math.max(1, parseInt($('splitFrom').value) || 1);
+    const to = Math.min(total, parseInt($('splitTo').value) || total);
+    if(from > to) throw new Error('The “from” page is after the “to” page.');
+    const out = await PDFLib.PDFDocument.create();
+    const idx = [];
+    for(let i = from - 1; i < to; i++) idx.push(i);
+    (await out.copyPages(doc, idx)).forEach(p => out.addPage(p));
+    download(new Blob([await out.save()], { type: 'application/pdf' }), baseName(file) + '-pages-' + from + '-' + to + '.pdf');
+    msg('splitMsg', 'Saved pages ' + from + '–' + to + ' of ' + total + '.', true);
+  }catch(e){ msg('splitMsg', e.message); }
+}
+async function pdfSplitAll(){
+  if(!pdfLibReady('splitMsg')) return;
+  try{
+    const { file, doc } = await loadOnePdf('splitFile', 'splitMsg');
+    const total = doc.getPageCount();
+    msg('splitMsg', 'Saving ' + total + ' files — your browser may ask to allow multiple downloads.', true);
+    for(let i = 0; i < total; i++){
+      const out = await PDFLib.PDFDocument.create();
+      const [p] = await out.copyPages(doc, [i]);
+      out.addPage(p);
+      download(new Blob([await out.save()], { type: 'application/pdf' }), baseName(file) + '-page-' + (i + 1) + '.pdf');
+      await new Promise(r => setTimeout(r, 350));
+    }
+    msg('splitMsg', 'Done — ' + total + ' single-page PDFs.', true);
+  }catch(e){ msg('splitMsg', e.message); }
+}
+async function pdfRotate(){
+  if(!pdfLibReady('rotMsg')) return;
+  try{
+    const { file, doc } = await loadOnePdf('rotFile', 'rotMsg');
+    const angle = parseInt($('rotAngle').value);
+    doc.getPages().forEach(p => p.setRotation(PDFLib.degrees((p.getRotation().angle + angle) % 360)));
+    download(new Blob([await doc.save()], { type: 'application/pdf' }), baseName(file) + '-rotated.pdf');
+    msg('rotMsg', 'Saved — every page turned ' + angle + '°.', true);
+  }catch(e){ msg('rotMsg', e.message); }
+}
+async function imagesToPdf(){
+  if(!pdfLibReady('img2pdfMsg')) return;
+  const files = [...$('img2pdfFiles').files];
+  if(!files.length){ msg('img2pdfMsg', 'Choose at least one image.'); return; }
+  try{
+    msg('img2pdfMsg', 'Building your PDF…', true);
+    const doc = await PDFLib.PDFDocument.create();
+    for(const f of files){
+      let bytes = new Uint8Array(await f.arrayBuffer());
+      let emb;
+      if(f.type === 'image/png') emb = await doc.embedPng(bytes);
+      else if(f.type === 'image/jpeg') emb = await doc.embedJpg(bytes);
+      else{
+        const { img } = await loadImageFile(f);
+        const c = drawToCanvas(img, img.naturalWidth, img.naturalHeight);
+        const blob = await canvasToBlobP(c, 'image/png');
+        emb = await doc.embedPng(new Uint8Array(await blob.arrayBuffer()));
+      }
+      let w = emb.width, h = emb.height;
+      const maxW = 612, maxH = 792;
+      const scale = Math.min(1, maxW / w, maxH / h);
+      if(scale < 1){ w *= scale; h *= scale; }
+      const page = doc.addPage([w, h]);
+      page.drawImage(emb, { x: 0, y: 0, width: w, height: h });
+    }
+    download(new Blob([await doc.save()], { type: 'application/pdf' }), 'images.pdf');
+    msg('img2pdfMsg', 'Done — ' + files.length + ' image(s) in images.pdf.', true);
+  }catch(e){ msg('img2pdfMsg', 'Could not build the PDF: ' + e.message); }
+}
+async function pdfToImages(){
+  const file = $('pdf2imgFile').files[0];
+  if(!file){ msg('pdf2imgMsg', 'Choose a PDF file first.'); return; }
+  if(typeof pdfjsLib === 'undefined'){ msg('pdf2imgMsg', 'The PDF renderer did not load — check your connection and try again.'); return; }
+  try{
+    msg('pdf2imgMsg', 'Rendering pages…', true);
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+    const out = $('pdf2imgOut');
+    out.innerHTML = '';
+    for(let i = 1; i <= pdf.numPages; i++){
+      const page = await pdf.getPage(i);
+      const vp = page.getViewport({ scale: 2 });
+      const c = document.createElement('canvas');
+      c.width = vp.width; c.height = vp.height;
+      await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+      const blob = await canvasToBlobP(c, 'image/png');
+      const url = URL.createObjectURL(blob);
+      const div = document.createElement('div');
+      div.innerHTML = '<img class="prev" src="' + url + '" alt="Page ' + i + '"><br><a class="btn2" href="' + url + '" download="' + baseName(file) + '-page-' + i + '.png">Download page ' + i + ' PNG</a>';
+      out.appendChild(div);
+    }
+    msg('pdf2imgMsg', 'Done — ' + pdf.numPages + ' page(s) rendered.', true);
+  }catch(e){ msg('pdf2imgMsg', 'Could not render that PDF: ' + e.message); }
+}
+async function pdfPageNumbers(){
+  if(!pdfLibReady('numMsg')) return;
+  try{
+    const { file, doc } = await loadOnePdf('numFile', 'numMsg');
+    const font = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+    const start = parseInt($('numStart').value) || 1;
+    const pos = $('numPos').value;
+    doc.getPages().forEach((p, i) => {
+      const text = String(start + i);
+      const w = font.widthOfTextAtSize(text, 10);
+      const pw = p.getWidth();
+      const x = pos === 'c' ? (pw - w) / 2 : pos === 'r' ? pw - w - 36 : 36;
+      p.drawText(text, { x, y: 24, size: 10, font, color: PDFLib.rgb(0.35, 0.35, 0.35) });
+    });
+    download(new Blob([await doc.save()], { type: 'application/pdf' }), baseName(file) + '-numbered.pdf');
+    msg('numMsg', 'Saved with page numbers.', true);
+  }catch(e){ msg('numMsg', e.message); }
+}
+async function pdfInfo(){
+  if(!pdfLibReady('infoMsg')) return;
+  try{
+    const { file, doc } = await loadOnePdf('infoFile', 'infoMsg');
+    const pages = doc.getPages();
+    const sizes = pages.map(p => Math.round(p.getWidth()) + ' × ' + Math.round(p.getHeight()) + ' pts');
+    const uniq = [...new Set(sizes)];
+    const lines = [
+      'File: ' + file.name,
+      'Size: ' + fmtBytes(file.size),
+      'Pages: ' + doc.getPageCount(),
+      'Page size: ' + (uniq.length === 1 ? uniq[0] : uniq.length + ' different sizes — first page ' + sizes[0]),
+    ];
+    const title = doc.getTitle(), author = doc.getAuthor(), creator = doc.getCreator();
+    if(title) lines.push('Title: ' + title);
+    if(author) lines.push('Author: ' + author);
+    if(creator) lines.push('Made by: ' + creator);
+    $('infoOut').textContent = lines.join('\n');
+    msg('infoMsg', '', true);
+  }catch(e){ $('infoOut').textContent = ''; msg('infoMsg', e.message); }
+}
+</script>
+</body></html>
