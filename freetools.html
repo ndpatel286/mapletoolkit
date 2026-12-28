@@ -5,10 +5,11 @@
 <meta name="description" content="44 free online tools that run right in your browser: merge and split PDFs, compress images to an exact KB size, convert files, generate QR codes, format JSON, count words and more. No uploads, no accounts, no fees — your files never leave your device.">
 <style>
 :root{--red:#d80621;--ink:#14213d;--mut:#5b6b82;--bg:#fff8f5;--card:#fff;--line:#f0ddd6;--mint:#e8f7f1}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);font-size:18px;line-height:1.5}
+*{box-sizing:border-box}html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);font-size:18px;line-height:1.5}
 header{position:sticky;top:0;background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
 .nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;gap:18px;align-items:center;justify-content:space-between}
 .logo{font-weight:900;font-size:26px}.logo span{color:var(--red)}.logo a{color:inherit;text-decoration:none}nav a{color:var(--ink);text-decoration:none;font-weight:650;margin-left:18px}nav a.on{color:var(--red)}
+.burger{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:24px;line-height:1;padding:7px 13px;cursor:pointer;color:var(--ink)}
 .hero{max-width:1180px;margin:auto;padding:48px 20px 6px;text-align:center}
 h1{font-size:clamp(36px,6vw,62px);line-height:1.05;margin:8px 0}h1 em{color:var(--red);font-style:normal}
 .sub{color:var(--mut);font-size:21px;max-width:780px;margin:14px auto}
@@ -17,7 +18,7 @@ h1{font-size:clamp(36px,6vw,62px);line-height:1.05;margin:8px 0}h1 em{color:var(
 .searchbar input{flex:1;padding:14px 18px;border:1px solid var(--line);border-radius:999px;font:inherit;background:#fff}
 .chips{margin:16px 0 4px;text-align:center}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;margin:4px;cursor:pointer;font-size:16px;font:inherit;text-decoration:none;color:var(--ink);display:inline-block}.chip:hover{border-color:var(--red)}
 h2{font-size:32px;margin:38px 0 4px}.note{color:var(--mut);margin:0 0 8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:16px;margin-top:16px}
 .tool{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .tool.open{grid-column:1/-1;border-color:var(--red)}
 .toolhead{all:unset;display:block;width:100%;padding:16px 18px;cursor:pointer}
@@ -30,7 +31,8 @@ h2{font-size:32px;margin:38px 0 4px}.note{color:var(--mut);margin:0 0 8px}
 .tool label{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
 .tool input[type=text],.tool input[type=number],.tool input[type=date],.tool select,.tool textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
 .tool textarea{min-height:110px;resize:vertical}
-.tool input[type=file]{margin:10px 0}
+.tool input[type=file]{margin:10px 0;max-width:100%}
+img,canvas,video,svg{max-width:100%}
 .tool input[type=color]{width:70px;height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:2px}
 .tool input[type=range]{width:100%}
 .row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
@@ -48,10 +50,11 @@ canvas.prev,img.prev{max-width:100%;border:1px solid var(--line);border-radius:1
 footer{border-top:1px solid var(--line);margin-top:40px}
 .foot{max-width:1180px;margin:auto;padding:26px 20px;color:var(--mut);font-size:16px}
 .hidden{display:none!important}
-@media (max-width:760px){.grid{grid-template-columns:1fr}nav a{margin-left:12px}}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+@media(max-width:640px){.burger{display:block}nav{display:none}nav.open{display:flex;flex-direction:column;gap:4px;position:absolute;top:62px;right:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;box-shadow:0 12px 32px rgba(20,33,61,.16);z-index:20}nav.open a{margin:6px 2px;font-size:19px}.hero{padding-top:34px}}
 </style>
 </head><body>
-<header><div class="nav"><div class="logo"><a href="index.html">Maple<span>Toolkit</span></a></div>
+<header><div class="nav"><div class="logo"><a href="index.html">🍁 Maple<span>Toolkit</span></a></div><button class="burger" id="burger" aria-label="Open menu">☰</button>
 <nav id="mnav"><a href="index.html#canada">Canada</a><a href="index.html#provinces">Provinces</a><a href="index.html#tools">Tools</a><a href="freetools.html" class="on">More Tools</a><a href="jobs.html">Jobs</a><a href="lottery.html">Lottery</a><a href="destinations.html">Destinations</a><a href="usa.html">USA</a><a href="planner.html">Planner</a><a href="index.html#about">About</a></nav></div></header>
 
 <div class="hero">
@@ -1564,4 +1567,5 @@ async function pdfInfo(){
   }catch(e){ $('infoOut').textContent = ''; msg('infoMsg', e.message); }
 }
 </script>
+<script>document.getElementById("burger").onclick=function(){document.getElementById("mnav").classList.toggle("open")};document.querySelectorAll("#mnav a").forEach(a=>a.onclick=()=>document.getElementById("mnav").classList.remove("open"));window.addEventListener("scroll",()=>document.getElementById("mnav").classList.remove("open"),{passive:true});</script>
 </body></html>
