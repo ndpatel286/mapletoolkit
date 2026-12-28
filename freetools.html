@@ -579,7 +579,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -1021,12 +1021,28 @@ function bsUpdate(){
 function qrGen(){
   const text = $('qrText').value.trim();
   if(!text){ msg('qrMsg', 'Type the text or link for the QR code first.'); return; }
-  if(typeof QRCode === 'undefined'){ msg('qrMsg', 'The QR library did not load — check your connection and try again.'); return; }
-  QRCode.toDataURL(text, { width: parseInt($('qrSize').value), margin: 2, color: { dark: $('qrCol').value, light: '#ffffff' } }, (err, url) => {
-    if(err){ msg('qrMsg', 'That text is too long for one QR code.'); return; }
-    $('qrOut').innerHTML = '<img class="prev" src="' + url + '" alt="QR code" style="max-width:280px"><br><a class="btn" href="' + url + '" download="qr-code.png">Download PNG</a>';
+  if(typeof qrcode === 'undefined'){ msg('qrMsg', 'The QR library did not load — check your connection and try again.'); return; }
+  try{
+    const qr = qrcode(0, 'M');
+    qr.addData(text);
+    qr.make();
+    const count = qr.getModuleCount();
+    const margin = 4;
+    const want = parseInt($('qrSize').value);
+    const cell = Math.max(1, Math.floor(want / (count + margin * 2)));
+    const px = cell * (count + margin * 2);
+    const c = document.createElement('canvas');
+    c.width = px; c.height = px;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, px, px);
+    ctx.fillStyle = $('qrCol').value;
+    for(let r = 0; r < count; r++) for(let col = 0; col < count; col++)
+      if(qr.isDark(r, col)) ctx.fillRect((col + margin) * cell, (r + margin) * cell, cell, cell);
+    const url = c.toDataURL('image/png');
+    $('qrOut').innerHTML = '<img class="prev" src="' + url + '" alt="QR code" style="max-width:280px"><br><a class="btn" href="' + url + '" download="qr-code.png">Download PNG (' + px + '×' + px + ')</a>';
     msg('qrMsg', '', true);
-  });
+  }catch(e){ msg('qrMsg', 'That text is too long for one QR code — try something shorter.'); }
 }
 $('pwLen').addEventListener('input', () => $('pwLenVal').textContent = $('pwLen').value);
 function pwGen(){
@@ -1135,6 +1151,11 @@ async function imgCompressKb(){
   if(!file){ msg('kbMsg', 'Choose an image first.'); return; }
   const target = (parseFloat($('kbTarget').value) || 100) * 1024;
   const type = $('kbFormat').value;
+  if(file.size <= target){
+    resultBar('kbOut', file, file.name, 'Good news — the original is already ' + fmtBytes(file.size) + ', inside your ' + (target / 1024) + ' KB target. No compression needed; the file below is your untouched original.');
+    msg('kbMsg', '', true);
+    return;
+  }
   msg('kbMsg', 'Working…', true);
   try{
     const { img } = await loadImageFile(file);
