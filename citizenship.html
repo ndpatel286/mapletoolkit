@@ -1,0 +1,135 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canadian Citizenship Test Practice — 30 Free Practice Questions | Maple Toolkit</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<meta name="description" content="Free Canadian citizenship test practice: 30 questions in the style of the real test, with instant feedback and your score at the end. Based on the topics in the official study guide.">
+<style>
+:root{--red:#d80621;--ink:#14213d;--mut:#5b6b82;--bg:#fff8f5;--card:#fff;--line:#f0ddd6;--mint:#e8f7f1}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);font-size:18px;line-height:1.5}
+header{position:sticky;top:0;background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+.nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+.logo{font-weight:900;font-size:26px}.logo span{color:var(--red)}.logo a{color:inherit;text-decoration:none}nav a{color:var(--ink);text-decoration:none;font-weight:650;margin-left:18px}nav a.on{color:var(--red)}
+.hero{max-width:1180px;margin:auto;padding:56px 20px 10px;text-align:center}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.05;margin:8px 0}h1 em{color:var(--red);font-style:normal}
+.sub{color:var(--mut);font-size:21px;max-width:760px;margin:14px auto}
+.wrap{max-width:900px;margin:auto;padding:10px 20px 60px}
+h2{font-size:34px;margin:34px 0 6px}.note{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:18px}
+.tag{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.q{font-size:21px;font-weight:800;margin:6px 0 14px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px;font:inherit;font-size:18px;margin:0 0 10px;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--red)}
+.opt.right{background:var(--mint);border-color:#1d9e75;font-weight:700}
+.opt.wrong{background:#fdecec;border-color:var(--red)}
+.opt:disabled{cursor:default;opacity:.92}
+.why{font-size:16px;color:var(--mut);margin:4px 0 2px;display:none}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:999px;padding:13px 26px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;margin-top:14px}
+.btn2{display:inline-block;background:#eef2f7;color:var(--ink);border:0;border-radius:999px;padding:13px 26px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;margin-top:14px}
+.prog{height:10px;background:#f3e3de;border-radius:99px;overflow:hidden;margin-top:14px}
+.prog i{display:block;height:100%;background:var(--red);width:0}
+.bigscore{font-size:56px;font-weight:900;color:var(--red);line-height:1;text-align:center}
+footer{background:#14213d;color:#dbe6f5;padding:36px 20px;text-align:center}
+.burger{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:24px;line-height:1;padding:7px 13px;cursor:pointer;color:var(--ink)}
+@media(max-width:640px){.burger{display:block}nav{display:none}nav.open{display:flex;flex-direction:column;gap:4px;position:absolute;top:62px;right:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;box-shadow:0 12px 32px rgba(20,33,61,.16);z-index:20}nav.open a{margin:6px 2px;font-size:19px}.hero{padding-top:34px}}
+#toTop{position:fixed;right:16px;bottom:16px;z-index:70;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--red);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:none;box-shadow:0 8px 20px rgba(20,33,61,.25)}#toTop.show{display:block}</style></head><body>
+<header><div class="nav"><div class="logo"><a href="index.html">🍁 Maple<span>Toolkit</span></a></div><button class="burger" id="burger" aria-label="Open menu">☰</button><nav id="mnav"><a href="index.html#canada">Canada</a><a href="index.html#provinces">Provinces</a><a href="index.html#tools">Tools</a><a href="freetools.html">More Tools</a><a href="jobs.html">Jobs</a><a href="immigration.html">Immigration</a><a href="crs.html">CRS Score</a><a href="citizenship.html">Citizenship</a><a href="newcomers.html">Newcomers</a><a href="rent.html">Rent</a><a href="benefits.html">Benefits</a><a href="lottery.html">Lottery</a><a href="destinations.html">Destinations</a><a href="usa.html">USA</a><a href="g1.html">G1 Test</a><a href="planner.html">Planner</a><a href="index.html#about">About</a></nav></div></header>
+<section class="hero"><div class="tag">Citizenship • Free practice test</div>
+<h1>Practise for the<br><em>citizenship test</em></h1>
+<p class="sub">Thirty questions in the style of the real test, covering the history, geography, government and symbols in the official study guide. Tap an answer to see right away whether you got it right.</p>
+<p class="note" style="text-align:center">The real test has 30 questions and you need at least 23 right (75%) to pass. No timer here — take your time and learn as you go.</p></section>
+<main class="wrap">
+<div class="card" id="quizCard">
+<div class="tag" id="qcount">Question 1 of 30</div>
+<div class="prog"><i id="bar"></i></div>
+<div class="q" id="qtext"></div>
+<div id="opts"></div>
+<p class="why" id="why"></p>
+<button class="btn" id="nextBtn" style="display:none" onclick="nextQ()">Next question →</button>
+</div>
+<div class="card" id="doneCard" style="display:none;text-align:center">
+<div class="tag">Your result</div>
+<div class="bigscore" id="scoreLine">0 / 30</div>
+<p id="verdict" style="font-size:20px"></p>
+<p class="note">The real test is based on the official study guide, <i>Discover Canada</i>, which IRCC sends you when you apply. Keep practising until 23 out of 30 feels easy.</p>
+<button class="btn" onclick="restart()">↻ Try again</button> <a class="btn2" href="immigration.html">🛂 Back to Immigration</a>
+</div>
+</main>
+<footer>🍁 Maple Toolkit — free tools for Canadians.<br><small>Practice questions written for Maple Toolkit covering the topics in the official study guide. This is an independent practice page, not an official test and not affiliated with IRCC — the real questions are not published.</small></footer>
+<script>document.getElementById("burger").onclick=function(){document.getElementById("mnav").classList.toggle("open")};document.querySelectorAll("#mnav a").forEach(a=>a.onclick=()=>document.getElementById("mnav").classList.remove("open"));
+ window.addEventListener("scroll",function(){document.getElementById("mnav").classList.remove("open")},{passive:true});
+var QS=[
+["In what year did Confederation create the Dominion of Canada?",["1867","1848","1905","1949"],0,"Confederation took place on July 1, 1867, uniting Ontario, Quebec, Nova Scotia and New Brunswick."],
+["Who was Canada's first Prime Minister?",["Wilfrid Laurier","John A. Macdonald","Robert Borden","William Lyon Mackenzie King"],1,"Sir John A. Macdonald became the first Prime Minister in 1867."],
+["How many provinces and territories does Canada have?",["10 provinces and 2 territories","10 provinces and 3 territories","9 provinces and 3 territories","12 provinces and 3 territories"],1,"Canada has 10 provinces and 3 territories: Yukon, the Northwest Territories and Nunavut."],
+["What are Canada's two official languages?",["English and French","English and Spanish","French and Inuktitut","English and Mandarin"],0,"English and French have equal status in Parliament and throughout the federal government."],
+["Which document gives Canadians their basic rights and freedoms?",["The British North America Act","The Citizenship Act","The Canadian Charter of Rights and Freedoms","The Official Languages Act"],2,"The Charter became part of the Constitution in 1982."],
+["What is the capital of Canada?",["Toronto","Ottawa","Montreal","Vancouver"],1,"Ottawa, in Ontario, is the national capital."],
+["Which province is the largest by land area?",["Ontario","British Columbia","Quebec","Alberta"],2,"Quebec is Canada's largest province by area."],
+["What animal is an official symbol of Canada?",["The moose","The beaver","The polar bear","The Canada goose"],1,"The beaver appears on the five-cent coin and symbolizes Canada's early fur trade."],
+["What day is Canada Day?",["July 4","June 24","July 1","September 1"],2,"Canada Day celebrates Confederation on July 1, 1867."],
+["What is Canada's national winter sport?",["Curling","Ice hockey","Skiing","Figure skating"],1,"Hockey is the national winter sport; lacrosse is the national summer sport."],
+["Who is Canada's head of state?",["The Prime Minister","The Governor General","The monarch (King or Queen)","The Chief Justice"],2,"The monarch is head of state, represented in Canada by the Governor General."],
+["At what age can Canadians vote in federal elections?",["16","18","19","21"],1,"Canadian citizens aged 18 and older can vote."],
+["Which Canadian ran across Canada to raise money for cancer research?",["Rick Hansen","Wayne Gretzky","Terry Fox","Steve Nash"],2,"Terry Fox began his Marathon of Hope in 1980; Rick Hansen later completed a world tour in his wheelchair."],
+["The battle of Vimy Ridge was fought during which war?",["The Boer War","The First World War","The Second World War","The Korean War"],1,"Canadian troops captured Vimy Ridge in France in April 1917, during the First World War."],
+["On D-Day in 1944, Canadian forces landed on which beach in Normandy?",["Omaha","Juno","Sword","Utah"],1,"Canadians landed on Juno Beach on June 6, 1944."],
+["Who discovered insulin in Toronto with Charles Best?",["Alexander Graham Bell","Frederick Banting","John James Rickard Macleod","Joseph-Armand Bombardier"],1,"Frederick Banting and Charles Best discovered insulin in 1921–22."],
+["Alexander Graham Bell is famous for inventing what?",["The snowmobile","The telephone","The light bulb","The radio"],1,"Bell invented the telephone; he did much of his work in Canada."],
+["How many Atlantic provinces are there?",["Two","Three","Four","Five"],2,"The Atlantic provinces are Nova Scotia, New Brunswick, Prince Edward Island and Newfoundland and Labrador."],
+["What is the capital of British Columbia?",["Vancouver","Kelowna","Victoria","Whistler"],2,"Victoria, on Vancouver Island, is B.C.'s capital."],
+["What is the capital of Alberta?",["Calgary","Edmonton","Banff","Red Deer"],1,"Edmonton is Alberta's capital; Calgary is its largest city."],
+["Canada's motto, found on the coat of arms, is…",["Strong and free","From sea to sea","Glorious and free","True north strong"],1,"The motto is 'From sea to sea' — A Mari Usque Ad Mare."],
+["When is Remembrance Day?",["November 11","October 11","December 6","April 9"],0,"Canadians wear a poppy and observe silence at 11 a.m. on November 11."],
+["Which three oceans border Canada?",["Atlantic, Pacific and Indian","Atlantic, Pacific and Arctic","Pacific, Arctic and Southern","Atlantic, Arctic and Indian"],1,"Canada is bordered by the Atlantic, Pacific and Arctic oceans."],
+["What is the longest river in Canada?",["The St. Lawrence","The Yukon","The Mackenzie","The Fraser"],2,"The Mackenzie River in the Northwest Territories is Canada's longest."],
+["In what year did Newfoundland join Canada?",["1867","1905","1931","1949"],3,"Newfoundland (now Newfoundland and Labrador) was the last province to join, in 1949."],
+["The Royal Canadian Mounted Police were founded in what year?",["1873","1901","1920","1867"],0,"The force was created in 1873 as the North-West Mounted Police."],
+["What do Canadians celebrate on the second Monday of October?",["Victoria Day","Thanksgiving","Labour Day","Boxing Day"],1,"Thanksgiving in Canada falls on the second Monday of October."],
+["Which city is Canada's largest by population?",["Montreal","Vancouver","Toronto","Calgary"],2,"Toronto is Canada's largest city."],
+["The Hudson's Bay Company, Canada's oldest company, was founded in…",["1670","1776","1812","1909"],0,"The Hudson's Bay Company was founded in 1670 and drove the fur trade."],
+["What is the name of the Canadian national anthem?",["God Save the King","O Canada","The Maple Leaf Forever","Canada, My Country"],1,"'O Canada' became the official national anthem in 1980."]
+];
+var cur=0,score=0,answered=false;
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+var order=shuffle(QS.map(function(_,i){return i}));
+function showQ(){
+ answered=false;
+ var q=QS[order[cur]];
+ document.getElementById("qcount").textContent="Question "+(cur+1)+" of "+QS.length+" • Score so far: "+score;
+ document.getElementById("bar").style.width=(cur/QS.length*100)+"%";
+ document.getElementById("qtext").textContent=q[0];
+ var box=document.getElementById("opts");box.innerHTML="";
+ var idxs=shuffle(q[1].map(function(_,i){return i}));
+ idxs.forEach(function(oi){
+   var b=document.createElement("button");b.className="opt";b.textContent=q[1][oi];
+   b.onclick=function(){pick(b,oi===q[2],q)};
+   box.appendChild(b);
+ });
+ var w=document.getElementById("why");w.style.display="none";w.textContent="";
+ document.getElementById("nextBtn").style.display="none";
+}
+function pick(btn,correct,q){
+ if(answered)return;answered=true;
+ document.querySelectorAll(".opt").forEach(function(b){b.disabled=true});
+ if(correct){btn.classList.add("right");score++}
+ else{btn.classList.add("wrong");document.querySelectorAll(".opt").forEach(function(b){if(b.textContent===q[1][q[2]])b.classList.add("right")})}
+ var w=document.getElementById("why");w.textContent=q[3];w.style.display="block";
+ var nb=document.getElementById("nextBtn");
+ nb.textContent = cur===QS.length-1 ? "See my result →" : "Next question →";
+ nb.style.display="inline-block";
+ document.getElementById("qcount").textContent="Question "+(cur+1)+" of "+QS.length+" • Score so far: "+score;
+}
+function nextQ(){
+ cur++;
+ if(cur>=QS.length){
+   document.getElementById("quizCard").style.display="none";
+   var d=document.getElementById("doneCard");d.style.display="block";
+   document.getElementById("scoreLine").textContent=score+" / "+QS.length;
+   document.getElementById("verdict").textContent = score>=23 ? "🎉 That's a pass — 23 or more is what you need on the real test. Well done!" : "Not yet — the real test needs at least 23 of 30. Read through the explanations and try again; it gets easier each round.";
+   d.scrollIntoView({behavior:"smooth"});
+ } else showQ();
+}
+function restart(){cur=0;score=0;order=shuffle(QS.map(function(_,i){return i}));document.getElementById("doneCard").style.display="none";document.getElementById("quizCard").style.display="block";showQ()}
+showQ();
+</script>
+<button id="toTop" type="button" aria-label="Back to top" title="Back to top">↑</button><script>var toTopBtn=document.getElementById("toTop");window.addEventListener("scroll",function(){if(window.scrollY>400)toTopBtn.classList.add("show");else toTopBtn.classList.remove("show")},{passive:true});toTopBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});</script></body></html>

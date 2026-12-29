@@ -1,0 +1,146 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRS Score Calculator — Express Entry Points Calculator | Maple Toolkit</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<meta name="description" content="Free Express Entry CRS score calculator: estimate your Comprehensive Ranking System points from your age, education, language test scores and work experience, with a full breakdown.">
+<style>
+:root{--red:#d80621;--ink:#14213d;--mut:#5b6b82;--bg:#fff8f5;--card:#fff;--line:#f0ddd6;--mint:#e8f7f1}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);font-size:18px;line-height:1.5}
+header{position:sticky;top:0;background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+.nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+.logo{font-weight:900;font-size:26px}.logo span{color:var(--red)}.logo a{color:inherit;text-decoration:none}nav a{color:var(--ink);text-decoration:none;font-weight:650;margin-left:18px}nav a.on{color:var(--red)}
+.hero{max-width:1180px;margin:auto;padding:56px 20px 10px;text-align:center}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.05;margin:8px 0}h1 em{color:var(--red);font-style:normal}
+.sub{color:var(--mut);font-size:21px;max-width:760px;margin:14px auto}
+.wrap{max-width:1180px;margin:auto;padding:10px 20px 60px}
+h2{font-size:34px;margin:34px 0 6px}.note{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:18px}
+.tag{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+label{display:block;font-weight:700;margin:16px 0 6px}
+select,input[type=number]{width:100%;padding:12px 14px;font:inherit;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.frow{grid-template-columns:1fr}}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:999px;padding:14px 28px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;margin-top:20px}
+.total{font-size:64px;font-weight:900;line-height:1;color:var(--red);text-align:center;margin:8px 0}
+table.t{width:100%;border-collapse:collapse;margin-top:14px}
+table.t th,table.t td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:17px}
+table.t tr:last-child td{border-bottom:0}
+table.t td.r,table.t th.r{text-align:right}
+.best{margin-top:14px;background:var(--mint);border-radius:12px;padding:12px 16px;font-size:16px}
+footer{background:#14213d;color:#dbe6f5;padding:36px 20px;text-align:center}
+.burger{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:24px;line-height:1;padding:7px 13px;cursor:pointer;color:var(--ink)}
+@media(max-width:640px){.burger{display:block}nav{display:none}nav.open{display:flex;flex-direction:column;gap:4px;position:absolute;top:62px;right:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;box-shadow:0 12px 32px rgba(20,33,61,.16);z-index:20}nav.open a{margin:6px 2px;font-size:19px}.hero{padding-top:34px}.total{font-size:48px}}
+#toTop{position:fixed;right:16px;bottom:16px;z-index:70;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--red);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:none;box-shadow:0 8px 20px rgba(20,33,61,.25)}#toTop.show{display:block}</style></head><body>
+<header><div class="nav"><div class="logo"><a href="index.html">🍁 Maple<span>Toolkit</span></a></div><button class="burger" id="burger" aria-label="Open menu">☰</button><nav id="mnav"><a href="index.html#canada">Canada</a><a href="index.html#provinces">Provinces</a><a href="index.html#tools">Tools</a><a href="freetools.html">More Tools</a><a href="jobs.html">Jobs</a><a href="immigration.html">Immigration</a><a href="crs.html">CRS Score</a><a href="citizenship.html">Citizenship</a><a href="newcomers.html">Newcomers</a><a href="rent.html">Rent</a><a href="benefits.html">Benefits</a><a href="lottery.html">Lottery</a><a href="destinations.html">Destinations</a><a href="usa.html">USA</a><a href="g1.html">G1 Test</a><a href="planner.html">Planner</a><a href="index.html#about">About</a></nav></div></header>
+<section class="hero"><div class="tag">Immigration • Express Entry points</div>
+<h1>What is your<br><em>CRS score?</em></h1>
+<p class="sub">Estimate your Comprehensive Ranking System score for Express Entry from your age, education, language results and work experience — with a full breakdown of where every point comes from.</p></section>
+<main class="wrap">
+<div class="card">
+<div class="tag">🧮 CRS Score Calculator</div>
+<div class="frow">
+<div><label for="age">Your age</label><input type="number" id="age" min="17" max="60" value="29"></div>
+<div><label for="edu">Highest education</label><select id="edu">
+<option value="0">Less than high school</option>
+<option value="30">High school diploma</option>
+<option value="90">1-year post-secondary credential</option>
+<option value="98">2-year post-secondary credential</option>
+<option value="120" selected>Bachelor's degree (3+ years)</option>
+<option value="128">Two or more credentials (one 3+ years)</option>
+<option value="135">Master's degree</option>
+<option value="150">PhD / doctoral degree</option>
+</select></div>
+</div>
+<div class="frow">
+<div><label for="clb1">First language — test level (CLB)</label><select id="clb1">
+<option value="0">CLB 3 or less</option><option value="4">CLB 4</option><option value="5">CLB 5</option><option value="6">CLB 6</option>
+<option value="7">CLB 7</option><option value="8">CLB 8</option><option value="9" selected>CLB 9</option><option value="10">CLB 10 or higher</option>
+</select><p class="note" style="font-size:15px;margin:4px 0 0">Use the same level for all four abilities (speaking, listening, reading, writing). Rough guide: IELTS 6.0 in every ability is about CLB 7, and CLB 9 takes roughly 6.5 to 7.5 depending on the ability — check your test's official conversion table if you are between levels.</p></div>
+<div><label for="clb2">Second language — test level (CLB), if any</label><select id="clb2">
+<option value="0" selected>No second language test</option><option value="4">CLB 4 or less</option><option value="5">CLB 5–6</option><option value="7">CLB 7–8</option><option value="9">CLB 9 or higher</option>
+</select></div>
+</div>
+<div class="frow">
+<div><label for="canexp">Skilled work experience in Canada</label><select id="canexp">
+<option value="0">None, or less than 1 year</option><option value="1" selected>1 year</option><option value="2">2 years</option><option value="3">3 years</option><option value="4">4 years</option><option value="5">5 years or more</option>
+</select></div>
+<div><label for="forexp">Skilled work experience outside Canada</label><select id="forexp">
+<option value="0">None</option><option value="1">1–2 years</option><option value="3" selected>3 years or more</option>
+</select></div>
+</div>
+<label>Extra points that apply to you</label>
+<div class="frow">
+<div><select id="pnp"><option value="0">No provincial nomination</option><option value="600">Provincial nomination (PNP) — +600</option></select></div>
+<div><select id="canstudy"><option value="0">No Canadian credential</option><option value="15">Canadian credential, 1–2 years — +15</option><option value="30">Canadian credential, 3+ years / master's / PhD — +30</option></select></div>
+</div>
+<div class="frow" style="margin-top:16px">
+<div><select id="french"><option value="0">No strong French</option><option value="25">French NCLC 7+ and English CLB 4 or less — +25</option><option value="50">French NCLC 7+ and English CLB 5 or more — +50</option></select></div>
+<div><select id="sibling"><option value="0">No sibling in Canada</option><option value="15">Sibling who is a Canadian citizen or PR — +15</option></select></div>
+</div>
+<button class="btn" onclick="calcCRS()">Calculate my score</button>
+<div id="out" style="display:none">
+<p class="note" style="text-align:center;margin-top:22px">Your estimated CRS score</p>
+<div class="total" id="total">0</div>
+<table class="t"><tr><th>Section</th><th class="r">Points</th></tr>
+<tr><td>Age</td><td class="r" id="rAge">0</td></tr>
+<tr><td>Education</td><td class="r" id="rEdu">0</td></tr>
+<tr><td>First official language</td><td class="r" id="rL1">0</td></tr>
+<tr><td>Second official language</td><td class="r" id="rL2">0</td></tr>
+<tr><td>Canadian work experience</td><td class="r" id="rCan">0</td></tr>
+<tr><td>Skill transferability (education, language &amp; experience combos)</td><td class="r" id="rTr">0</td></tr>
+<tr><td>Additional points (nomination, French, Canadian study, sibling)</td><td class="r" id="rAdd">0</td></tr>
+<tr><td><b>Total</b></td><td class="r"><b id="rTot">0</b></td></tr></table>
+<div class="best" id="verdict"></div>
+</div>
+<div class="best"><b>Good to know:</b> this calculator is for a single applicant without a spouse — with a spouse, some points shift to your partner's factors. Since November 3, 2026, a Labour Market Integration factor can add up to 150 more points for Canadian experience or a qualifying high-wage job offer (no LMIA needed); your Canadian experience is already counted above, and a qualifying job offer may raise your real score beyond this estimate. Compare your number with the <a href="immigration.html">latest draw cut-offs</a>.</div>
+</div>
+<p class="note" style="margin-top:16px">This is an estimate based on the published CRS scoring grid, not an official result. Your official score is calculated by IRCC inside your Express Entry profile from your actual documents and test results.</p>
+</main>
+<footer>🍁 Maple Toolkit — free tools for Canadians.<br><small>CRS points follow IRCC's published Comprehensive Ranking System grid for applicants without a spouse. This is an independent guide, not an official government calculator and not immigration advice.</small></footer>
+<script>document.getElementById("burger").onclick=function(){document.getElementById("mnav").classList.toggle("open")};document.querySelectorAll("#mnav a").forEach(a=>a.onclick=()=>document.getElementById("mnav").classList.remove("open"));
+ window.addEventListener("scroll",function(){document.getElementById("mnav").classList.remove("open")},{passive:true});
+function agePts(a){if(a<18)return 0;if(a===18)return 99;if(a===19)return 105;if(a<=29)return 110;var t={30:105,31:99,32:94,33:88,34:83,35:77,36:72,37:66,38:61,39:55,40:50,41:39,42:28,43:17,44:6};return t[a]||0}
+function l1Pts(clb){var t={0:0,4:6,5:6,6:9,7:17,8:23,9:31,10:34};return (t[clb]||0)*4}
+function l2Pts(clb){var t={0:0,4:0,5:1,7:3,9:6};return Math.min((t[clb]||0)*4,24)}
+function canPts(y){var t={0:0,1:40,2:53,3:64,4:72,5:80};return t[y]||0}
+function calcCRS(){
+ var age=parseInt(document.getElementById("age").value||"0",10);
+ var edu=parseInt(document.getElementById("edu").value,10);
+ var clb1=parseInt(document.getElementById("clb1").value,10);
+ var clb2=parseInt(document.getElementById("clb2").value,10);
+ var canY=parseInt(document.getElementById("canexp").value,10);
+ var forY=parseInt(document.getElementById("forexp").value,10);
+ var pAge=agePts(age), pEdu=edu, pL1=l1Pts(clb1), pL2=l2Pts(clb2), pCan=canPts(canY);
+ var degree = edu>=120 ? 2 : (edu>=90 ? 1 : 0); /* 2 = bachelor's or higher tier, 1 = 1-2yr credential */
+ var tr=0;
+ if(degree>0 && clb1>=7){ tr += (clb1>=9) ? (degree===2?50:25) : (degree===2?25:13); }
+ if(degree>0 && canY>=1){ tr += (canY>=2) ? (degree===2?50:25) : (degree===2?25:13); }
+ var fLang=0;
+ if(forY>=1){ if(clb1>=9) fLang = forY>=3?50:25; else if(clb1>=7) fLang = forY>=3?25:13; }
+ var fCan=0;
+ if(forY>=1 && canY>=1){ fCan = (forY>=3) ? (canY>=2?50:25) : (canY>=2?25:13); }
+ tr += Math.min(fLang+fCan,50);
+ tr = Math.min(tr,100);
+ var add = parseInt(document.getElementById("pnp").value,10)+parseInt(document.getElementById("canstudy").value,10)+parseInt(document.getElementById("french").value,10)+parseInt(document.getElementById("sibling").value,10);
+ if(document.getElementById("pnp").value!=="0") add=600; /* additional points are capped at 600 in total, and a nomination alone is 600 */
+ var total=pAge+pEdu+pL1+pL2+pCan+tr+add;
+ document.getElementById("rAge").textContent=pAge;
+ document.getElementById("rEdu").textContent=pEdu;
+ document.getElementById("rL1").textContent=pL1;
+ document.getElementById("rL2").textContent=pL2;
+ document.getElementById("rCan").textContent=pCan;
+ document.getElementById("rTr").textContent=tr;
+ document.getElementById("rAdd").textContent=add;
+ document.getElementById("rTot").textContent=total;
+ document.getElementById("total").textContent=total;
+ var v="";
+ if(document.getElementById("pnp").value!=="0") v="With a provincial nomination, your score is in invitation territory in almost every round — PNP draws in December 2026 cut off at 688.";
+ else if(total>=550) v="A strong score — at or above the December 2026 Canadian Experience Class cut-off of 550. Category-based draws (French, healthcare and others) often cut off much lower.";
+ else if(total>=424) v="In range of recent category-based draws — the December 2026 French-language draw cut off at 424. A nomination (+600) or stronger language scores would lift you well clear.";
+ else v="Below the recent cut-offs (424–550 in December 2026). The biggest levers are usually a higher language score, more Canadian experience, a provincial nomination (+600), or strong French (+25 to +50).";
+ document.getElementById("verdict").innerHTML="<b>How you compare:</b> "+v;
+ document.getElementById("out").style.display="block";
+ document.getElementById("out").scrollIntoView({behavior:"smooth",block:"center"});
+}
+</script>
+<button id="toTop" type="button" aria-label="Back to top" title="Back to top">↑</button><script>var toTopBtn=document.getElementById("toTop");window.addEventListener("scroll",function(){if(window.scrollY>400)toTopBtn.classList.add("show");else toTopBtn.classList.remove("show")},{passive:true});toTopBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});</script></body></html>

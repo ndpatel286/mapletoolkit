@@ -1,0 +1,82 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Average Rent in Canada by City — 1 & 2 Bedroom, November 2026 | Maple Toolkit</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<meta name="description" content="Average asking rent for 1-bedroom and 2-bedroom homes across Canada's cities — Toronto, Vancouver, Calgary, Montreal and more — updated monthly from the national rent report.">
+<style>
+:root{--red:#d80621;--ink:#14213d;--mut:#5b6b82;--bg:#fff8f5;--card:#fff;--line:#f0ddd6;--mint:#e8f7f1}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);font-size:18px;line-height:1.5}
+header{position:sticky;top:0;background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+.nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+.logo{font-weight:900;font-size:26px}.logo span{color:var(--red)}.logo a{color:inherit;text-decoration:none}nav a{color:var(--ink);text-decoration:none;font-weight:650;margin-left:18px}nav a.on{color:var(--red)}
+.hero{max-width:1180px;margin:auto;padding:56px 20px 10px;text-align:center}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.05;margin:8px 0}h1 em{color:var(--red);font-style:normal}
+.sub{color:var(--mut);font-size:21px;max-width:760px;margin:14px auto}
+.wrap{max-width:1180px;margin:auto;padding:10px 20px 60px}
+h2{font-size:34px;margin:34px 0 6px}.note{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;margin-top:18px}
+.place{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.place:hover{border-color:var(--red)}
+.place .body{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.place h3{margin:2px 0 4px;font-size:26px;line-height:1.2}
+.place p{margin:0;color:var(--mut);font-size:17px}
+.big{font-size:40px;font-weight:900;color:var(--ink);line-height:1.05}
+.big small{font-size:16px;font-weight:650;color:var(--mut)}
+.best{margin-top:10px;background:var(--mint);border-radius:12px;padding:10px 14px;font-size:16px;color:var(--ink)}
+table.t{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:16px}
+table.t th,table.t td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:17px}
+table.t th{background:#fdf0ec;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+table.t tr:last-child td{border-bottom:0}
+table.t td.r,table.t th.r{text-align:right}
+table.t tr.hl td{background:var(--mint);font-weight:700}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;margin-top:16px}
+.btn2{display:inline-block;background:#eef2f7;color:var(--ink);border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;margin-top:16px}
+footer{background:#14213d;color:#dbe6f5;padding:36px 20px;text-align:center}
+.burger{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:24px;line-height:1;padding:7px 13px;cursor:pointer;color:var(--ink)}
+@media(max-width:640px){.burger{display:block}nav{display:none}nav.open{display:flex;flex-direction:column;gap:4px;position:absolute;top:62px;right:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;box-shadow:0 12px 32px rgba(20,33,61,.16);z-index:20}nav.open a{margin:6px 2px;font-size:19px}.hero{padding-top:34px}.grid{grid-template-columns:1fr}.big{font-size:34px}table.t th,table.t td{padding:9px 8px;font-size:15px}}
+#toTop{position:fixed;right:16px;bottom:16px;z-index:70;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--red);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:none;box-shadow:0 8px 20px rgba(20,33,61,.25)}#toTop.show{display:block}</style></head><body>
+<header><div class="nav"><div class="logo"><a href="index.html">🍁 Maple<span>Toolkit</span></a></div><button class="burger" id="burger" aria-label="Open menu">☰</button><nav id="mnav"><a href="index.html#canada">Canada</a><a href="index.html#provinces">Provinces</a><a href="index.html#tools">Tools</a><a href="freetools.html">More Tools</a><a href="jobs.html">Jobs</a><a href="immigration.html">Immigration</a><a href="crs.html">CRS Score</a><a href="citizenship.html">Citizenship</a><a href="newcomers.html">Newcomers</a><a href="rent.html">Rent</a><a href="benefits.html">Benefits</a><a href="lottery.html">Lottery</a><a href="destinations.html">Destinations</a><a href="usa.html">USA</a><a href="g1.html">G1 Test</a><a href="planner.html">Planner</a><a href="index.html#about">About</a></nav></div></header>
+<section class="hero"><div class="tag">Housing • Average asking rents, updated monthly</div>
+<h1>What does rent<br><em>actually cost</em> in Canada?</h1>
+<p class="sub">Average asking rents for one and two-bedroom homes in cities across the country — and for the first time in years, the national average is drifting down.</p>
+<p class="note" style="text-align:center">Figures for <b>November 2026</b> • Asking rents on homes listed for rent — what a new tenant would pay today, not what long-time tenants pay.</p></section>
+<main class="wrap">
+<div class="grid">
+<div class="place"><div class="body"><div class="tag">🇨🇦 Canada — all home types</div><h3>National average</h3><div class="big">$2,027<small> / month</small></div><p>Down <b>2.3%</b> from a year ago — the 26th month in a row that average asking rents have fallen year over year, as more new rental buildings open and listings compete for tenants.</p></div></div>
+<div class="place"><div class="body"><div class="tag">🛏️ 1-bedroom — Canada</div><h3>$1,753 / month</h3><p>Down 3.2% from a year ago — the steepest drop of any home size, which is good news for first apartments and newcomers.</p></div></div>
+<div class="place"><div class="body"><div class="tag">🛏️🛏️ 2-bedroom — Canada</div><h3>$2,127 / month</h3><p>Down 2.4% from a year ago. The gap between the priciest and cheapest big cities is now more than $1,600 a month for the same two bedrooms.</p></div></div>
+</div>
+
+<h2>🏙️ Average asking rent by city — November 2026</h2>
+<table class="t"><tr><th>City</th><th class="r">1-bedroom</th><th class="r">2-bedroom</th></tr>
+<tr class="hl"><td>Canada (national average)</td><td class="r">$1,753</td><td class="r">$2,127</td></tr>
+<tr><td>Vancouver, BC</td><td class="r">$2,338</td><td class="r">$3,220</td></tr>
+<tr><td>Toronto, ON</td><td class="r">$2,226</td><td class="r">$2,926</td></tr>
+<tr><td>Halifax, NS</td><td class="r">$2,108</td><td class="r">$2,591</td></tr>
+<tr><td>Victoria, BC</td><td class="r">$1,948</td><td class="r">$2,656</td></tr>
+<tr><td>Ottawa, ON</td><td class="r">$1,948</td><td class="r">$2,438</td></tr>
+<tr><td>Cambridge, ON</td><td class="r">$1,855</td><td class="r">$2,142</td></tr>
+<tr><td>Waterloo, ON</td><td class="r">$1,787</td><td class="r">$2,332</td></tr>
+<tr><td>Montreal, QC</td><td class="r">$1,711</td><td class="r">$2,237</td></tr>
+<tr><td>Kitchener, ON</td><td class="r">$1,706</td><td class="r">$2,065</td></tr>
+<tr><td>Hamilton, ON</td><td class="r">$1,630</td><td class="r">$2,044</td></tr>
+<tr><td>London, ON</td><td class="r">$1,626</td><td class="r">$1,974</td></tr>
+<tr><td>Calgary, AB</td><td class="r">$1,489</td><td class="r">$1,796</td></tr>
+<tr><td>Winnipeg, MB</td><td class="r">$1,426</td><td class="r">$1,750</td></tr>
+<tr><td>Saskatoon, SK</td><td class="r">$1,315</td><td class="r">$1,538</td></tr>
+<tr><td>Regina, SK</td><td class="r">$1,298</td><td class="r">$1,526</td></tr>
+<tr><td>Edmonton, AB</td><td class="r">$1,268</td><td class="r">$1,604</td></tr>
+<tr><td>Quebec City, QC</td><td class="r">$1,267</td><td class="r">$1,668</td></tr>
+</table>
+
+<section><h2>Good to know before you sign a lease</h2>
+<p class="note"><b>Asking rent is the starting point, not always the final price.</b> With rents softening, some landlords now offer a free month or other incentives — it never hurts to ask. Remember the rules differ by province: in Ontario a landlord can only collect first and last month's rent (no security deposit), while some other provinces allow a deposit of up to half a month's rent. And a useful rule of thumb: housing is generally considered affordable when it takes no more than about 30% of your income before tax.</p>
+<p class="note">Planning a move to Canada? Pair this page with the <a href="newcomers.html">New to Canada checklist</a> and the <a href="jobs.html">in-demand jobs and wages</a> page to see where your income goes furthest.</p>
+<a class="btn" href="newcomers.html">🍁 New to Canada checklist</a> <a class="btn2" href="jobs.html">💼 Jobs &amp; wages by city</a></section>
+</main>
+<footer>🍁 Maple Toolkit — free tools for Canadians.<br><small>Average asking rents from November 2026 rental listings across all property types, gathered here as a guide. Asking rents describe homes currently listed, not leases already in place. This is an independent guide page.</small></footer>
+<script>document.getElementById("burger").onclick=function(){document.getElementById("mnav").classList.toggle("open")};document.querySelectorAll("#mnav a").forEach(a=>a.onclick=()=>document.getElementById("mnav").classList.remove("open"));
+ window.addEventListener("scroll",function(){document.getElementById("mnav").classList.remove("open")},{passive:true});
+</script>
+<button id="toTop" type="button" aria-label="Back to top" title="Back to top">↑</button><script>var toTopBtn=document.getElementById("toTop");window.addEventListener("scroll",function(){if(window.scrollY>400)toTopBtn.classList.add("show");else toTopBtn.classList.remove("show")},{passive:true});toTopBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});</script></body></html>
