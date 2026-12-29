@@ -38,23 +38,23 @@ footer{background:#14213d;color:#dbe6f5;padding:36px 20px;text-align:center}
 <main class="wrap">
 <div class="grid">
 
-<div class="place"><div class="body"><div class="tag">👶 Canada Child Benefit (CCB)</div><h3>Monthly, around the 20th</h3><span class="next">Next payment: Tue, Jan 20, 2027</span>
+<div class="place"><div class="body"><div class="tag">👶 Canada Child Benefit (CCB)</div><h3>Monthly, around the 20th</h3><span class="next" data-dates="2027-01-20,2027-02-19,2027-03-19,2027-04-20,2027-05-20,2027-06-18,2027-07-20,2027-08-20,2027-09-20,2027-10-20,2027-11-19,2027-12-13">Next payment: Tue, Jan 20, 2027</span>
 <p class="dates">Jan 20 • Feb 19 • Mar 19 • Apr 20 • May 20 • Jun 18 • Jul 20 • Aug 20 • Sep 20 • Oct 20 • Nov 19 • Dec 13</p>
 <div class="best"><b>Maximum (Jul 2026 – Jun 2027):</b> $8,157 a year ($679.75/month) per child under 6, and $6,883 a year ($573.58/month) per child 6–17, for families with net income up to $38,237. Tax-free.</div></div></div>
 
-<div class="place"><div class="body"><div class="tag">🛒 Canada Groceries &amp; Essentials Benefit</div><h3>Four times a year</h3><span class="next">Next payment: Tue, Jan 5, 2027</span>
+<div class="place"><div class="body"><div class="tag">🛒 Canada Groceries &amp; Essentials Benefit</div><h3>Four times a year</h3><span class="next" data-dates="2027-01-05,2027-04-05,2027-07-05,2027-10-05">Next payment: Tue, Jan 5, 2027</span>
 <p class="dates">Jan 5 • Apr 5 • Jul 5 • Oct 5</p>
 <div class="best"><b>New name:</b> this is the benefit formerly called the GST/HST credit — renamed and increased in July 2026. <b>Maximum:</b> $679 a year for a single person, $890 for a couple, plus $234 per child under 19.</div></div></div>
 
-<div class="place"><div class="body"><div class="tag">🌳 Ontario Trillium Benefit</div><h3>Monthly, on the 10th</h3><span class="next">Next payment: Fri, Jan 8, 2027</span>
+<div class="place"><div class="body"><div class="tag">🌳 Ontario Trillium Benefit</div><h3>Monthly, on the 10th</h3><span class="next" data-dates="2027-01-08,2027-02-10,2027-03-10,2027-04-09,2027-05-10,2027-06-10,2027-07-09,2027-08-10,2027-09-10,2027-10-08,2027-11-10,2027-12-10">Next payment: Fri, Jan 8, 2027</span>
 <p class="dates">Jan 8 • Feb 10 • Mar 10 • Apr 9 • May 10 • Jun 10 • Jul 9 • Aug 10 • Sep 10 • Oct 8 • Nov 10 • Dec 10</p>
 <p>Combines Ontario's energy, property tax and sales tax credits into one payment. When the 10th falls on a weekend or holiday, it arrives the business day before — that's why January, April, July and October land early.</p></div></div>
 
-<div class="place"><div class="body"><div class="tag">♿ Canada Disability Benefit</div><h3>Third Thursday of the month</h3><span class="next">Next payment: Thu, Jan 21, 2027</span>
+<div class="place"><div class="body"><div class="tag">♿ Canada Disability Benefit</div><h3>Third Thursday of the month</h3><span class="next" data-dates="2027-01-21,2027-02-18,2027-03-18,2027-04-15,2027-05-20,2027-06-17,2027-07-15,2027-08-19,2027-09-16,2027-10-21,2027-11-18,2027-12-16">Next payment: Thu, Jan 21, 2027</span>
 <p class="dates">Jan 21 • Feb 18 • Mar 18 • Apr 15 • May 20 • Jun 17 • Jul 15 • Aug 19 • Sep 16 • Oct 21 • Nov 18 • Dec 16</p>
 <div class="best"><b>Maximum (Jul 2026 – Jun 2027):</b> $204.20 a month ($2,450.40 a year), for people approved for the Disability Tax Credit with lower incomes.</div></div></div>
 
-<div class="place"><div class="body"><div class="tag">💼 Advanced Canada Workers Benefit</div><h3>Three advance payments</h3><span class="next">Next payment: Tue, Jan 12, 2027</span>
+<div class="place"><div class="body"><div class="tag">💼 Advanced Canada Workers Benefit</div><h3>Three advance payments</h3><span class="next" data-dates="2027-01-12,2027-07-12,2027-10-12">Next payment: Tue, Jan 12, 2027</span>
 <p class="dates">Jan 12 • Jul 12 • Oct 12</p>
 <p>These are advance payments of the Canada Workers Benefit for lower-income workers — half of your expected benefit is paid across these three dates, with the rest settled on your tax return.</p></div></div>
 
@@ -70,4 +70,22 @@ footer{background:#14213d;color:#dbe6f5;padding:36px 20px;text-align:center}
 <script>document.getElementById("burger").onclick=function(){document.getElementById("mnav").classList.toggle("open")};document.querySelectorAll("#mnav a").forEach(a=>a.onclick=()=>document.getElementById("mnav").classList.remove("open"));
  window.addEventListener("scroll",function(){document.getElementById("mnav").classList.remove("open")},{passive:true});
 </script>
-<button id="toTop" type="button" aria-label="Back to top" title="Back to top">↑</button><script>var toTopBtn=document.getElementById("toTop");window.addEventListener("scroll",function(){if(window.scrollY>400)toTopBtn.classList.add("show");else toTopBtn.classList.remove("show")},{passive:true});toTopBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});</script></body></html>
+<button id="toTop" type="button" aria-label="Back to top" title="Back to top">↑</button><script>var toTopBtn=document.getElementById("toTop");window.addEventListener("scroll",function(){if(window.scrollY>400)toTopBtn.classList.add("show");else toTopBtn.classList.remove("show")},{passive:true});toTopBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});</script><script>
+(function(){
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  document.querySelectorAll('.next[data-dates]').forEach(function(el){
+    var ds = el.getAttribute('data-dates').split(',');
+    for(var i=0;i<ds.length;i++){
+      var p = ds[i].split('-').map(Number);
+      var d = new Date(p[0], p[1]-1, p[2]);
+      if(d >= today){
+        el.textContent = 'Next payment: ' + d.toLocaleDateString('en-CA', { weekday:'short', month:'short', day:'numeric', year:'numeric' });
+        return;
+      }
+    }
+    el.textContent = 'All 2027 dates are shown below';
+  });
+})();
+</script>
+</body></html>

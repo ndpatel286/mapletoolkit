@@ -39,19 +39,20 @@ footer{background:#14213d;color:#dbe6f5;padding:36px 20px;text-align:center}
 <section class="hero"><div class="tag">Immigration • Draws, processing times &amp; updates</div>
 <h1>Immigrating to Canada,<br>in <em>plain numbers</em></h1>
 <p class="sub">The latest Express Entry draws with their CRS cut-off scores, how long IRCC is taking right now, and what changed recently — gathered in one place and checked regularly.</p>
-<p class="note" style="text-align:center">Checked <b>December 28, 2026</b> • This page is a guide, not an official source — always confirm your own application details with IRCC.</p></section>
+<p class="note" style="text-align:center">Processing times checked <b>December 28, 2026</b> • Draw results update automatically from IRCC's official data — see the stamp under the table. This page is a guide, not an official source.</p></section>
 <main class="wrap">
 
 <h2>🎯 Latest Express Entry draws</h2>
 <p class="note">IRCC held five draws in December 2026. The cut-off is the CRS score of the lowest-ranked candidate who received an invitation. Wondering what your own score would be? Try the free <a href="crs.html">CRS Score Calculator</a>.</p>
-<table class="t"><tr><th>Date</th><th>Draw type</th><th>Invitations</th><th>CRS cut-off</th></tr>
+<table class="t"><tr><th>Date</th><th>Draw type</th><th>Invitations</th><th>CRS cut-off</th></tr><tbody id="drawsBody">
 <tr><td>Dec 17, 2026</td><td>Researchers with Canadian work experience</td><td>500</td><td><span class="score">518</span></td></tr>
 <tr><td>Dec 16, 2026</td><td>French-language proficiency</td><td>3,000</td><td><span class="score">424</span></td></tr>
 <tr><td>Dec 14, 2026</td><td>Skilled military recruits</td><td>2</td><td><span class="score">367</span></td></tr>
 <tr><td>Dec 9, 2026</td><td>Canadian Experience Class</td><td>6,000</td><td><span class="score">550</span></td></tr>
 <tr><td>Dec 7, 2026</td><td>Provincial Nominee Program</td><td>717</td><td><span class="score">688</span></td></tr>
-</table>
-<p class="note">In all of 2026, IRCC held 73 Express Entry rounds and issued about 168,000 invitations. Note that CRS scoring changed on November 3, 2026 (see Updates below), so cut-offs from before and after that date are not directly comparable.</p>
+</tbody></table>
+<p class="note" id="drawsStamp">Draw results as of December 28, 2026.</p>
+<p class="note"><span id="poolLine">There are currently about <b>234,258</b> candidates in the Express Entry pool. </span>In all of 2026, IRCC held 73 Express Entry rounds and issued about 168,000 invitations. Note that CRS scoring changed on November 3, 2026 (see Updates below), so cut-offs from before and after that date are not directly comparable.</p>
 
 <h2>⏳ IRCC processing times right now</h2>
 <p class="note">IRCC's published estimates as of December 2026. These are estimates, not guarantees — and for visitor, study and work permits from outside Canada, the time depends on the country you apply from.</p>
@@ -80,4 +81,18 @@ footer{background:#14213d;color:#dbe6f5;padding:36px 20px;text-align:center}
 <script>document.getElementById("burger").onclick=function(){document.getElementById("mnav").classList.toggle("open")};document.querySelectorAll("#mnav a").forEach(a=>a.onclick=()=>document.getElementById("mnav").classList.remove("open"));
  window.addEventListener("scroll",function(){document.getElementById("mnav").classList.remove("open")},{passive:true});
 </script>
-<button id="toTop" type="button" aria-label="Back to top" title="Back to top">↑</button><script>var toTopBtn=document.getElementById("toTop");window.addEventListener("scroll",function(){if(window.scrollY>400)toTopBtn.classList.add("show");else toTopBtn.classList.remove("show")},{passive:true});toTopBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});</script></body></html>
+<button id="toTop" type="button" aria-label="Back to top" title="Back to top">↑</button><script>var toTopBtn=document.getElementById("toTop");window.addEventListener("scroll",function(){if(window.scrollY>400)toTopBtn.classList.add("show");else toTopBtn.classList.remove("show")},{passive:true});toTopBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});</script><script>
+fetch('data.json?h=' + new Date().toISOString().slice(0,13)).then(function(r){ return r.json(); }).then(function(d){
+  if(!d || !Array.isArray(d.draws) || !d.draws.length) return;
+  var fmt = function(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+  var rows = d.draws.map(function(x){
+    return '<tr><td>' + x.dateFull.replace(', 20', ', 20') + '</td><td>' + x.name + '</td><td>' + fmt(x.invitations) + '</td><td><span class="score">' + x.crs + '</span></td></tr>';
+  }).join('');
+  document.getElementById('drawsBody').innerHTML = rows;
+  var st = document.getElementById('drawsStamp');
+  if(st) st.textContent = 'Draw results updated automatically — last checked ' + (d.drawsUpdated || '') + '. New draws appear here within a few hours of IRCC publishing them.';
+  var pl = document.getElementById('poolLine');
+  if(pl && d.poolCandidates) pl.innerHTML = 'There are currently about <b>' + fmt(d.poolCandidates) + '</b> candidates in the Express Entry pool. ';
+}).catch(function(){ /* keep the built-in table if the data file cannot load */ });
+</script>
+</body></html>
