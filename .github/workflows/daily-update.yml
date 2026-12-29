@@ -1,0 +1,44 @@
+name: Auto-update site data
+
+# Runs every 4 hours and refreshes data.json from IRCC's official
+# Express Entry data feed. If nothing changed, nothing is committed.
+# Can also be run by hand from the Actions tab (workflow_dispatch).
+
+on:
+  schedule:
+    - cron: "0 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Refresh data.json from the official feed
+        run: node scripts/update-data.mjs
+
+      - name: Commit if the data changed
+        run: |
+          if [ -n "$(git status --porcelain data.json)" ]; then
+            git config user.name "Maple Toolkit Auto-Update"
+            git config user.email "actions@github.com"
+            git add data.json
+            git commit -m "Auto-update: Express Entry draws ($(date -u +%Y-%m-%d))"
+            git push
+          else
+            echo "data.json unchanged — nothing to commit."
+          fi
