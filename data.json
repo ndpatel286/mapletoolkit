@@ -1,0 +1,46 @@
+{
+  "drawsUpdated": "December 28, 2026",
+  "poolCandidates": 234258,
+  "draws": [
+    {
+      "number": 461,
+      "date": "2026-12-17",
+      "dateFull": "December 17, 2026",
+      "name": "Researchers with Canadian work experience",
+      "invitations": 500,
+      "crs": 518
+    },
+    {
+      "number": 460,
+      "date": "2026-12-16",
+      "dateFull": "December 16, 2026",
+      "name": "French-language proficiency",
+      "invitations": 3000,
+      "crs": 424
+    },
+    {
+      "number": 459,
+      "date": "2026-12-14",
+      "dateFull": "December 14, 2026",
+      "name": "Skilled Military Recruits",
+      "invitations": 2,
+      "crs": 367
+    },
+    {
+      "number": 458,
+      "date": "2026-12-09",
+      "dateFull": "December 9, 2026",
+      "name": "Canadian Experience Class",
+      "invitations": 6000,
+      "crs": 550
+    },
+    {
+      "number": 457,
+      "date": "2026-12-07",
+      "dateFull": "December 7, 2026",
+      "name": "Provincial Nominee Program",
+      "invitations": 717,
+      "crs": 688
+    }
+  ]
+}
