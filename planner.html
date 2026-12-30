@@ -122,10 +122,18 @@ input[type=date]{width:100%;padding:10px 12px;border:1px solid var(--line);borde
 .kbdhint{font-size:12.5px;color:var(--mut);margin:10px 0 0}
 footer{border-top:1px solid var(--line);background:#fff}
 footer .in{max-width:1080px;margin:0 auto;padding:18px 16px;color:var(--mut);font-size:13.5px}
+
+.dd{position:relative;display:inline-block}
+.dd-label{cursor:pointer;color:var(--ink);font-weight:650;margin-left:18px}
+.dd-menu{display:none;position:absolute;top:100%;left:6px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(20,33,61,.16);padding:8px;min-width:200px;z-index:40}
+.dd-menu a{display:block;margin:0;padding:9px 12px;border-radius:9px;white-space:nowrap}
+.dd-menu a:hover{background:var(--bg)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:block}
+@media(max-width:640px){.dd{display:block}.dd-label{margin:6px 2px;display:block}.dd-menu{display:block;position:static;box-shadow:none;border:none;padding:0 0 2px 16px;min-width:0}.dd-menu a{padding:6px 8px}}
 </style>
 </head>
 <body>
-<header><div class="nav"><div class="logo">🍁 Maple<span>Toolkit</span></div><button class="burger" id="burger" aria-label="Open menu">☰</button><nav id="mnav"><a href="index.html#canada">Canada</a><a href="index.html#provinces">Provinces</a><a href="index.html#tools">Tools</a><a href="freetools.html">More Tools</a><a href="jobs.html">Jobs</a><a href="immigration.html">Immigration</a><a href="crs.html">CRS Score</a><a href="citizenship.html">Citizenship</a><a href="newcomers.html">Newcomers</a><a href="rent.html">Rent</a><a href="benefits.html">Benefits</a><a href="lottery.html">Lottery</a><a href="destinations.html">Destinations</a><a href="usa.html">USA</a><a href="g1.html">G1 Test</a><a href="planner.html">Planner</a><a href="index.html#about">About</a></nav></div></header>
+<header><div class="nav"><div class="logo">🍁 Maple<span>Toolkit</span></div><button class="burger" id="burger" aria-label="Open menu">☰</button><nav id="mnav"><a href="index.html#canada">Canada</a><a href="index.html#provinces">Provinces</a><span class="dd"><span class="dd-label" tabindex="0">Tools ▾</span><span class="dd-menu"><a href="index.html#tools">Tools</a><a href="freetools.html">More Tools</a><a href="planner.html">Planner</a></span></span><span class="dd"><span class="dd-label" tabindex="0">Money ▾</span><span class="dd-menu"><a href="benefits.html">Benefits</a><a href="rent.html">Rent</a><a href="jobs.html">Jobs</a></span></span><span class="dd"><span class="dd-label" tabindex="0">Immigration ▾</span><span class="dd-menu"><a href="immigration.html">Immigration</a><a href="crs.html">CRS Score</a><a href="citizenship.html">Citizenship</a><a href="newcomers.html">Newcomers</a></span></span><span class="dd"><span class="dd-label" tabindex="0">Explore ▾</span><span class="dd-menu"><a href="destinations.html">Destinations</a><a href="usa.html">USA</a><a href="lottery.html">Lottery</a><a href="g1.html">G1 Test</a></span></span><a href="index.html#about">About</a></nav></div></header>
 
 <main>
   <h1>🗓️ Maple Planner</h1>
